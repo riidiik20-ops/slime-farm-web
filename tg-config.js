@@ -5,5 +5,5 @@ window.TG_CONFIG = {
   link: 'https://t.me/SlimoFarmBot/play',
   // Номер рекламного блока Adsgram (только цифры). Пока пусто — реклама выключена,
   // а кнопки «за рекламу» просто дают бонус бесплатно.
-  adsgramBlock: '',
+  adsgramBlock: '63371',
 };
