@@ -3264,6 +3264,7 @@ bind('btnAdWatch', async () => {
 // menu
 let bookFrom = null;
 function renderSettings() {
+  $('setInvite').hidden = !S.canInvite;
   $('setMusic').textContent = `🎵 ${l8('music')}: ${S.music ? l8('on') : l8('off')}`;
   $('setSounds').textContent = `🔊 ${l8('sounds')}: ${S.sound ? l8('on') : l8('off')}`;
   $('setFx').textContent = `✨ ${l8('fx')}: ${S.fxLow ? l8('fxLo') : l8('fxHi')}`;
@@ -3278,6 +3279,7 @@ bind('setHow', () => { sfx.click(); showScreen('how'); });
 bind('btnSetClose', () => { sfx.click(); showScreen(null); });
 bind('btnBag', () => { sfx.click(); openBag(); });
 bind('btnInviteSide', () => $('btnInvite').click());
+bind('setInvite', () => $('btnInvite').click());
 bind('btnPlay', () => {
   sfx.click();
   if (!S.intro) { showScreen('intro'); return; }

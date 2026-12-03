@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6ec6ff">
 <title>Слаймо-ферма</title>
 <link rel="stylesheet" href="style.css">
-<script src="tg-config.js"></script>
+<script src="tg-config.js?v=1796304739"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
     <span class="qReward" id="qReward"></span>
   </button>
 
-  <button id="btnInviteSide" class="round sm green" hidden aria-label="invite"><span style="font-size:1.25em;line-height:1">👋</span></button>
+  <button id="btnInviteSide" class="pillBtn inviteBtn" hidden>👋 <span data-i18n="invite"></span></button>
   <button id="btnRebirth" class="pillBtn star" hidden>🌟 <span data-i18n="rbTitle"></span></button>
   <button id="btnForest" class="pillBtn forestBtn" hidden>🌲 <span data-i18n="forestBtn"></span></button>
   <button id="btnUpg" class="pillBtn" hidden>🔨 <span data-i18n="upTitle"></span></button>
@@ -157,6 +157,7 @@
       <button class="btn ghost wideBtn" id="setFx"></button>
       <button class="btn blue wideBtn" id="setBook">📖 <span data-i18n="slimepedia"></span></button>
       <button class="btn blue wideBtn" id="setAch">🏆 <span data-i18n="achTitle"></span></button>
+      <button class="btn green wideBtn" id="setInvite" hidden>👋 <span data-i18n="invite"></span></button>
       <button class="btn blue wideBtn" id="setHow">❓ <span data-i18n="howTo"></span></button>
       <button class="btn" id="btnSetClose"><span data-i18n="close"></span></button>
     </div>

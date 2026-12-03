@@ -319,3 +319,7 @@ h2{font-size:1.5em;font-weight:900;text-align:center}
 /* pills below quest bar */
 .forestBtn,#btnUpg,#btnMergeAll,.pillBtn.star,#stage.wide #btnMergeAll{top:9.1em}
 #btnInviteSide{top:10.9em}
+/* invite pill */
+#btnInviteSide.inviteBtn{left:.6em;top:auto;bottom:5.8em;background:linear-gradient(#63ec95,#1fb75a);box-shadow:0 .2em 0 #127a3a,0 .3em .6em rgba(0,0,0,.25)}
+#stage.wide #btnInviteSide.inviteBtn{bottom:auto;top:9.1em;left:calc(var(--col) + 1.5%)}
+.btn.green{background:linear-gradient(#63ec95,#1fb75a);box-shadow:0 .26em 0 #127a3a,0 .45em .9em rgba(0,0,0,.25)}
