@@ -1769,14 +1769,18 @@ function drawTree(x, y, s, tm) {
 }
 function drawFarm() {
   // ground & paths
+  const farmImg = bgOk('farm');
+  if (farmImg) ctx.drawImage(BGI.farm, 0, 120, W, 600);
+  else {
   ctx.fillStyle = '#7fd36a'; ctx.fillRect(0, 205, W, H - 205);
   const pg = ctx.createLinearGradient(0, 200, 0, 640); pg.addColorStop(0, '#9be07f'); pg.addColorStop(1, '#5fbf4f');
   ctx.fillStyle = pg; ctx.beginPath(); ctx.moveTo(0, 215); ctx.bezierCurveTo(120, 190, 280, 225, 400, 200); ctx.lineTo(400, H); ctx.lineTo(0, H); ctx.fill();
-  ctx.strokeStyle = '#e8cf98'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+  }
+  ctx.strokeStyle = farmImg ? '#e3b672' : '#e8cf98'; ctx.lineWidth = 26; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(192, 300); ctx.bezierCurveTo(190, 380, 210, 420, 196, 470); ctx.bezierCurveTo(186, 520, 200, 560, 200, 640); ctx.stroke();
   ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(196, 450); ctx.quadraticCurveTo(260, 430, 318, 400); ctx.moveTo(196, 430); ctx.quadraticCurveTo(140, 400, 90, 360); ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,.35)';
-  for (let i = 0; i < 40; i++) { const x = (i * 97) % W, y = 230 + (i * 61) % 400; ctx.beginPath(); ctx.arc(x, y, 1.6, 0, TAU); ctx.fill(); }
+  if (!farmImg) for (let i = 0; i < 40; i++) { const x = (i * 97) % W, y = 230 + (i * 61) % 400; ctx.beginPath(); ctx.arc(x, y, 1.6, 0, TAU); ctx.fill(); }
   for (const [x, y, c] of [[30, 420, '#ff6fa8'], [370, 330, '#ffd23f'], [150, 620, '#9b7bff'], [360, 615, '#ff6fa8'], [20, 600, '#ffd23f'], [260, 330, '#ffffff']]) {
     ctx.fillStyle = c; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 1.26) * 4, y + Math.sin(k * 1.26) * 4, 3, 0, TAU); ctx.fill(); }
     ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, TAU); ctx.fill();
@@ -2945,7 +2949,9 @@ function openShop() {
   });
 }
 /* ================= v11: fountain "splash" mini-game (whack-a-slime) ================= */
-const SPOTS = [[100, 438], [158, 390], [242, 390], [300, 438], [138, 500], [262, 500], [200, 535]];
+const SPOTS_IMG = [[78, 489], [104, 438], [296, 438], [322, 489], [113, 535], [287, 535], [200, 552]];
+const SPOTS_OLD = [[100, 438], [158, 390], [242, 390], [300, 438], [138, 500], [262, 500], [200, 535]];
+let SPOTS = SPOTS_OLD;
 function updateSplash(g, dt) {
   g.t += dt; g.spawnT -= dt;
   const k = Math.min(1, g.t / g.dur);
@@ -2978,6 +2984,22 @@ function tapSplash(g, x, y) {
   floatText(sx, sy - 50, best.kind === 'gold' ? '+5' : '+1', { coin: false, c: best.kind === 'gold' ? '#ffe066' : '#fff', size: best.kind === 'gold' ? 22 : 17, any: true });
 }
 function drawSplash(g) {
+  if (bgOk('fountain')) {
+    SPOTS = SPOTS_IMG;
+    ctx.drawImage(BGI.fountain, 0, 0, W, H);
+    // gentle shimmer on the water
+    ctx.save(); ctx.beginPath(); ctx.ellipse(200, 492, 186, 80, 0, 0, TAU); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2;
+    for (let k = 0; k < 5; k++) { const rx = 40 + ((S.time * 20 + k * 30) % 150); ctx.globalAlpha = 1 - rx / 190; ctx.beginPath(); ctx.ellipse(200, 492, rx, rx * .43, 0, 0, TAU); ctx.stroke(); }
+    ctx.restore();
+    const list = g.pops.map(p => ({ y: SPOTS[p.i][1], f: () => drawPop(p) }));
+    list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+    ctx.fillStyle = 'rgba(60,30,10,.55)'; rr(ctx, 12, 14, W - 24, 46, 16); ctx.fill();
+    ctx.font = '900 20px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(`⏱ ${Math.max(0, Math.ceil(g.dur - g.t))}`, 28, 45); ctx.textAlign = 'right'; ctx.fillText(`${ft('score')}: ${g.score}`, W - 28, 45);
+    ctx.textAlign = 'left';
+    return;
+  }
+  SPOTS = SPOTS_OLD;
   mgBackdrop(false);
   for (const [x, y, s] of [[35, 320, .9], [365, 315, .85], [40, 640, .75], [360, 650, .8]]) drawTree(x, y, s, S.time);
   for (const [x, y, c] of [[90, 620, '#ff6fa8'], [150, 650, '#ffd23f'], [250, 640, '#9b7bff'], [310, 610, '#ff6fa8'], [200, 680, '#ffffff']]) { ctx.fillStyle = c; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 1.26) * 4, y + Math.sin(k * 1.26) * 4, 3, 0, TAU); ctx.fill(); } }
@@ -3040,7 +3062,7 @@ function openGame(type) {
   on('fGame', () => startGame(type));
   on('fGameAd', async () => { const ok = await showRewarded(); if (ok) startGame(type); });
 }
-const MG_HUB = [200, 318];
+const MG_HUB = [200, 381];
 function startGame(type) {
   S.inside = null;
   if (dlg.on) { dlg.q.unshift({ emo: dlg.emo, text: dlg.full, note: dlg.note }); dlg.on = false; $('dialog').classList.remove('show'); }
@@ -3116,7 +3138,7 @@ function mgTap(x, y) {
         else if (r < .2) { g.loot.seeds++; g.msg = '🌱 ' + (lang === 'ru' ? 'Семечко!' : 'Seed!'); }
         else if (r < .6) { const n = 2 + Math.floor(Math.random() * 5); g.loot.ess += n; g.msg = `🐟 +${n} 💜`; }
         else { const c = Math.max(50, baseIncome() * 120); g.loot.coins += c; g.msg = `👢 +${fmt(c)}`; }
-        sfx.fanfare(); burst(200, 430, 5, 20); haptic('medium');
+        sfx.fanfare(); burst(bgOk('pond') ? 172 : 200, bgOk('pond') ? 424 : 430, 5, 20); haptic('medium');
       } else { g.msg = ft('escaped'); sfx.nope(); }
       g.msgT = 1.4;
       if (g.casts <= 0) { g.phase = 'done'; g.wt = 1.5; } else g.phase = 'ready';
@@ -3124,6 +3146,9 @@ function mgTap(x, y) {
   }
 }
 const EMOJI_F = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const BGI = {};
+for (const k of ['mill', 'pond', 'fountain', 'farm']) { const im = new Image(); im.src = `assets/bg_${k}.webp`; BGI[k] = im; }
+const bgOk = k => BGI[k] && BGI[k].complete && BGI[k].naturalWidth > 0;
 function mgBackdrop(calm) {
   const sky = ctx.createLinearGradient(0, 0, 0, 300);
   sky.addColorStop(0, calm ? '#7cc8f5' : '#58b6f5'); sky.addColorStop(1, calm ? '#e3f6ff' : '#c4eeff');
@@ -3142,6 +3167,10 @@ function drawMg() {
     ctx.font = '900 20px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(a, 28, 45); ctx.textAlign = 'right'; ctx.fillText(b, W - 28, 45);
   };
   if (g.type === 'mill') {
+    if (bgOk('mill')) {
+      ctx.drawImage(BGI.mill, 0, 0, W, H);
+      ctx.save(); ctx.translate(MG_HUB[0], MG_HUB[1]); ctx.globalAlpha = .35 + Math.sin(S.time * 3) * .1; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.ellipse(0, 0, 52, 46, 0, 0, TAU); ctx.stroke(); ctx.restore();
+    } else {
     mgBackdrop(false);
     ctx.strokeStyle = '#3a2b40'; ctx.lineWidth = 2;
     for (const b of g.birds) { const f = Math.sin(S.time * 8 + b.x) * 4; ctx.beginPath(); ctx.moveTo(b.x - 8, b.y - f); ctx.quadraticCurveTo(b.x - 4, b.y - 6, b.x, b.y); ctx.quadraticCurveTo(b.x + 4, b.y - 6, b.x + 8, b.y - f); ctx.stroke(); }
@@ -3150,6 +3179,7 @@ function drawMg() {
     for (const [x, y, c] of [[40, 650, '#ff6fa8'], [120, 680, '#ffd23f'], [270, 670, '#9b7bff'], [360, 690, '#ff6fa8'], [200, 700, '#ffffff']]) { ctx.fillStyle = c; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 1.26) * 4, y + Math.sin(k * 1.26) * 4, 3, 0, TAU); ctx.fill(); } }
     ctx.save(); ctx.translate(0, 0); for (let k = 0; k < 9; k++) { const x = 8 + k * 48; rr(ctx, x, 600, 8, 40, 2); fillStroke(ctx, '#d9a066', 1.5); } rr(ctx, 0, 610, 400, 7, 2); fillStroke(ctx, '#e0b07a', 1.5); rr(ctx, 0, 626, 400, 7, 2); fillStroke(ctx, '#e0b07a', 1.5); ctx.restore();
     ctx.save(); ctx.translate(200, 470); ctx.scale(1.3, 1.3); BUILD_DRAW.windmill(ctx, false, S.time * 3); ctx.restore();
+    }
     for (const it of g.items) {
       if (it.age < .3) { const k = it.age / .3; ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(it.x, it.y, 10 + k * 26, 0, TAU); ctx.stroke(); ctx.restore(); ctx.save(); ctx.globalAlpha = .35 + k * .65; }
       if (it.kind === 'gold') { ctx.fillStyle = 'rgba(255,230,100,.5)'; ctx.beginPath(); ctx.arc(it.x, it.y, it.r + 8 + Math.sin(S.time * 10) * 2, 0, TAU); ctx.fill(); }
@@ -3160,6 +3190,9 @@ function drawMg() {
     }
     hud(`⏱ ${Math.max(0, Math.ceil(g.dur - g.t))}`, `${ft('score')}: ${g.score}`);
   } else {
+    const pondImg = bgOk('pond');
+    if (pondImg) ctx.drawImage(BGI.pond, 0, 0, W, H);
+    else {
     mgBackdrop(true);
     for (const [x, y, s] of [[30, 300, .9], [370, 290, .9], [90, 280, .6], [320, 270, .55]]) drawTree(x, y, s, S.time);
     ctx.save(); ctx.translate(200, 520); ctx.scale(2.3, 2.6); BUILD_DRAW.pond(ctx, false, S.time); ctx.restore();
@@ -3167,9 +3200,15 @@ function drawMg() {
     for (const [x, y] of [[25, 470], [40, 480], [360, 470], [375, 485], [30, 560], [370, 560]]) { ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 4, y - 30, x + Math.sin(S.time + x) * 3, y - 55); ctx.stroke(); ctx.fillStyle = '#7a4a22'; ctx.beginPath(); ctx.ellipse(x + Math.sin(S.time + x) * 3, y - 55, 4, 10, 0, 0, TAU); ctx.fill(); }
     for (const f of g.flies) { const x = f.cx + Math.cos(f.a) * 40, y = f.cy + Math.sin(f.a * 2) * 15; ctx.fillStyle = 'rgba(180,230,255,.8)'; ctx.beginPath(); ctx.ellipse(x - 4, y - 2, 5, 2, -.4, 0, TAU); ctx.ellipse(x + 4, y - 2, 5, 2, .4, 0, TAU); ctx.fill(); ctx.fillStyle = '#3fb6ff'; ctx.fillRect(x - 1, y - 2, 2, 9); }
     ctx.font = `22px ${EMOJI_F}`; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText('🦆', 300 + Math.sin(S.time * .4) * 40, 470); ctx.fillText('🪷', 110, 545);
-    const by = 470 + Math.sin(S.time * 3) * 3 + (g.phase === 'bar' ? Math.sin(S.time * 25) * 4 : 0);
-    ctx.strokeStyle = '#5a3416'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, 260); ctx.quadraticCurveTo(140, 330, 200, by); ctx.stroke();
-    ctx.fillStyle = '#ff4a5e'; ctx.beginPath(); ctx.arc(200, by, 7, Math.PI, TAU); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(200, by, 7, 0, Math.PI); ctx.fill();
+    }
+    const bx0 = pondImg ? 172 : 200, by0 = pondImg ? 424 : 470;
+    const by = by0 + Math.sin(S.time * 3) * 2 + (g.phase === 'bar' ? Math.sin(S.time * 25) * 4 : 0);
+    if (pondImg) {
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; const rp = (S.time * .8) % 1; ctx.globalAlpha = 1 - rp; ctx.beginPath(); ctx.ellipse(bx0, by0 + 6, 10 + rp * 22, 3 + rp * 6, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#4a3020'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(174, 288); ctx.lineTo(bx0, by - 6); ctx.stroke();
+    } else { ctx.strokeStyle = '#5a3416'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, 260); ctx.quadraticCurveTo(140, 330, 200, by); ctx.stroke(); }
+    ctx.fillStyle = '#ff4a5e'; ctx.beginPath(); ctx.arc(bx0, by, 7, Math.PI, TAU); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bx0, by, 7, 0, Math.PI); ctx.fill();
+    ctx.strokeStyle = '#3a2010'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx0, by, 7, 0, TAU); ctx.stroke();
     hud(`🎣 ${g.casts}`, `${ft('caught')}: ${g.caught}`);
     ctx.textAlign = 'center';
     if (g.phase === 'ready' || g.phase === 'wait') {
@@ -3188,7 +3227,7 @@ function drawMg() {
     }
     if (g.msgT > 0) {
       ctx.font = '900 26px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(60,30,10,.85)';
-      ctx.strokeText(g.msg, 200, 350); ctx.fillStyle = '#fff'; ctx.fillText(g.msg, 200, 350);
+      ctx.strokeText(g.msg, 200, 560); ctx.fillStyle = '#fff'; ctx.fillText(g.msg, 200, 560);
     }
   }
   ctx.textAlign = 'left';
