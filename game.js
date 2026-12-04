@@ -1373,7 +1373,7 @@ function refreshUI(force) {
     $('qReward').innerHTML = done ? t('claim') : `${COIN_SVG}${fmt(questReward())}`;
   });
 }
-const COIN_SVG = '<svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#b86e00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3a0" stroke-width="1.8"/></svg>';
+const COIN_SVG = '<img class="coin" src="assets/ui/coin.webp" alt="">';
 
 /* ---------- Quests logic ---------- */
 function questProgress(q) {
@@ -1833,7 +1833,9 @@ function drawFarm() {
     ctx.save(); ctx.globalAlpha = ready ? 1 : .75;
     ctx.fillStyle = '#fff8e8'; ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(bx, by, 15, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.font = '17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, bx, by + 1);
+    const FI = { barn: 'ui_shop', fountain: 'ui_gift' }[b.id];
+    if (FI && bgOk(FI)) { const im = BGI[FI], s2 = 24, h2 = s2 * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, bx - s2 / 2, by - h2 / 2, s2, h2); }
+    else { ctx.font = '17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, bx, by + 1); }
     if (ready) { ctx.fillStyle = '#ff3d6e'; ctx.beginPath(); ctx.arc(bx + 11, by - 11, 5.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
     ctx.restore();
   }
@@ -1847,7 +1849,7 @@ function drawFarm() {
     ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-6, 14); ctx.lineTo(0, 24); ctx.lineTo(6, 14); ctx.fillStyle = can ? '#3fbf4f' : '#ff9b1f'; ctx.fill();
     ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('🔨', 0, 1);
+    if (bgOk('ui_hammer')) ctx.drawImage(BGI.ui_hammer, -13, -13, 26, 26); else ctx.fillText('🔨', 0, 1);
     ctx.restore();
     ctx.font = '900 13px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
     const label = gated ? `🔒 ${NAMES[lang][GATES[S.restored]]}` : `${t('tapToRepair')} ${fmt(BCOST(S.restored))}`;
@@ -1906,8 +1908,8 @@ function drawExpPost(o) {
     ctx.beginPath(); ctx.moveTo(-6 * d, -5); ctx.lineTo(14 * d, -5); ctx.lineTo(20 * d, 0); ctx.lineTo(14 * d, 5); ctx.lineTo(-6 * d, 5); ctx.closePath(); fillStroke(ctx, c, 1.6);
     ctx.restore();
   }
-  ctx.beginPath(); ctx.arc(0, -60, 6, 0, TAU); fillStroke(ctx, '#ffd23f', 1.6);
-  ctx.fillStyle = '#ff5470'; ctx.beginPath(); ctx.moveTo(0, -65); ctx.lineTo(2, -60); ctx.lineTo(0, -55); ctx.lineTo(-2, -60); ctx.fill();
+  if (bgOk('ui_compass')) ctx.drawImage(BGI.ui_compass, -12, -80 + Math.sin(S.time * 2) * 1.5, 24, 28);
+  else { ctx.beginPath(); ctx.arc(0, -60, 6, 0, TAU); fillStroke(ctx, '#ffd23f', 1.6); ctx.fillStyle = '#ff5470'; ctx.beginPath(); ctx.moveTo(0, -65); ctx.lineTo(2, -60); ctx.lineTo(0, -55); ctx.lineTo(-2, -60); ctx.fill(); }
   // backpack
   ctx.save(); ctx.translate(6, -2);
   rr(ctx, -9, -20, 18, 20, 6); fillStroke(ctx, '#ff8a3d', 1.8);
@@ -2778,6 +2780,7 @@ const PUSE = {
 };
 const PICON = { growth: '🌱', legend: '👑', stardust: '✨', rainbow: '🌈', time: '⏳', luck: '🍀', gold: '🪙', vigor: '💪' };
 const pu = id => (PUSE[lang] || PUSE.en)[id];
+const PIMG = (id, cls = 'pIco') => `<img class="${cls}" src="assets/ui/p_${id}.webp" alt="">`;
 const L8 = {
   ru: { cauldron: 'Котёл', cauldText: `Выбери два разных вида слаймов. Смешивание стоит ${MIX_COST} 💜 эссенции — слаймы с фермы не тратятся! Зелье варится 15 минут, потом его можно забрать в сумку 🎒.`,
     needEss: `Нужно ${MIX_COST} 💜. Эссенцию дают жуки, толстяки, мини-игры, секреты и подарки.`, recipesT: 'Книга рецептов', bagT: 'Сумка', bagEmpty: 'Сумка пуста. Свари зелья в бабушкиной лаборатории!',
@@ -2840,7 +2843,7 @@ function brewDone() {
   if (p) {
     const first = !S.recipes[p.id]; S.recipes[p.id] = 1;
     S.inv[p.id] = (S.inv[p.id] || 0) + 1;
-    html = `<div class="pull">${PICON[p.id]}</div><h2>${pt(p.id, 0)}</h2>${first ? `<div class="incLine">${l8('newRec')}</div>` : ''}<p class="story">${pu(p.id)}</p><div class="incLine">${l8('toBag')}</div>`;
+    html = `<div class="pull">${PIMG(p.id, 'pBig')}</div><h2>${pt(p.id, 0)}</h2>${first ? `<div class="incLine">${l8('newRec')}</div>` : ''}<p class="story">${pu(p.id)}</p><div class="incLine">${l8('toBag')}</div>`;
     sfx.fanfare(); haptic('medium');
   } else { S.ess += 2; html = `<div class="pull">🫧</div><p class="story">${l8('mud')}</p>`; sfx.nope(); }
   save();
@@ -2849,13 +2852,13 @@ function brewDone() {
 }
 function openRecipes() {
   const book = POTIONS.map(p => S.recipes[p.id]
-    ? `<div class="recipe got">${PICON[p.id]} <b>${pt(p.id, 0)}</b> — ${pu(p.id)} <i class="small">(${l8('have')}: ${S.inv[p.id] || 0})</i></div>`
+    ? `<div class="recipe got">${PIMG(p.id)} <b>${pt(p.id, 0)}</b> — ${pu(p.id)} <i class="small">(${l8('have')}: ${S.inv[p.id] || 0})</i></div>`
     : `<div class="recipe">❔ <i>${pt(p.id, 1)}</i></div>`).join('');
   featScreen(l8('recipesT') + ` (${POTIONS.filter(p => S.recipes[p.id]).length}/${POTIONS.length})`, `<div class="dlist">${book}</div>`);
 }
 function openBag() {
   const ids = POTIONS.map(p => p.id).filter(id => S.inv[id] > 0);
-  const rows = ids.map(id => `<div class="drow"><span class="dTxt"><span style="font-size:1.05em">${PICON[id]} ${pt(id, 0)} ×${S.inv[id]}</span><small>${pu(id)}</small></span>${fbtn('use_' + id, 'tiny', l8('drink'))}</div>`).join('');
+  const rows = ids.map(id => `<div class="drow"><span class="dTxt"><span style="font-size:1.05em">${PIMG(id)} ${pt(id, 0)} ×${S.inv[id]}</span><small>${pu(id)}</small></span>${fbtn('use_' + id, 'tiny', l8('drink'))}</div>`).join('');
   featScreen('🎒 ' + l8('bagT'), ids.length ? `<div class="dlist">${rows}</div>` : `<div class="bigIco">🎒</div><p class="story">${l8('bagEmpty')}</p>`);
   for (const id of ids) on('use_' + id, () => {
     if (!(S.inv[id] > 0)) return;
@@ -3172,6 +3175,7 @@ for (const k in SPW) for (const v of ['', '_b']) {
   const im = new Image(); im.src = `assets/sp_${k}${v}.webp`; BGI['sp_' + k + v] = im;
   if (!v) im.onload = () => { const b = BUILDS.find(x => x.id === k); if (b) { b.w = SPW[k] * .9; b.h = SPW[k] * im.naturalHeight / im.naturalWidth * .92; } };
 }
+for (const k of ['chest', 'hammer', 'shop', 'gift', 'compass']) { const im = new Image(); im.src = `assets/ui/${k}.webp`; BGI['ui_' + k] = im; }
 const sprOf = (id, broken) => { const k = 'sp_' + id + (broken ? '_b' : ''); return SPW[id] && bgOk(k) ? BGI[k] : null; };
 function mgBackdrop(calm) {
   const sky = ctx.createLinearGradient(0, 0, 0, 300);
@@ -3855,7 +3859,7 @@ function render() {
   if (!S.mg && (S.view === 'board' || S.view === 'forest')) drawResRow();
   if (drag && drag.moved && !S.mg) drawSlime(ctx, drag.x, drag.y - 10, slimeR(drag.l) * 1.15, drag.l, { ly: 1, time: S.time, squash: -.05, forest: !!drag.forest });
   if (S.modal === 'unlock') iconCanvas($('unlockHero'), S.unlockLvl);
-  if (S.modal === 'level') { const [c, w, h] = prepCanvas($('chestHero')); drawChest(c, w / 2, h * .62, w * .55, S.time); }
+  if (S.modal === 'level') { const [c, w, h] = prepCanvas($('chestHero')); if (bgOk('ui_chest')) { const im = BGI.ui_chest, sw = w * .82, sh = sw * im.naturalHeight / im.naturalWidth; c.drawImage(im, (w - sw) / 2, h * .55 - sh / 2 + Math.sin(S.time * 3) * 3, sw, sh); } else drawChest(c, w / 2, h * .62, w * .55, S.time); }
   if (S.modal === 'build' && buildSel >= 0) {
     const [c, w, h] = prepCanvas($('buildHero')), b = BUILDS[buildSel];
     const sc = Math.min(w / (b.w + 40), h / (b.h + 40));

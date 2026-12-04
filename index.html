@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#6ec6ff">
 <title>Слаймо-ферма</title>
-<link rel="stylesheet" href="style.css?v=1796377248">
-<script src="tg-config.js?v=1796377248"></script>
+<link rel="stylesheet" href="style.css?v=1796378172">
+<script src="tg-config.js?v=1796378172"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -20,16 +20,16 @@
       <div class="xpCol"><span class="xpLbl"><span data-i18n="level"></span> <b id="plvl2">1</b></span><div class="xpBar"><i id="xpFill"></i></div></div>
     </div>
     <div class="coinBox">
-      <div class="coinRow"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#b86e00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3a0" stroke-width="1.8"/></svg><b id="coins">0</b></div>
+      <div class="coinRow"><img class="coin" src="assets/ui/coin.webp" alt=""><b id="coins">0</b></div>
       <div class="rate"><span class="rateTxt">+<b id="rate">0</b> <span data-i18n="perSec"></span></span><span id="boostTag" class="boostTag">x2</span></div>
-      <div class="tags"><span id="starTag" class="essTag starTag" hidden>⭐<b id="starN">0</b></span><span id="essTag" class="essTag" hidden>💜<b id="ess">0</b></span></div>
+      <div class="tags"><span id="starTag" class="essTag starTag" hidden><img class="tIco" src="assets/ui/star.webp" alt=""><b id="starN">0</b></span><span id="essTag" class="essTag" hidden><img class="tIco" src="assets/ui/essence.webp" alt=""><b id="ess">0</b></span></div>
     </div>
     <div class="topBtns">
       <button class="round sm xmas" id="btnAdvent" aria-label="advent" hidden><span style="font-size:1.35em;line-height:1">🎄</span><i class="dot" id="advDot"></i></button>
       <button class="round sm teal" id="btnExp" aria-label="expeditions"><span style="font-size:1.25em;line-height:1">🧭</span><i class="dot" id="expDot"></i></button>
-      <button class="round sm green" id="btnDaily" aria-label="daily"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ffd9d9"/><path d="M8 3v4M16 3v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M8 15l3 3 5-6" stroke="#2fae4f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="dot" id="dailyDot"></i></button>
-      <button class="round sm" id="btnMenu" aria-label="menu"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="2.6" rx="1.3" fill="#fff"/><rect x="4" y="10.7" width="16" height="2.6" rx="1.3" fill="#fff"/><rect x="4" y="15.4" width="16" height="2.6" rx="1.3" fill="#fff"/></svg></button>
-      <button class="round sm bag" id="btnBag" aria-label="bag"><span style="font-size:1.3em;line-height:1">🎒</span><i class="cnt" id="bagN" hidden>0</i></button>
+      <button class="round sm green" id="btnDaily" aria-label="daily"><img class="uiIco" src="assets/ui/daily.webp" alt=""><i class="dot" id="dailyDot"></i></button>
+      <button class="round sm" id="btnMenu" aria-label="menu"><img class="uiIco" src="assets/ui/settings.webp" alt=""></button>
+      <button class="round sm bag" id="btnBag" aria-label="bag"><img class="uiIco" src="assets/ui/bag.webp" alt=""><i class="cnt" id="bagN" hidden>0</i></button>
       <button class="round sm" id="btnSound" hidden aria-label="sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path class="cross" d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
@@ -47,7 +47,7 @@
   <button id="btnMergeAll" hidden>🔗 <span data-i18n="mergeAll"></span> <b id="pairsN">0</b></button>
 
   <div id="bottom">
-    <button class="round big shopB" id="btnShopB" aria-label="shop"><svg viewBox="0 0 24 24"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#fff4dc"/><rect x="9.5" y="14" width="5" height="7" rx="1" fill="#c98a52"/><path d="M2.5 9.5L4.5 4h15l2 5.5c0 1.4-1.1 2.3-2.4 2.3s-2.3-.9-2.3-2.3c0 1.4-1.1 2.3-2.4 2.3S12 10.9 12 9.5c0 1.4-1.1 2.3-2.4 2.3S7.2 10.9 7.2 9.5c0 1.4-1 2.3-2.3 2.3S2.5 10.9 2.5 9.5z" fill="#ff5f7e"/><path d="M7.2 9.5L8.4 4M12 9.5V4M16.8 9.5L15.6 4" stroke="#fff" stroke-width="1.6"/></svg><span class="vLbl" data-i18n="shopB"></span></button>
+    <button class="round big shopB" id="btnShopB" aria-label="shop"><img class="uiIco" src="assets/ui/shop.webp" alt=""><span class="vLbl" data-i18n="shopB"></span></button>
     <button class="round big teal" id="btnView" aria-label="view">
       <svg class="icoFarm" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#fff"/></svg>
       <svg class="icoSlime" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#ff8fc8" stroke="#fff" stroke-width="2"/><circle cx="9" cy="12" r="1.6" fill="#2b1033"/><circle cx="15" cy="12" r="1.6" fill="#2b1033"/><path d="M9.5 15.5q2.5 2 5 0" stroke="#2b1033" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
@@ -55,11 +55,11 @@
     </button>
     <button class="btn buy" id="btnBuy">
       <canvas id="buyIcon"></canvas>
-      <span class="buyTxt"><span data-i18n="buy"></span><span class="price"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#b86e00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3a0" stroke-width="1.8"/></svg><b id="price">0</b></span></span>
+      <span class="buyTxt"><span data-i18n="buy"></span><span class="price"><img class="coin" src="assets/ui/coin.webp" alt=""><b id="price">0</b></span></span>
     </button>
     <button class="round big orange" id="btnBoost" aria-label="boost"><b class="x2">x2</b><span id="boostTime"></span><span class="adBadge">AD</span></button>
-    <button class="round big pink" id="btnGift" aria-label="gift"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#fff"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ffe3f0"/><rect x="10.5" y="7" width="3" height="14" fill="#ff5fa2"/><path d="M12 7C10 3 6 4 7.5 6.5 8.3 7.6 12 7 12 7zM12 7c2-4 6-3 4.5-.5C15.7 7.6 12 7 12 7z" fill="#ff5fa2"/></svg><span class="adBadge">AD</span></button>
-    <button class="round big bag" id="btnBagB" aria-label="bag"><svg viewBox="0 0 24 24"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5" stroke="#8a4a14" stroke-width="2" fill="none"/><rect x="4" y="6" width="16" height="16" rx="5" fill="#ffb36b"/><rect x="4" y="6" width="16" height="7" rx="4" fill="#e8742c"/><rect x="8" y="14.5" width="8" height="5" rx="1.6" fill="#ffd3a1"/><circle cx="12" cy="12.6" r="1.3" fill="#ffe066"/></svg><span class="vLbl" data-i18n="bagB"></span><i class="cnt" id="bagN2" hidden>0</i></button>
+    <button class="round big pink" id="btnGift" aria-label="gift"><img class="uiIco" src="assets/ui/gift.webp" alt=""><span class="adBadge">AD</span></button>
+    <button class="round big bag" id="btnBagB" aria-label="bag"><img class="uiIco" src="assets/ui/bag.webp" alt=""><span class="vLbl" data-i18n="bagB"></span><i class="cnt" id="bagN2" hidden>0</i></button>
   </div>
 
   <img id="sideMila" src="assets/mila_happy.webp" alt="">
@@ -110,7 +110,7 @@
       <div class="ribbon" data-i18n="slotTitle"></div>
       <div class="adIco">🌱</div>
       <p class="story" data-i18n="slotText"></p>
-      <button class="btn" id="btnSlotBuy"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#b86e00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3a0" stroke-width="1.8"/></svg><b id="slotCost">0</b></button>
+      <button class="btn" id="btnSlotBuy"><img class="coin" src="assets/ui/coin.webp" alt=""><b id="slotCost">0</b></button>
       <button class="btn ad" id="btnSlotAd"><svg viewBox="0 0 24 24" class="ico"><rect x="2" y="5" width="15" height="14" rx="3" fill="#fff"/><path d="M17 10l5-3v10l-5-3z" fill="#fff"/></svg><span data-i18n="slotAd"></span></button>
       <button class="btn ghost" id="btnSlotNo"><span data-i18n="close"></span></button>
     </div>
@@ -222,7 +222,7 @@
       <div class="ribbon" data-i18n="levelUp"></div>
       <div class="bigLvl" id="lvlBig">2</div>
       <canvas class="hero" id="chestHero"></canvas>
-      <div class="bigCoins"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#b86e00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3a0" stroke-width="1.8"/></svg><b id="lvlReward">0</b></div>
+      <div class="bigCoins"><img class="coin" src="assets/ui/coin.webp" alt=""><b id="lvlReward">0</b></div>
       <button class="btn ad" id="btnLvlX2"><svg viewBox="0 0 24 24" class="ico"><rect x="2" y="5" width="15" height="14" rx="3" fill="#fff"/><path d="M17 10l5-3v10l-5-3z" fill="#fff"/></svg><span data-i18n="collectX2"></span></button>
       <button class="btn" id="btnLvlOk"><span data-i18n="collect"></span></button>
     </div>
@@ -232,7 +232,7 @@
     <div class="panel">
       <div class="ribbon" data-i18n="welcomeBack"></div>
       <p class="story" data-i18n="offlineText"></p>
-      <div class="bigCoins"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#b86e00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3a0" stroke-width="1.8"/></svg><b id="offAmount">0</b></div>
+      <div class="bigCoins"><img class="coin" src="assets/ui/coin.webp" alt=""><b id="offAmount">0</b></div>
       <button class="btn ad" id="btnOffX2"><svg viewBox="0 0 24 24" class="ico"><rect x="2" y="5" width="15" height="14" rx="3" fill="#fff"/><path d="M17 10l5-3v10l-5-3z" fill="#fff"/></svg><span data-i18n="collectX2"></span></button>
       <button class="btn" id="btnOffOk"><span data-i18n="collect"></span></button>
     </div>
@@ -246,6 +246,6 @@
     </div>
   </div>
 </div>
-<script src="game.js?v=1796377248"></script>
+<script src="game.js?v=1796378172"></script>
 </body>
 </html>
