@@ -1688,7 +1688,7 @@ function updatePen(dt) {
   const live = SLOT_ORDER.slice(0, n).filter(i => S.board[i]);
   for (const i of live) {
     const c = S.board[i], p = posOf(i);
-    if (c.k !== 's' || (drag && drag.moved && drag.from === i)) { p.hop = 0; p.h = 0; continue; }
+    if (c.k !== 's' || (drag && drag.moved && drag.from === i) || mfxOf(i)) { if (c.k !== 's' || !mfxOf(i)) { p.hop = 0; p.h = 0; } continue; }
     if (p.hop > 0) {
       p.hop += dt / .42;
       const k = Math.min(1, p.hop), e = k * k * (3 - 2 * k);
@@ -1796,7 +1796,80 @@ function pairsAvailable() {
   for (const k in seen) n += Math.floor(seen[k] / 2);
   return n;
 }
+// v16: animated "merge all" — pairs wobble, pull together with a jelly bridge, then pop into the new slime
+const MFX = [];
+const MFX_T = .75; // seconds per pair
+const mfxOf = i => MFX.find(m => m.a === i || m.b === i);
 function mergeAll() {
+  if (S.view !== 'board' || S.mg) return mergeAllNow();
+  const by = {};
+  for (const i of SLOT_ORDER.slice(0, S.slots)) { const c = S.board[i]; if (c && c.k === 's' && !mfxOf(i) && !(drag && drag.from === i)) (by[c.l] = by[c.l] || []).push(i); }
+  const pairs = [];
+  for (const l of Object.keys(by).map(Number).sort((a, b) => a - b)) {
+    const arr = by[l].slice();
+    while (arr.length > 1) { // pair each slime with its nearest same-level neighbour
+      const a = arr.shift(), pa = posOf(a); let bi = 0, bd = 1e9;
+      arr.forEach((j, k) => { const q = posOf(j), d = Math.hypot(q.x - pa.x, q.y - pa.y); if (d < bd) { bd = d; bi = k; } });
+      pairs.push([a, arr.splice(bi, 1)[0], l]);
+    }
+  }
+  const base = MFX.length;
+  pairs.forEach(([a, b, l], k) => MFX.push({ a, b, l, t: -(base + k) * .22, n: base + k }));
+  if (pairs.length) MFX.total = (MFX.total || 0) + pairs.length;
+  return pairs.length;
+}
+function updateMFX(dt) {
+  if (!MFX.length) return;
+  for (const m of MFX) {
+    const A = S.board[m.a], B = S.board[m.b];
+    if (!A || !B || A.k !== 's' || B.k !== 's' || A.l !== m.l || B.l !== m.l) { m.dead = 1; continue; }
+    const t0 = m.t; m.t += dt;
+    const pa = posOf(m.a), pb = posOf(m.b);
+    if (m.t > 0 && t0 <= 0) { m.ax = pa.x; m.ay = pa.y; m.bx = pb.x; m.by = pb.y; sfx.pick(); }
+    if (m.t <= 0) continue;
+    pa.hop = pb.hop = 0; pa.h = pb.h = 0; pa.wait = pb.wait = 2;
+    const k = Math.min(1, m.t / MFX_T), pull = k < .3 ? 0 : Math.pow((k - .3) / .7, 2.2);
+    const mx = (m.ax + m.bx) / 2, my = (m.ay + m.by) / 2;
+    pa.x = m.ax + (mx - m.ax) * pull; pa.y = m.ay + (my - m.ay) * pull;
+    pb.x = m.bx + (mx - m.bx) * pull; pb.y = m.by + (my - m.by) * pull;
+    if (k >= 1) {
+      m.dead = 1;
+      pb.x = pb.hx = clamp(mx, PEN.x0, PEN.x1); pb.y = pb.hy = clamp(my, PEN.y0, PEN.y1); pb.wait = rand(1, 2);
+      quietMerge = true; mergeInto(m.a, m.b); quietMerge = false;
+      const l = Math.min(MAX, m.l + 1);
+      sfx.goo(m.l, .7); tone(520 * Math.pow(1.06, m.n), 780 * Math.pow(1.06, m.n), .14, 'triangle', .13); thump(120, .18, .25);
+      ring(mx, my, l, 1.1 + l * .05); burst(mx, my, l, 10, ['#ffffff', '#fff3a0', LV[l].light]);
+      if (S.board[m.b]) S.board[m.b].pop = 1.2;
+    }
+  }
+  for (let k = MFX.length - 1; k >= 0; k--) if (MFX[k].dead) MFX.splice(k, 1);
+  if (!MFX.length && MFX.total) {
+    const n = MFX.total; MFX.total = 0;
+    sfx.merge(Math.min(MAX, S.maxLvl)); haptic('medium');
+    if (n > 1) floatText(W / 2, 330, (lang === 'ru' ? 'Слияний: ' : 'Merges: ') + n + '!', { coin: false, c: '#ffe066', size: 26, life: 1.4 });
+  }
+}
+// draw-time helpers: stretch toward the partner + jelly bridge
+function mfxStretch(i) {
+  const m = mfxOf(i); if (!m || m.t <= 0) return null;
+  const k = Math.min(1, m.t / MFX_T), me = posOf(i), o = posOf(m.a === i ? m.b : m.a);
+  const wob = k < .3 ? Math.sin(m.t * 60) * .06 : 0, s = k < .3 ? 0 : Math.pow((k - .3) / .7, 1.5) * .28;
+  return { ang: Math.atan2(o.y - me.y, o.x - me.x), s, wob };
+}
+function drawMfxBridges() {
+  for (const m of MFX) {
+    if (m.t <= 0 || m.dead) continue;
+    const k = Math.min(1, m.t / MFX_T); if (k < .62) continue;
+    const pa = posOf(m.a), pb = posOf(m.b), L = LV[m.l], r = slimeR(m.l) * .86, w = r * (.2 + (k - .62) * 1.3);
+    const dx = pb.x - pa.x, dy = pb.y - pa.y, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2, pinch = w * (1 - k) * .9;
+    ctx.save(); ctx.globalAlpha = .92; ctx.fillStyle = L.c;
+    ctx.beginPath();
+    ctx.moveTo(pa.x + nx * w, pa.y + ny * w); ctx.quadraticCurveTo(mx + nx * (w - pinch), my + ny * (w - pinch), pb.x + nx * w, pb.y + ny * w);
+    ctx.lineTo(pb.x - nx * w, pb.y - ny * w); ctx.quadraticCurveTo(mx - nx * (w - pinch), my - ny * (w - pinch), pa.x - nx * w, pa.y - ny * w);
+    ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(60,30,40,.35)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+  }
+}
+function mergeAllNow() {
   const by = {};
   for (const i of SLOT_ORDER.slice(0, S.slots)) { const c = S.board[i]; if (c && c.k === 's') (by[c.l] = by[c.l] || []).push(i); }
   let n = 0, top = -1;
@@ -1827,6 +1900,7 @@ function mergeInto(from, to) {
   stat('merge'); addXP(l + 1);
   const [x, y] = cellXY(to); burst(x, y, l, 16 + l * 2);
   if (l >= 6) ring(x, y, l, 1.5 + l * .08);
+  if (!quietMerge) { ring(x, y, l, 1 + l * .05); sfx.goo(Math.max(0, l - 1), .6); }
   if (l >= 9) S.flash = Math.min(.6, (l - 8) * .07);
   if (!quietMerge) sfx.merge(l);
   haptic(l >= 9 ? 'heavy' : 'medium');
@@ -2060,37 +2134,27 @@ function drawFarm() {
   const FE = { well: '🪣', barn: '🛒', windmill: '🎮', house: '⚗️', greenhouse: '🌱', pond: '🎣', fountain: '🎁' };
   for (let i = 0; i < S.restored; i++) {
     const b = BUILDS[i], e = FE[b.id]; if (!e) continue;
-    const ready = featureReady(i), bx = b.x + (b.id === 'windmill' ? -30 : 0), by = Math.max(150, b.y - b.h + (b.id === 'windmill' ? 40 : 0)) + (ready ? Math.sin(S.time * 4 + i) * 4 : 0);
-    ctx.save(); ctx.globalAlpha = ready ? 1 : .75;
-    ctx.fillStyle = '#fff8e8'; ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(bx, by, 15, 0, TAU); ctx.fill(); ctx.stroke();
-    const FI = { barn: 'ui_shop', fountain: 'ui_gift' }[b.id];
-    if (FI && bgOk(FI)) { const im = BGI[FI], s2 = 24, h2 = s2 * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, bx - s2 / 2, by - h2 / 2, s2, h2); }
-    else { ctx.font = '17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, bx, by + 1); }
-    if (ready) { ctx.fillStyle = '#ff3d6e'; ctx.beginPath(); ctx.arc(bx + 11, by - 11, 5.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
-    ctx.restore();
+    const ready = featureReady(i); if (ready) sparkle(b.x + (b.id === 'windmill' ? -30 : 0), Math.max(150, b.y - b.h + (b.id === 'windmill' ? 40 : 0)) + 10, i);
   }
   ctx.textBaseline = 'alphabetic';
   // next building marker
   if (S.restored < BUILDS.length) {
     const b = BUILDS[S.restored], gated = S.maxLvl < GATES[S.restored], can = !gated && S.coins >= BCOST(S.restored);
-    const mx = b.x, my = Math.max(165, b.y - b.h - 18) + Math.sin(S.time * 4) * 5;
-    ctx.save(); ctx.translate(mx, my);
-    ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.fillStyle = can ? '#3fbf4f' : '#ff9b1f'; ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-6, 14); ctx.lineTo(0, 24); ctx.lineTo(6, 14); ctx.fillStyle = can ? '#3fbf4f' : '#ff9b1f'; ctx.fill();
-    ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    if (bgOk('ui_hammer')) ctx.drawImage(BGI.ui_hammer, -13, -13, 26, 26); else ctx.fillText('🔨', 0, 1);
-    ctx.restore();
-    ctx.font = '900 13px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
-    const label = gated ? `🔒 ${NAMES[lang][GATES[S.restored]]}` : `${t('tapToRepair')} ${fmt(BCOST(S.restored))}`;
-    ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(label, mx, my - 26); ctx.fillStyle = can ? '#c6ff9e' : '#ffe066'; ctx.fillText(label, mx, my - 26);
+    if (can) for (let k = 0; k < 3; k++) sparkle(b.x - 30 + k * 30, b.y - b.h * .6 - (k % 2) * 18, k * 2);
   }
 }
 
 /* ================= v11: farm field objects (forest path, expedition post, workshop) ================= */
 const TAGQ = [];
-function objTag(x, y, txt, dot, lock) { TAGQ.push(() => objTag2(x, y, txt, dot, lock)); }
+// v16: clean farm — no labels/bubbles; a small golden sparkle marks where something is ready
+function sparkle(x, y, i) {
+  const a = S.time * 3 + i; ctx.save(); ctx.translate(x, y + Math.sin(a) * 3); ctx.rotate(S.time * .8 + i); const s = 7 + Math.sin(a * 1.7) * 1.5;
+  ctx.globalAlpha = .55; ctx.fillStyle = '#fff6b0'; ctx.beginPath(); ctx.arc(0, 0, s * 1.5, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath();
+  for (let k = 0; k < 8; k++) { const r = k % 2 ? s * .38 : s; ctx.lineTo(Math.cos(k * Math.PI / 4) * r, Math.sin(k * Math.PI / 4) * r); }
+  ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+function objTag(x, y, txt, dot, lock) { if (dot) TAGQ.push(() => sparkle(x, y - 30, x)); }
 function objTag2(x, y, txt, dot, lock) {
   ctx.save();
   ctx.font = '900 11px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2139,8 +2203,6 @@ function drawExpPost(o) {
     ctx.beginPath(); ctx.moveTo(-6 * d, -5); ctx.lineTo(14 * d, -5); ctx.lineTo(20 * d, 0); ctx.lineTo(14 * d, 5); ctx.lineTo(-6 * d, 5); ctx.closePath(); fillStroke(ctx, c, 1.6);
     ctx.restore();
   }
-  if (bgOk('ui_compass')) ctx.drawImage(BGI.ui_compass, -12, -80 + Math.sin(S.time * 2) * 1.5, 24, 28);
-  else { ctx.beginPath(); ctx.arc(0, -60, 6, 0, TAU); fillStroke(ctx, '#ffd23f', 1.6); ctx.fillStyle = '#ff5470'; ctx.beginPath(); ctx.moveTo(0, -65); ctx.lineTo(2, -60); ctx.lineTo(0, -55); ctx.lineTo(-2, -60); ctx.fill(); }
   // backpack
   ctx.save(); ctx.translate(6, -2);
   rr(ctx, -9, -20, 18, 20, 6); fillStroke(ctx, '#ff8a3d', 1.8);
@@ -2218,7 +2280,7 @@ function drawEvents() {
   if (S.wild) {
     const w = S.wild, hop = Math.abs(Math.sin(w.hop)) * 16;
     ctx.fillStyle = 'rgba(20,60,10,.25)'; ctx.beginPath(); ctx.ellipse(w.x, w.y + 18, 16, 5, 0, 0, TAU); ctx.fill();
-    drawSlime(ctx, w.x, w.y - hop, 22, w.l, { lx: Math.sign(w.vx), ly: .2, time: S.time, squash: -Math.cos(w.hop * 2) * .08, santa: EVENT_NY, scarf: EVENT_NY });
+    drawSlime(ctx, w.x, w.y - hop, 22, w.l, { lx: Math.sign(w.vx), ly: .2, time: S.time, squash: -Math.cos(w.hop * 2) * .08, scarf: EVENT_NY });
     ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.85)';
     ctx.strokeText(t('catchMe'), w.x, w.y - hop - 30); ctx.fillStyle = '#ffe066'; ctx.fillText(t('catchMe'), w.x, w.y - hop - 30);
   }
@@ -3679,6 +3741,7 @@ canvas.addEventListener('pointerdown', e => {
   if (i < 0 || !S.board[i]) return;
   if (S.board[i].k === 'b') { openBox(i); return; }
   if (S.board[i].k === 'e') { tapEgg(i); return; }
+  if (mfxOf(i)) return;
   drag = { id: e.pointerId, from: i, l: S.board[i].l, x, y, sx: x, sy: y, moved: false };
   try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
 });
@@ -3850,7 +3913,7 @@ function update(dt) {
   S.time += dt;
   if (S.boostT > 0) S.boostT = Math.max(0, S.boostT - dt);
   const mult = (S.boostT > 0 ? 2 : 1) * farmMult();
-  if (S.view === 'board' && !S.mg) updatePen(dt);
+  if (S.view === 'board' && !S.mg) { updatePen(dt); updateMFX(dt); } else if (MFX.length) { MFX.forEach(m => { m.t = Math.max(m.t, MFX_T); }); updateMFX(0); }
   if (questHintT > 0) questHintT -= dt;
   if (S.modal !== 'intro') {
     S.board.forEach((c, i) => {
@@ -3999,6 +4062,7 @@ function drawPenChip() {
 }
 function drawBoard() {
   const order = SLOT_ORDER.slice(0, S.slots).filter(i => S.board[i] && !(drag && drag.moved && drag.from === i)).sort((a, b) => posOf(a).y - posOf(b).y);
+  drawMfxBridges();
   for (const i of order) {
     const c = S.board[i], p = posOf(i), x = p.x, y = p.y - p.h;
     const s = 1 + Math.sin(c.pop * Math.PI) * .3;
@@ -4012,7 +4076,10 @@ function drawBoard() {
     if (p.hop > 0) { lx = p.dir * .6; ly = .1; }
     if (drag && drag.moved) { const dx = drag.x - x, dy = drag.y - y, d = Math.hypot(dx, dy) || 1; lx = dx / d; ly = dy / d; }
     const bo = c.boing > 0 ? Math.sin(c.boing / .28 * Math.PI) : 0, nx = c.nope > 0 ? Math.sin(c.nope * 40) * 3 : 0;
-    drawSlime(ctx, x + nx, y - bo * 10, r * (1 + bo * .08), c.l, { squash: sq + bo * .18, blink: c.blink, happy: c.happy > 0, boing: c.boing > 0, tired: c.milk < 1 && c.boing <= 0, lx, ly, time: S.time, santa: EVENT_NY });
+    const st = mfxStretch(i);
+    if (st) { ctx.save(); ctx.translate(x, y); ctx.rotate(st.ang); ctx.scale(1 + st.s + st.wob, 1 - st.s * .55 - st.wob); ctx.rotate(-st.ang); ctx.translate(-x, -y); }
+    drawSlime(ctx, x + nx, y - bo * 10, r * (1 + bo * .08), c.l, { squash: sq + bo * .18, blink: c.blink, happy: c.happy > 0, boing: c.boing > 0, tired: c.milk < 1 && c.boing <= 0, lx, ly, time: S.time });
+    if (st) ctx.restore();
     if (c.milk < MILK && p.hop <= 0) {
       const bw2 = 30, bx = x - bw2 / 2, by = p.y + r + 6;
       ctx.fillStyle = 'rgba(40,30,20,.35)'; rr(ctx, bx, by, bw2, 4, 2); ctx.fill();
