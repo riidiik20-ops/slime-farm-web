@@ -708,12 +708,12 @@ const TEXT = {
     rbTitle: 'Звёздный сад', rbText: 'Отправь слаймов в бабушкину сказку — и они вернутся звёздами! Ферма начнётся заново, но звёзды навсегда ускорят доход.',
     rbNow: 'Звёзд сейчас', rbInc: 'к доходу', rbAfter: 'станет', rbGo: 'Отправить в сказку', rbNeed: 'Перерождение откроется, когда вырастишь слайма',
     rbKeep: 'Останутся: звёзды, постройки и их уровни, декор, эссенция, зелья, коллекция, достижения, уровень игрока',
-    rbReset: 'Начнутся заново: слаймы на грядках и монеты', rbSay: 'Новая весна на ферме! У нас уже {n} ⭐ — теперь всё будет расти быстрее!',
+    rbReset: 'Начнутся заново: слаймы в загоне и монеты', rbSay: 'Новая весна на ферме! У нас уже {n} ⭐ — теперь всё будет расти быстрее!',
     upTitle: 'Улучшения построек', upText: 'Каждый уровень постройки даёт +5% к доходу. Улучшение идёт по таймеру — одно за раз.',
     upLv: 'ур.', upMin: 'мин', upPer: 'за уровень', upMax: 'Максимальный уровень', upBusy: 'Сначала дождись текущего улучшения', upDone: 'улучшено до ур.', upNone: 'Сначала почини постройки',
     mergeAll: 'Соединить', tiredHint: 'Слайм устал! Погладь других, а он отдохнёт', slotOrder: 'Сначала открой соседнюю грядку',
-    slotTitle: 'Новая грядка', slotText: 'Открой ещё одно место для слайма!', slotAd: 'Открыть за рекламу',
-    needSlime: 'Нужен слайм:', wildCome: 'Дикий слайм на грядке! Лови!', wildGot: 'Дикий слайм пойман!', catchMe: 'Поймай!',
+    slotTitle: 'Больше места', slotText: 'Расширь загон: ещё одно место для слайма!', slotAd: 'Открыть за рекламу',
+    needSlime: 'Нужен слайм:', wildCome: 'Дикий слайм в загоне! Лови!', wildGot: 'Дикий слайм пойман!', catchMe: 'Поймай!',
     ghostTitle: 'Прозрачный слайм!', ghostText: 'Ты поймал редкого прозрачного слайма! Целые сутки он живёт на ферме и даёт +25% к доходу.',
     dailyTitle: 'Задания дня', dailySub: 'Обновляются каждый день', dChest: 'Сундук',
     d_merge: 'Соедини слаймов', d_tap: 'Погладь слаймов', d_buy: 'Купи слаймов', d_gift: 'Открой подарки', d_wild: 'Поймай дикого слайма', d_ghost: 'Поймай прозрачного слайма',
@@ -729,8 +729,8 @@ const TEXT = {
     adGiftTitle: 'Подарок', adGiftText: 'Посмотри короткую рекламу и получи подарок: {n} монет!',
     toFarm: 'Идём на ферму…', toSlimes: 'Идём к слаймам…',
     how: ['Нажимай «Купить», чтобы получить нового слайма.', 'Перетащи слайма на такого же — они сольются в нового, более редкого.',
-      'Слаймы сами приносят монетки, даже когда ты не в игре (до 4 часов).', 'Нажимай на слаймов — они поделятся монетками. Устал? Погладь других, пока он отдыхает!', 'Кнопка «Соединить» объединяет все пары сразу.', 'Лови диких и прозрачных слаймов, которые иногда пробегают по грядкам!', '«Купить» даёт яйцо — тапай по нему, чтобы слайм вылупился быстрее. Бывают редкие!', 'Тапай по жукам, пока они не разделили слайма, лопай толстяков и перекати-поле!', 'Сияющие клетки на время дают ×3 доход или безлимитные тапы.', 'В бабушкиной лаборатории вари зелья из эссенции 💜 — они попадают в сумку 🎒, оттуда их можно выпить.', 'Одинаковые украшения копятся: 3 копии улучшают украшение до следующего уровня.', 'После Зефирки открывается Лес слаймов 🌲 (тропинка слева на ферме): лесные слаймы покупаются за монеты и дают эссенцию 💜.', 'Кнопка 🧭 — экспедиции: отправь слайма на луг, в лес или горы, и он вернётся с монетами, эссенцией, семенами и зельями.', 'Две Легенды дают звезду ⭐. Вырастив Солнышко, можно отправить ферму в «Звёздный сад»: начать заново со звёздами — постоянным бонусом к доходу.', 'На ферме кнопка 🔨 улучшает починенные постройки: +5% к доходу за уровень.',
-      'Открывай подарочные коробки, которые появляются на грядках.', 'Выполняй задания вверху экрана и забирай награды.',
+      'Слаймы сами приносят монетки, даже когда ты не в игре (до 4 часов).', 'Нажимай на слаймов — они поделятся монетками. Устал? Погладь других, пока он отдыхает!', 'Кнопка «Соединить» объединяет все пары сразу.', 'Лови диких и прозрачных слаймов, которые иногда пробегают по загону!', '«Купить» даёт яйцо — тапай по нему, чтобы слайм вылупился быстрее. Бывают редкие!', 'Тапай по жукам, пока они не разделили слайма, лопай толстяков и перекати-поле!', 'Сияющие круги на траве на время дают ×3 доход или безлимитные тапы. Перетащи туда слайма!', 'В бабушкиной лаборатории вари зелья из эссенции 💜 — они попадают в сумку 🎒, оттуда их можно выпить.', 'Одинаковые украшения копятся: 3 копии улучшают украшение до следующего уровня.', 'После Зефирки открывается Лес слаймов 🌲 (тропинка слева на ферме): лесные слаймы покупаются за монеты и дают эссенцию 💜.', 'Кнопка 🧭 — экспедиции: отправь слайма на луг, в лес или горы, и он вернётся с монетами, эссенцией, семенами и зельями.', 'Две Легенды дают звезду ⭐. Вырастив Солнышко, можно отправить ферму в «Звёздный сад»: начать заново со звёздами — постоянным бонусом к доходу.', 'На ферме кнопка 🔨 улучшает починенные постройки: +5% к доходу за уровень.',
+      'Открывай подарочные коробки, которые появляются в загоне.', 'Выполняй задания вверху экрана и забирай награды.',
       'Кнопка «Ферма» — чини бабушкины постройки, каждая даёт +15% к доходу.', 'Собери все 20 слаймов в Слаймопедии и вырасти Легендарного!'] },
   en: { perSec: 'per sec', buy: 'Buy', start: 'Let\'s go!', level: 'Level', farm: 'Farm', slimes: 'Slimes', shopB: 'Shop', bagB: 'Bag',
     letterTitle: 'My dear Mila!',
@@ -756,7 +756,7 @@ const TEXT = {
     upTitle: 'Building upgrades', upText: 'Each building level gives +5% income. Upgrades run on a timer — one at a time.',
     upLv: 'lv.', upMin: 'min', upPer: 'per level', upMax: 'Max level', upBusy: 'Wait for the current upgrade first', upDone: 'upgraded to lv.', upNone: 'Repair buildings first',
     mergeAll: 'Merge', tiredHint: 'This slime is tired! Pet the others while it rests', slotOrder: 'Unlock the neighboring plot first',
-    slotTitle: 'New plot', slotText: 'Unlock one more spot for a slime!', slotAd: 'Unlock for an ad',
+    slotTitle: 'More room', slotText: 'Expand the pen: one more spot for a slime!', slotAd: 'Unlock for an ad',
     needSlime: 'Needs slime:', wildCome: 'A wild slime is in the garden! Catch it!', wildGot: 'Wild slime caught!', catchMe: 'Catch me!',
     ghostTitle: 'Clear slime!', ghostText: 'You caught a rare clear slime! It lives on the farm for a whole day and gives +25% income.',
     dailyTitle: 'Daily tasks', dailySub: 'Refreshed every day', dChest: 'Chest',
@@ -1480,12 +1480,106 @@ function updateDialog(dt) {
 }
 
 /* ---------- Geometry ---------- */
-function cellXY(i) { const c = i % COLS, r = (i / COLS) | 0; return [GX + c * (CELL + GAP) + CELL / 2, GY + r * (CELL + GAP) + CELL / 2]; }
-function cellAt(x, y) {
+function gridXY(i) { const c = i % COLS, r = (i / COLS) | 0; return [GX + c * (CELL + GAP) + CELL / 2, GY + r * (CELL + GAP) + CELL / 2]; }
+function gridAt(x, y) {
   const c = Math.floor((x - GX + GAP / 2) / (CELL + GAP)), r = Math.floor((y - GY + GAP / 2) / (CELL + GAP));
   if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return -1;
   return r * COLS + c;
 }
+/* ---------- v13: free-roaming pen (no cells on the main board) ---------- */
+const PEN = { x0: 46, x1: 354, y0: 282, y1: 592 };
+// 20 home spots in a loose honeycomb; the first slots get the spots closest to the middle of the pen
+const HOMES = (() => {
+  const pts = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) {
+    const j = r * 4 + c, jx = Math.sin(j * 12.9898) * 7, jy = Math.cos(j * 78.233) * 5;
+    pts.push([(r % 2 ? 108 : 70) + c * 76 + jx, 300 + r * 70 + jy]);
+  }
+  const ord = pts.map((_, i) => i).sort((a, b) => Math.hypot(pts[a][0] - 200, (pts[a][1] - 440) * 1.2) - Math.hypot(pts[b][0] - 200, (pts[b][1] - 440) * 1.2));
+  const h = [];
+  SLOT_ORDER.forEach((cell, j) => { h[cell] = pts[ord[j]]; });
+  return h;
+})();
+const POS = [];
+function posOf(i) {
+  let p = POS[i];
+  if (!p) {
+    let [hx, hy] = HOMES[i];
+    const others = SLOT_ORDER.slice(0, S.slots).filter(j => j !== i && S.board[j] && POS[j]).map(j => POS[j]);
+    const clear = (x, y) => Math.min(999, ...others.map(q => Math.min(Math.hypot(q.x - x, q.y - y), Math.hypot(q.hx - x, q.hy - y))));
+    if (clear(hx, hy) < 62) {
+      let bd = -1;
+      for (let k = 0; k < 40; k++) { const x = k < 20 ? HOMES[SLOT_ORDER[k]][0] : rand(PEN.x0, PEN.x1), y = k < 20 ? HOMES[SLOT_ORDER[k]][1] : rand(PEN.y0, PEN.y1), d = clear(x, y); if (d > bd) { bd = d; hx = x; hy = y; } }
+    }
+    p = POS[i] = { hx, hy, x: hx, y: hy, fx: hx, fy: hy, tx: hx, ty: hy, hop: 0, wait: Math.random() * 2, h: 0, dir: 1 };
+  }
+  return p;
+}
+const penR = c => c && c.k === 's' ? slimeR(c.l) * .86 : 26;
+function penXY(i) { const p = posOf(i); return [p.x, p.y - p.h]; }
+function penAt(x, y) {
+  let best = -1, bd = 1e9;
+  for (const i of SLOT_ORDER.slice(0, S.slots)) {
+    const c = S.board[i]; if (!c) continue;
+    const [px, py] = penXY(i), d = Math.hypot(x - px, y - py);
+    if (d < penR(c) + 14 && d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+// free slot whose home is nearest to the point (for dropping a slime on empty grass)
+function penFreeNear(x, y) {
+  let best = -1, bd = 1e9;
+  for (const i of freeCells()) { const [hx, hy] = HOMES[i], d = Math.hypot(x - hx, y - hy); if (d < bd) { bd = d; best = i; } }
+  return best;
+}
+function penPlace(i, x, y) {
+  const p = posOf(i), c = S.board[i], r = penR(c);
+  x = clamp(x, PEN.x0, PEN.x1); y = clamp(y, PEN.y0, PEN.y1);
+  for (let it = 0; it < 4; it++) for (const j of SLOT_ORDER.slice(0, S.slots)) {
+    if (j === i || !S.board[j] || !POS[j]) continue;
+    const q = POS[j], need = r + penR(S.board[j]) + 2, dx = x - q.x, dy = y - q.y, d = Math.hypot(dx, dy);
+    if (d < need) { const k = (need - d) / (d || 1); x = clamp(x + (dx || 1) * k, PEN.x0, PEN.x1); y = clamp(y + dy * k, PEN.y0, PEN.y1); }
+  }
+  const ok = !(S.bonus && S.bonus.i === i) && SLOT_ORDER.slice(0, S.slots).every(j => j === i || !S.board[j] || Math.hypot(posOf(j).hx - x, posOf(j).hy - y) > r + penR(S.board[j]) + 4);
+  if (ok) { p.hx = x; p.hy = y; } else { [p.hx, p.hy] = HOMES[i]; }
+  p.x = p.fx = p.tx = x; p.y = p.fy = p.ty = y; p.hop = 0; p.h = 0; p.wait = rand(.6, 1.4);
+}
+function penReset(i) { delete POS[i]; }
+function updatePen(dt) {
+  const n = S.slots, wr = clamp(100 - n * 4, 20, 64);
+  for (let i = 0; i < NCELL; i++) if (!S.board[i] && POS[i]) delete POS[i];
+  const live = SLOT_ORDER.slice(0, n).filter(i => S.board[i]);
+  for (const i of live) {
+    const c = S.board[i], p = posOf(i);
+    if (c.k !== 's' || (drag && drag.moved && drag.from === i)) { p.hop = 0; p.h = 0; continue; }
+    if (p.hop > 0) {
+      p.hop += dt / .42;
+      const k = Math.min(1, p.hop), e = k * k * (3 - 2 * k);
+      p.x = p.fx + (p.tx - p.fx) * e; p.y = p.fy + (p.ty - p.fy) * e; p.h = Math.sin(k * Math.PI) * (12 + Math.hypot(p.tx - p.fx, p.ty - p.fy) * .25);
+      if (k >= 1) { p.hop = 0; p.h = 0; p.land = .25; p.wait = rand(.7, 2.6); }
+      continue;
+    }
+    if (p.land > 0) p.land -= dt;
+    p.wait -= dt;
+    if (p.wait > 0 || c.milk < 1 || c.boing > 0) continue;
+    const onB = S.bonus && S.bonus.i === i, rad = onB ? 6 : wr, r = penR(c);
+    let done = false;
+    for (let k = 0; k < 6 && !done; k++) {
+      const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * rad;
+      let tx = clamp(p.hx + Math.cos(a) * d, PEN.x0, PEN.x1), ty = clamp(p.hy + Math.sin(a) * d * .8, PEN.y0, PEN.y1);
+      const dx = tx - p.x, dy = ty - p.y, dl = Math.hypot(dx, dy), step = 34;
+      if (dl > step) { tx = p.x + dx / dl * step; ty = p.y + dy / dl * step; }
+      if (dl < 4) continue;
+      const clash = live.some(j => { if (j === i) return false; const q = posOf(j), rr2 = r + penR(S.board[j]) + 2; return Math.hypot(q.x - tx, q.y - ty) < rr2 || Math.hypot(q.tx - tx, q.ty - ty) < rr2; });
+      if (clash) continue;
+      p.fx = p.x; p.fy = p.y; p.tx = tx; p.ty = ty; p.hop = .001; p.dir = Math.sign(dx) || p.dir || 1; done = true;
+    }
+    if (!done) p.wait = rand(.5, 1.5);
+  }
+}
+const PEN_CHIP = { x: 12, y: 182, w: 104, h: 28 };
+function cellXY(i) { return S.view === 'forest' ? gridXY(i) : penXY(i); }
+function cellAt(x, y) { return S.view === 'forest' ? gridAt(x, y) : penAt(x, y); }
 const slimeR = l => 25 + l * .55;
 
 /* ---------- Effects ---------- */
@@ -2172,12 +2266,12 @@ function drawTapFest() {
 function drawBonusCell(x, y) {
   const b = S.bonus, inc = b.type === 'inc', pulse = .55 + .3 * Math.sin(S.time * 6), left = 1 - b.t / b.dur;
   ctx.save();
-  ctx.strokeStyle = inc ? `rgba(255,200,40,${pulse})` : `rgba(255,95,162,${pulse})`; ctx.lineWidth = 5;
-  rr(ctx, x - CELL / 2 + 2, y - CELL / 2 + 2, CELL - 4, CELL - 4, 15); ctx.stroke();
-  ctx.fillStyle = inc ? 'rgba(255,224,102,.25)' : 'rgba(255,143,200,.22)'; ctx.fill();
-  ctx.fillStyle = inc ? '#ff9b1f' : '#e2407f'; rr(ctx, x - CELL / 2 + 4, y - CELL / 2 + 4, 30, 18, 8); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(inc ? '×3' : '∞👆', x - CELL / 2 + 19, y - CELL / 2 + 17);
-  ctx.fillStyle = inc ? '#ffc93c' : '#ff8fc8'; ctx.fillRect(x - CELL / 2 + 8, y + CELL / 2 - 7, (CELL - 16) * left, 3);
+  ctx.fillStyle = inc ? 'rgba(255,224,102,.5)' : 'rgba(255,143,200,.45)';
+  ctx.beginPath(); ctx.ellipse(x, y, 42, 17, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = inc ? `rgba(255,200,40,${pulse})` : `rgba(255,95,162,${pulse})`; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = inc ? '#ffc93c' : '#ff8fc8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, 48, 21, 0, -Math.PI / 2, -Math.PI / 2 + TAU * left); ctx.stroke();
+  ctx.fillStyle = inc ? '#ff9b1f' : '#e2407f'; rr(ctx, x - 17, y + 16, 34, 18, 8); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(inc ? '×3' : '∞👆', x, y + 29);
   ctx.restore();
 }
 
@@ -2315,7 +2409,7 @@ const EXP_DEST = [
 const EXP_TXT = {
   ru: { title: 'Экспедиции', text: 'Отправь слайма в поход — он вернётся с находками! Пока слайм в пути, он не приносит доход на ферме. Чем выше уровень слайма, тем больше монет он принесёт.',
     meadow: 'Луг', forest: 'Лес', mountain: 'Горы', send: 'Отправить', pick: 'Кого отправим?', claim: 'Забрать находки', empty: 'Свободно', locked: 'Откроется после починки:',
-    loot: 'Находки', back: '— снова на ферме!', noRoom: 'Освободи грядку, чтобы слайм вернулся', noSlimes: 'На ферме нет слаймов для похода', inWay: 'в пути', speed: '−30:00', ready: 'Экспедиция вернулась!' },
+    loot: 'Находки', back: '— снова на ферме!', noRoom: 'Освободи место в загоне, чтобы слайм вернулся', noSlimes: 'На ферме нет слаймов для похода', inWay: 'в пути', speed: '−30:00', ready: 'Экспедиция вернулась!' },
   en: { title: 'Expeditions', text: 'Send a slime on a trip — it comes back with finds! While away it earns nothing on the farm. Higher-level slimes bring more coins.',
     meadow: 'Meadow', forest: 'Forest', mountain: 'Mountains', send: 'Send', pick: 'Who goes?', claim: 'Collect finds', empty: 'Free', locked: 'Unlocks after repairing:',
     loot: 'Finds', back: '— back on the farm!', noRoom: 'Free a plot so the slime can return', noSlimes: 'No slimes on the farm to send', inWay: 'on the way', speed: '−30:00', ready: 'An expedition is back!' },
@@ -2676,13 +2770,13 @@ const F_TXT = {
     well: 'Колодец желаний', barn: 'Лавка фермера', windmill: 'Лови слаймов!', house: 'Лаборатория бабушки', greenhouse: 'Теплица декора', pond: 'Рыбалка', fountain: 'Фонтан желаний',
     fence: 'Крепкий забор держит слаймов дома!',
     wishText: 'Брось монетку в колодец и загадай желание!', wishFree: 'Загадать желание', wishAd: 'Ещё желание', wishTomorrow: 'Приходи завтра за новым желанием',
-    shop: [['jar', '🫙', 'Слайм в банке', 'Редкий слайм прямо на грядку'], ['can', '🚿', 'Лейка', 'Все слаймы отдохнули'], ['fert', '🧪', 'Удобрение', 'Доход x1.5 на 10 минут'], ['net', '🥅', 'Сачок', 'Приманить дикого слайма'], ['bag', '👝', 'Мешочек эссенции', '+5 эссенции']],
+    shop: [['jar', '🫙', 'Слайм в банке', 'Редкий слайм прямо в загон'], ['can', '🚿', 'Лейка', 'Все слаймы отдохнули'], ['fert', '🧪', 'Удобрение', 'Доход x1.5 на 10 минут'], ['net', '🥅', 'Сачок', 'Приманить дикого слайма'], ['bag', '👝', 'Мешочек эссенции', '+5 эссенции']],
     millText: 'Слаймы вылетают из мельницы! Лови их за 20 секунд. Золотые стоят ×5.', play: 'Играть', again: 'Снова через', playAd: 'Играть сейчас',
     fishText: 'Закидывай удочку и подсекай, когда поплавок в зелёной зоне! 5 забросов.',
     labText: 'Выбери двух разных слаймов и смешай их. Разгадай загадки, чтобы открыть все зелья!', mix: 'Смешать', book: 'Книга рецептов', needTwo: 'Выбери двух разных слаймов',
     ghText: 'Посади семечко — вырастет украшение для огорода! Поставь до 4 украшений вокруг грядок.', pull: 'Посадить (10 💜)', pullAd: 'Семечко за рекламу', placed: 'На огороде', inventory: 'Мои украшения', tapToPlace: 'Нажми на украшение, чтобы поставить или убрать',
     fountainText: 'Фонтан с Королём Слаймом дарит большой подарок каждый день!', take: 'Забрать',
-    result: 'Результат', caught: 'Поймано', got: 'Награда', x2: 'Забрать x2', ess: 'эссенции', noRoom: 'Нет свободной грядки!', escaped: 'Сорвалась!', score: 'Очки', time: 'Время', casts: 'Забросы', tapToHook: 'ЖМИ!', newDecor: 'Новое украшение!', dup: 'Повтор — превратился в эссенцию',
+    result: 'Результат', caught: 'Поймано', got: 'Награда', x2: 'Забрать x2', ess: 'эссенции', noRoom: 'Нет места в загоне!', escaped: 'Сорвалась!', score: 'Очки', time: 'Время', casts: 'Забросы', tapToHook: 'ЖМИ!', newDecor: 'Новое украшение!', dup: 'Повтор — превратился в эссенцию',
   },
   en: {
     well: 'Wishing well', barn: 'Farmer\'s shop', windmill: 'Catch the slimes!', house: 'Grandma\'s lab', greenhouse: 'Decor greenhouse', pond: 'Fishing', fountain: 'Wishing fountain',
@@ -2771,7 +2865,7 @@ function openFountain() {
 /* ================= v8: lab with essence + bag ================= */
 const MIX_COST = 5;
 const PUSE = {
-  ru: { growth: 'Три самых маленьких слайма вырастут на 1 уровень (только слаймы на 4+ уровня ниже лучшего).', legend: 'Весь доход ×3 на 3 минуты.', stardust: 'На свободных грядках появятся 3 подарка.',
+  ru: { growth: 'Три самых маленьких слайма вырастут на 1 уровень (только слаймы на 4+ уровня ниже лучшего).', legend: 'Весь доход ×3 на 3 минуты.', stardust: 'В загоне появятся 3 подарка (нужно свободное место).',
     rainbow: 'Появится крепкий слайм (на 4 уровня ниже лучшего).', time: 'Мгновенно даёт доход фермы за 20 минут.', luck: 'Скоро прибегут дикий и прозрачный слаймы.',
     gold: 'Мгновенно даёт доход фермы за 5 минут.', vigor: 'Слаймы не устают 5 минут — гладь сколько хочешь!' },
   en: { growth: 'The three smallest slimes grow 1 level (only slimes 4+ levels below your best).', legend: 'All income ×3 for 3 minutes.', stardust: '3 gift boxes appear on free plots.',
@@ -2930,7 +3024,7 @@ function openGreenhouse(last) {
 function drawDecor() {
   if (S.restored <= 5) return;
   const bw = COLS * CELL + (COLS - 1) * GAP, bh = ROWS * CELL + (ROWS - 1) * GAP;
-  const pos = [[GX - 4, GY - 6], [GX + bw + 4, GY - 6], [GX - 4, GY + bh + 2], [GX + bw + 4, GY + bh + 2]];
+  const pos = [[24, 290], [376, 290], [24, 600], [376, 600]];
   ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   S.placed.forEach((id, k) => {
     const d = DECOR.find(x => x.id === id); if (!d) return;
@@ -2943,9 +3037,9 @@ function drawDecor() {
 }
 function shopPrice(k) { const inc = Math.max(5, baseIncome()); if (k === 'jar') return Math.round(Math.max(inc * 90, PRICE(buyLvl() + 2) * 1.5)); return Math.round(inc * { can: 20, fert: 120, net: 60, bag: 150 }[k]); }
 const SHOP_MORE = {
-  ru: { jar: 'На свободную грядку сразу сядет слайм на 2 уровня выше того, что продаётся по кнопке «Купить». Нужна свободная грядка.',
+  ru: { jar: 'В загон сразу прыгнет слайм на 2 уровня выше того, что продаётся по кнопке «Купить». Нужно свободное место.',
     can: 'Все слаймы мгновенно отдохнут: каждого снова можно погладить 5 раз подряд.', fert: 'Весь доход фермы ×1.5 на 10 минут. Можно покупать несколько раз — время складывается (до 1 часа).',
-    net: 'Через пару секунд по грядкам пробежит дикий слайм. Успей нажать на него — он останется у тебя!', bag: '+5 эссенции 💜 для лаборатории бабушки и семян в теплице.' },
+    net: 'Через пару секунд по загону пробежит дикий слайм. Успей нажать на него — он останется у тебя!', bag: '+5 эссенции 💜 для лаборатории бабушки и семян в теплице.' },
   en: { jar: 'A slime 2 levels above the «Buy» one appears on a free plot right away. Needs a free plot.',
     can: 'All slimes are instantly rested: you can pet each one 5 times again.', fert: 'All farm income ×1.5 for 10 minutes. Stacks when bought again (up to 1 hour).',
     net: 'In a couple of seconds a wild slime runs across the plots. Tap it in time — it stays with you!', bag: '+5 essence 💜 for Grandma\'s lab and greenhouse seeds.' },
@@ -3442,10 +3536,10 @@ canvas.addEventListener('pointerdown', e => {
   if (S.ghost && Math.hypot(x - S.ghost.x, y - S.ghost.y) < 34) { catchGhost(); return; }
   if (tapFestHit(x, y)) return;
   if (S.wild && Math.hypot(x - S.wild.x, y - S.wild.y) < 34) { catchWild(); return; }
+  const cb = PEN_CHIP;
+  if (x > cb.x - 6 && x < cb.x + cb.w + 6 && y > cb.y - 8 && y < cb.y + cb.h + 8) { if (S.slots < NCELL) { sfx.click(); openSlot(); } return; }
   const i = cellAt(x, y);
-  if (i < 0) return;
-  if (!unlocked(i)) { if (SLOT_ORDER.indexOf(i) === S.slots) openSlot(); else { sfx.deny(); toast(t('slotOrder')); } return; }
-  if (!S.board[i]) return;
+  if (i < 0 || !S.board[i]) return;
   if (S.board[i].k === 'b') { openBox(i); return; }
   if (S.board[i].k === 'e') { tapEgg(i); return; }
   drag = { id: e.pointerId, from: i, l: S.board[i].l, x, y, sx: x, sy: y, moved: false };
@@ -3474,15 +3568,18 @@ function endDrag(e) {
   if (!d.moved) { tapSlime(d.from); return; }
   const [x, y] = toWorld(e); let to = cellAt(x, y);
   const a = S.board[d.from];
-  if (a && a.k === 's') {
-    const okM = i => i >= 0 && i !== d.from && unlocked(i) && S.board[i] && S.board[i].k === 's' && S.board[i].l === a.l;
-    if (!okM(to)) { let best = -1, bd = 58; for (let i = 0; i < NCELL; i++) { if (!okM(i)) continue; const [cx, cy] = cellXY(i), dd = Math.hypot(cx - x, cy - y); if (dd < bd) { bd = dd; best = i; } } if (best >= 0) to = best; }
+  if (!a || a.k !== 's') return;
+  const okM = i => i >= 0 && i !== d.from && unlocked(i) && S.board[i] && S.board[i].k === 's' && S.board[i].l === a.l;
+  if (!okM(to)) { let best = -1, bd = 62; for (const i of SLOT_ORDER.slice(0, S.slots)) { if (!okM(i)) continue; const [cx, cy] = cellXY(i), dd = Math.hypot(cx - x, cy - y); if (dd < bd) { bd = dd; best = i; } } if (best >= 0) to = best; }
+  if (okM(to)) { mergeInto(d.from, to); return; }
+  // dropped on grass (or on a different slime): the slime moves there
+  const gy = y + 6;
+  if (S.bonus && !S.board[S.bonus.i] && Math.hypot(x - posOf(S.bonus.i).x, gy - posOf(S.bonus.i).y) < 50) {
+    const bi = S.bonus.i, bp = posOf(bi); S.board[bi] = a; S.board[d.from] = null; a.pop = .5; penPlace(bi, bp.x, bp.y); sfx.place(); save(); return;
   }
-  if (to < 0 || to === d.from || !a || !unlocked(to)) return;
-  const b = S.board[to];
-  if (!b) { S.board[to] = a; S.board[d.from] = null; a.pop = .5; sfx.place(); save(); }
-  else if (b.k === 's' && b.l === a.l) mergeInto(d.from, to);
-  else if (b.k === 's') { S.board[to] = a; S.board[d.from] = b; a.pop = .5; b.pop = .5; sfx.place(); save(); }
+  const p = posOf(d.from);
+  if (to >= 0 && to !== d.from) { a.nope = .4; sfx.nope(); }
+  else { penPlace(d.from, x, gy); a.pop = .5; sfx.place(); }
 }
 canvas.addEventListener('pointerup', endDrag);
 canvas.addEventListener('pointercancel', e => { if (drag && drag.id === e.pointerId) drag = null; });
@@ -3616,6 +3713,7 @@ function update(dt) {
   S.time += dt;
   if (S.boostT > 0) S.boostT = Math.max(0, S.boostT - dt);
   const mult = (S.boostT > 0 ? 2 : 1) * farmMult();
+  if (S.view === 'board' && !S.mg) updatePen(dt);
   if (S.modal !== 'intro') {
     S.board.forEach((c, i) => {
       if (!c || c.k !== 's') return;
@@ -3711,70 +3809,76 @@ function drawSky() {
   ctx.lineTo(400, H); ctx.lineTo(0, H); ctx.fill();
 }
 function drawBoardScene() {
-  ctx.fillStyle = '#6fcf5b';
-  ctx.beginPath(); ctx.moveTo(0, 205); ctx.bezierCurveTo(120, 175, 260, 215, 400, 192); ctx.lineTo(400, H); ctx.lineTo(0, H); ctx.fill();
-  ctx.fillStyle = '#4fb046'; ctx.fillRect(0, 630, W, H - 630);
-  const bw = COLS * CELL + (COLS - 1) * GAP, bh = ROWS * CELL + (ROWS - 1) * GAP;
-  ctx.fillStyle = 'rgba(70,40,10,.3)'; rr(ctx, GX - 11, GY - 6, bw + 22, bh + 20, 24); ctx.fill();
-  ctx.fillStyle = '#b98a52'; rr(ctx, GX - 11, GY - 11, bw + 22, bh + 22, 24); ctx.fill();
-  ctx.strokeStyle = '#7a5228'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#5bbd4c'; rr(ctx, GX - 5, GY - 5, bw + 10, bh + 10, 19); ctx.fill();
+  if (bgOk('farm')) ctx.drawImage(BGI.farm, 0, 120, W, 600);
+  else { ctx.fillStyle = '#6fcf5b'; ctx.fillRect(0, 190, W, H - 190); }
+  const g = ctx.createRadialGradient(200, 440, 60, 200, 440, 240); g.addColorStop(0, 'rgba(160,235,120,.5)'); g.addColorStop(1, 'rgba(160,235,120,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(200, 440, 220, 240, 0, 0, TAU); ctx.fill();
+  if (bgOk('fence')) for (let k = 0; k < 4; k++) ctx.drawImage(BGI.fence, -40 + k * 111, 212, 145, 62);
   if (EVENT_NY) {
     const cols = ['#ff4a5e', '#ffd23f', '#3fb6ff', '#5fd36a', '#ff8fd8'];
     ctx.strokeStyle = '#2e5a2a'; ctx.lineWidth = 2; ctx.beginPath();
-    for (let k = 0; k <= 12; k++) { const x = GX - 6 + k * (bw + 12) / 12, y = GY - 12 + (k % 2) * 7; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    for (let k = 0; k <= 14; k++) { const x = k * W / 14, y = 222 + (k % 2) * 7; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
     ctx.stroke();
-    for (let k = 0; k <= 12; k++) {
-      const x = GX - 6 + k * (bw + 12) / 12, y = GY - 7 + (k % 2) * 7, on = Math.floor(S.time * 2 + k) % 2;
+    for (let k = 0; k <= 14; k++) {
+      const x = k * W / 14, y = 227 + (k % 2) * 7, on = Math.floor(S.time * 2 + k) % 2;
       ctx.fillStyle = cols[k % 5]; ctx.globalAlpha = on ? 1 : .45;
       ctx.beginPath(); ctx.ellipse(x, y, 4, 5.5, 0, 0, TAU); ctx.fill();
       if (on) { ctx.globalAlpha = .3; ctx.beginPath(); ctx.arc(x, y, 9, 0, TAU); ctx.fill(); }
     }
     ctx.globalAlpha = 1;
   }
-  const target = drag && drag.moved ? cellAt(drag.x, drag.y) : -1;
-  for (let i = 0; i < NCELL; i++) {
-    const [x, y] = cellXY(i), c = S.board[i];
-    const match = drag && drag.moved && c && c.k === 's' && i !== drag.from && c.l === drag.l;
-    ctx.fillStyle = match ? `rgba(255,236,120,${.6 + .25 * Math.sin(S.time * 8)})` : i === target ? '#a9ec92' : '#86d870';
-    rr(ctx, x - CELL / 2, y - CELL / 2, CELL, CELL, 16); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.18)'; rr(ctx, x - CELL / 2 + 4, y - CELL / 2 + 4, CELL - 8, 10, 6); ctx.fill();
-    ctx.strokeStyle = 'rgba(40,120,40,.35)'; ctx.lineWidth = 2;
-    for (const gx of [-22, 18]) { ctx.beginPath(); ctx.moveTo(x + gx, y + 30); ctx.lineTo(x + gx - 3, y + 24); ctx.moveTo(x + gx + 4, y + 30); ctx.lineTo(x + gx + 5, y + 23); ctx.stroke(); }
-    if (S.bonus && S.bonus.i === i) drawBonusCell(x, y);
-    if (!unlocked(i)) {
-      const next = SLOT_ORDER.indexOf(i) === S.slots;
-      ctx.fillStyle = next ? 'rgba(120,80,40,.55)' : 'rgba(90,60,30,.72)'; rr(ctx, x - CELL / 2, y - CELL / 2, CELL, CELL, 16); ctx.fill();
-      ctx.strokeStyle = 'rgba(60,35,15,.5)'; ctx.lineWidth = 2;
-      for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(x - 30, y + k * 18); ctx.lineTo(x + 30, y + k * 18 + 4); ctx.stroke(); }
-      ctx.font = `${next ? 24 : 18}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🔒', x, y - (next ? 8 : 0));
-      if (next) {
-        ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.9)'; ctx.lineJoin = 'round';
-        const lb = fmt(SLOTCOST()); ctx.strokeText(lb, x, y + 20); ctx.fillStyle = S.coins >= SLOTCOST() ? '#c6ff9e' : '#ffe066'; ctx.fillText(lb, x, y + 20);
-      }
-      ctx.textBaseline = 'alphabetic';
+  for (const [x, y, sc] of [[16, 340, .8], [386, 480, .75]]) drawTree(x, y, sc, S.time);
+  for (const [x, y, c] of [[30, 520, '#ff6fa8'], [372, 300, '#ffd23f'], [28, 270, '#9b7bff'], [372, 590, '#ff6fa8'], [24, 600, '#fff']]) { ctx.fillStyle = c; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 1.26) * 4, y + Math.sin(k * 1.26) * 4, 3, 0, TAU); ctx.fill(); } }
+  // bonus spot on the grass
+  if (S.bonus) { const p = posOf(S.bonus.i); drawBonusCell(p.x, p.y + 14); }
+  // matching slimes glow while dragging
+  if (drag && drag.moved && !drag.forest) {
+    const hov = penAt(drag.x, drag.y);
+    for (const i of SLOT_ORDER.slice(0, S.slots)) {
+      const c = S.board[i]; if (!c || c.k !== 's' || i === drag.from || c.l !== drag.l) continue;
+      const p = posOf(i), r = penR(c);
+      ctx.fillStyle = `rgba(255,236,120,${(i === hov ? .85 : .5) + .2 * Math.sin(S.time * 8)})`;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + r * .8, r * 1.25, r * .5, 0, 0, TAU); ctx.fill();
     }
   }
+  drawPenChip();
+}
+function drawPenChip() {
+  const n = SLOT_ORDER.slice(0, S.slots).filter(i => S.board[i]).length, more = S.slots < NCELL, cb = PEN_CHIP;
+  const txt = `${n}/${S.slots}`;
+  ctx.font = '900 14px Nunito,"DejaVu Sans",sans-serif'; const tw = ctx.measureText(txt).width;
+  cb.w = tw + (more ? 58 : 34);
+  ctx.fillStyle = 'rgba(70,40,15,.62)'; rr(ctx, cb.x, cb.y, cb.w, cb.h, cb.h / 2); ctx.fill();
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.font = `14px ${EMOJI_F}`; ctx.fillStyle = '#000'; ctx.fillText('🐾', cb.x + 7, cb.y + cb.h / 2 + 1);
+  ctx.font = '900 14px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = n >= S.slots ? '#ffb0a0' : '#fff'; ctx.fillText(txt, cb.x + 27, cb.y + cb.h / 2 + 1);
+  if (more) {
+    const bx = cb.x + cb.w - 15, by = cb.y + cb.h / 2, can = S.coins >= SLOTCOST();
+    ctx.fillStyle = can ? '#3fbf4f' : '#ff9b1f'; ctx.beginPath(); ctx.arc(bx, by, 10, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillRect(bx - 5, by - 1.5, 10, 3); ctx.fillRect(bx - 1.5, by - 5, 3, 10);
+  }
+  ctx.textBaseline = 'alphabetic';
 }
 function drawBoard() {
-  for (let i = 0; i < NCELL; i++) {
-    const c = S.board[i]; if (!c) continue;
-    if (drag && drag.moved && drag.from === i) continue;
-    const [x, y] = cellXY(i);
+  const order = SLOT_ORDER.slice(0, S.slots).filter(i => S.board[i] && !(drag && drag.moved && drag.from === i)).sort((a, b) => posOf(a).y - posOf(b).y);
+  for (const i of order) {
+    const c = S.board[i], p = posOf(i), x = p.x, y = p.y - p.h;
     const s = 1 + Math.sin(c.pop * Math.PI) * .3;
     if (c.k === 'b') { drawBox(ctx, x, y, 56 * s, S.time + i); continue; }
     if (c.k === 'e') { drawEgg(ctx, x, y + 4, 30 * s, c, S.time + i); continue; }
-    const r = slimeR(c.l) * s;
-    const sq = Math.sin(S.time * 2.5 + i * 1.3) * .025 + Math.sin(c.bounce * Math.PI * 2) * .12 * c.bounce;
+    const r = slimeR(c.l) * .86 * s, air = p.h / 30;
+    ctx.fillStyle = 'rgba(20,60,10,.24)'; ctx.beginPath(); ctx.ellipse(x, p.y + r * .9, r * .82 * (1 - air * .35), r * .2 * (1 - air * .35), 0, 0, TAU); ctx.fill();
+    let sq = Math.sin(S.time * 2.5 + i * 1.3) * .025 + Math.sin(c.bounce * Math.PI * 2) * .12 * c.bounce;
+    if (p.hop > 0) sq += p.hop < .15 ? .1 : -.06; else if (p.land > 0) sq += p.land * .5;
     let lx = c.look[0], ly = c.look[1];
+    if (p.hop > 0) { lx = p.dir * .6; ly = .1; }
     if (drag && drag.moved) { const dx = drag.x - x, dy = drag.y - y, d = Math.hypot(dx, dy) || 1; lx = dx / d; ly = dy / d; }
     const bo = c.boing > 0 ? Math.sin(c.boing / .28 * Math.PI) : 0, nx = c.nope > 0 ? Math.sin(c.nope * 40) * 3 : 0;
-    drawSlime(ctx, x + nx, y + 4 - bo * 10, r * (1 + bo * .08), c.l, { squash: sq + bo * .18, blink: c.blink, happy: c.happy > 0, boing: c.boing > 0, tired: c.milk < 1 && c.boing <= 0, lx, ly, time: S.time, shadow: true, santa: EVENT_NY });
-    if (c.milk < MILK) {
-      const bw2 = 34, bx = x - bw2 / 2, by = y + 34;
-      ctx.fillStyle = 'rgba(40,30,20,.35)'; rr(ctx, bx, by, bw2, 5, 2.5); ctx.fill();
-      ctx.fillStyle = c.milk < 1 ? '#7fa0ff' : '#ffe066'; rr(ctx, bx, by, bw2 * Math.min(1, (c.milk + c.milkT / MILK_REFILL) / MILK), 5, 2.5); ctx.fill();
+    drawSlime(ctx, x + nx, y - bo * 10, r * (1 + bo * .08), c.l, { squash: sq + bo * .18, blink: c.blink, happy: c.happy > 0, boing: c.boing > 0, tired: c.milk < 1 && c.boing <= 0, lx, ly, time: S.time, santa: EVENT_NY });
+    if (c.milk < MILK && p.hop <= 0) {
+      const bw2 = 30, bx = x - bw2 / 2, by = p.y + r + 6;
+      ctx.fillStyle = 'rgba(40,30,20,.35)'; rr(ctx, bx, by, bw2, 4, 2); ctx.fill();
+      ctx.fillStyle = c.milk < 1 ? '#7fa0ff' : '#ffe066'; rr(ctx, bx, by, bw2 * Math.min(1, (c.milk + c.milkT / MILK_REFILL) / MILK), 4, 2); ctx.fill();
     }
   }
   if (S.stats.merge < 2 && !S.modal && !dlg.on && !(drag && drag.moved)) {
@@ -3792,8 +3896,8 @@ function drawBoard() {
       rr(ctx, -9, 0, 22, 20, 7); ctx.fill(); ctx.stroke();
       ctx.restore();
       ctx.font = '900 16px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(t('drag'), W / 2, GY - 22);
-      ctx.fillStyle = '#fff'; ctx.fillText(t('drag'), W / 2, GY - 22);
+      ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(t('drag'), W / 2, 300);
+      ctx.fillStyle = '#fff'; ctx.fillText(t('drag'), W / 2, 300);
     }
   }
   const box = S.board.findIndex(c => c && c.k === 'b');
@@ -3904,6 +4008,6 @@ async function boot() {
   try { Y.sdk && Y.sdk.features.LoadingAPI && Y.sdk.features.LoadingAPI.ready(); } catch (e) { /* ignore */ }
 }
 window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS };
-window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame };
+window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot };
 boot();
 })();
