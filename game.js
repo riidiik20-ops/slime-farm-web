@@ -1233,6 +1233,14 @@ function showRewarded() {
 
 /* ---------- Audio ---------- */
 const AU = { ctx: null, master: null, adMute: false, hidden: false, music: null };
+// v15: recorded "goo" sound for petting slimes (Pixabay, floraphonic — free licence)
+const GOO = { raw: null, buf: null };
+try { fetch('assets/sfx/goo.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(a => { GOO.raw = a; decodeGoo(); }).catch(() => {}); } catch (e) { /* ignore */ }
+function decodeGoo() {
+  if (!AU.ctx || !GOO.raw || GOO.buf || GOO.busy) return;
+  GOO.busy = true;
+  try { AU.ctx.decodeAudioData(GOO.raw.slice(0), b => { GOO.buf = b; }, () => {}); } catch (e) { /* ignore */ }
+}
 function unlockAudio() {
   if (AU.ctx) { if (AU.ctx.state === 'suspended') AU.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -1247,7 +1255,7 @@ function unlockAudio() {
     AU.fx.connect(AU.rev); AU.rev.connect(AU.master);
     AU.fx.connect(AU.dly); AU.dly.connect(fb); fb.connect(AU.dly); AU.dly.connect(dg); dg.connect(AU.master);
   } catch (e) { AU.fx = null; }
-  updateAudio(); startMusic();
+  updateAudio(); startMusic(); decodeGoo();
 }
 function updateAudio() {
   if (!AU.master) return;
@@ -1287,6 +1295,13 @@ const sfx = {
       case 4: tone(260 * k, 230 * k, .16, 'sawtooth', .07 * v); tone(390 * k, 345 * k, .16, 'sawtooth', .04 * v); break; // honk
       default: wob(520 * k, 480 * k, .22, 28, 40 * k, 'sine', .2 * v);              // wobble
     }
+  },
+  goo(l, vol = 1) {
+    if (!AU.ctx || !S.sound) return;
+    if (!GOO.buf) { this.tap(l, vol); return; }
+    const c = AU.ctx, src = c.createBufferSource(), g = c.createGain();
+    src.buffer = GOO.buf; src.playbackRate.value = clamp(1.3 - l * .028, .78, 1.3) * (1 + (Math.random() - .5) * .08);
+    g.gain.value = .55 * vol; src.connect(g); g.connect(AU.master); src.start();
   },
   nope() { tone(330, 300, .1, 'triangle', .1); tone(250, 210, .14, 'triangle', .1, .12); },
   wild() { thump(100, .25, .35); [500, 700, 600, 900, 1200].forEach((f, i) => tone(f, f * 1.25, .1, 'triangle', .11, .08 + i * .08)); wob(400, 900, .4, 12, 40, 'sine', .12); },
@@ -1835,7 +1850,7 @@ function tapSlime(i) {
   S.coins += g; stat('tap');
   coinBurst(x, y - 14, S.fxLow ? 2 : 4 + Math.floor(Math.random() * 3), y + 34); sfx.coin2(); haptic('light');
   floatText(x + rand(-8, 8), y - 34, '+' + fmt(g), { size: 15 });
-  sfx.tap(c.l);
+  sfx.goo(c.l);
   for (let k = 0; k < 4; k++) S.parts.push({ x, y: y - 10, vx: rand(-90, 90), vy: rand(-220, -120), r: rand(2, 3.5), c: LV[c.l].light, t: 0, life: .5 });
 }
 function showUnlock(l) {
@@ -2686,7 +2701,7 @@ function fTap(i) {
   c.tapT = .12; const [x, y] = cellXY(i);
   if (c.milk < 1) { c.nope = .5; sfx.nope(); return; }
   c.milk--; c.milkT = 0; c.boing = .28; c.bounce = 1;
-  S.fess += FRATE(c.l) * 60 * starMult(); sfx.tap(c.l + 3, .8); haptic('light');
+  S.fess += FRATE(c.l) * 60 * starMult(); sfx.goo(c.l + 2, .8); haptic('light');
   for (let k = 0; k < 4; k++) S.parts.push({ x, y: y - 10, vx: rand(-90, 90), vy: rand(-220, -120), r: rand(2, 3.5), c: k % 2 ? '#d6b5ff' : FLV[c.l].light, t: 0, life: .5 });
   floatText(x, y - 34, '💜', { coin: false, size: 15 });
 }
