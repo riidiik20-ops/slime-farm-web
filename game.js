@@ -1810,7 +1810,12 @@ function drawFarm() {
     if (S.fxBuild === i) { const k = S.fxT; s = k < .45 ? 1 - Math.sin(k / .45 * Math.PI * 6) * .03 : 1 + Math.sin(Math.min(1, (k - .45) / .4) * Math.PI) * .12; }
     ctx.scale(s, s);
     const broken = i >= S.restored || (S.fxBuild === i && S.fxT < .45);
-    BUILD_DRAW[b.id](ctx, broken, S.time + i);
+    const sp = sprOf(b.id, broken);
+    if (sp) {
+      const sw = SPW[b.id], sh = sw * sp.naturalHeight / sp.naturalWidth;
+      ctx.drawImage(sp, -sw / 2, -sh + 6, sw, sh);
+      if (broken) { ctx.globalAlpha = .9; plank(ctx, -sw * .12, -sh * .45, sw * .42, 7, -.35, '#b98552'); plank(ctx, sw * .15, -sh * .3, sw * .36, 7, .4, '#a8743f'); crack(ctx, -sw * .2, -sh * .7, 1.1); crack(ctx, sw * .22, -sh * .55, .9); ctx.globalAlpha = 1; }
+    } else BUILD_DRAW[b.id](ctx, broken, S.time + i);
     ctx.restore();
   } }));
   for (const w of S.walkers) items.push({ y: w.y, draw: () => {
@@ -3162,6 +3167,12 @@ const BGI = {};
 for (const k of ['mill', 'pond', 'fountain', 'farm']) { const im = new Image(); im.src = `assets/bg_${k}.webp`; BGI[k] = im; }
 for (const k of ['sails', 'fence', 'pic_barn', 'pic_house', 'pic_windmill', 'pic_well', 'pic_greenhouse', 'pic_pond', 'pic_fountain']) { const im = new Image(); im.src = `assets/${k}.webp`; BGI[k] = im; }
 const bgOk = k => BGI[k] && BGI[k].complete && BGI[k].naturalWidth > 0;
+const SPW = { barn: 150, house: 170, windmill: 116, well: 96, greenhouse: 134, pond: 158, fountain: 124 };
+for (const k in SPW) for (const v of ['', '_b']) {
+  const im = new Image(); im.src = `assets/sp_${k}${v}.webp`; BGI['sp_' + k + v] = im;
+  if (!v) im.onload = () => { const b = BUILDS.find(x => x.id === k); if (b) { b.w = SPW[k] * .9; b.h = SPW[k] * im.naturalHeight / im.naturalWidth * .92; } };
+}
+const sprOf = (id, broken) => { const k = 'sp_' + id + (broken ? '_b' : ''); return SPW[id] && bgOk(k) ? BGI[k] : null; };
 function mgBackdrop(calm) {
   const sky = ctx.createLinearGradient(0, 0, 0, 300);
   sky.addColorStop(0, calm ? '#7cc8f5' : '#58b6f5'); sky.addColorStop(1, calm ? '#e3f6ff' : '#c4eeff');
