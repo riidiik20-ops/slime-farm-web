@@ -161,7 +161,7 @@ function drawSlime(ctx, x, y, r, lvl, o = {}) {
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fill();
     ctx.lineWidth = Math.max(1, r * .08); ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,.7)';
-    ctx.font = `900 ${r * 1.1}px "DejaVu Sans",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `900 ${r * 1.1}px Nunito,"DejaVu Sans",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('?', 0, r * .06);
     ctx.restore(); return;
   }
@@ -239,7 +239,7 @@ function drawSlime(ctx, x, y, r, lvl, o = {}) {
   else if (o.santa && !DECO[lvl]) drawSanta(ctx, r, tm);
   else if (ACC[lvl]) drawAcc(ctx, r, ACC[lvl], tm, ex, ey, er);
   if (o.scarf) drawScarf(ctx, r);
-  if (o.tired) { ctx.fillStyle = '#5a6fd8'; ctx.font = `900 ${r * .42}px "DejaVu Sans",sans-serif`; ctx.textAlign = 'center'; ctx.fillText('z', r * .75, -r * .7 - Math.sin(tm * 3) * r * .08); ctx.font = `900 ${r * .3}px "DejaVu Sans",sans-serif`; ctx.fillText('z', r * 1.0, -r * 1.0 - Math.sin(tm * 3 + 1) * r * .08); }
+  if (o.tired) { ctx.fillStyle = '#5a6fd8'; ctx.font = `900 ${r * .42}px Nunito,"DejaVu Sans",sans-serif`; ctx.textAlign = 'center'; ctx.fillText('z', r * .75, -r * .7 - Math.sin(tm * 3) * r * .08); ctx.font = `900 ${r * .3}px Nunito,"DejaVu Sans",sans-serif`; ctx.fillText('z', r * 1.0, -r * 1.0 - Math.sin(tm * 3 + 1) * r * .08); }
   if (deco === 'crown') drawCrown(ctx, r);
   if (deco === 'legend') drawCrown(ctx, r, false);
   if (deco === 'flame') {
@@ -679,7 +679,7 @@ const SAY = {
   },
 };
 const TEXT = {
-  ru: { perSec: 'в сек', buy: 'Купить', start: 'Поехали!', level: 'Уровень', farm: 'Ферма', slimes: 'Слаймы',
+  ru: { perSec: 'в сек', buy: 'Купить', start: 'Поехали!', level: 'Уровень', farm: 'Ферма', slimes: 'Слаймы', shopB: 'Магазин', bagB: 'Сумка',
     letterTitle: 'Милая моя Мила!',
     letterText: 'Я оставляю тебе свою волшебную ферму. Она давно заброшена, но слаймы всё ещё живут там и ждут тебя. Соединяй их — и они будут расти. Почини ферму, и она снова оживёт. А если очень постараешься — встретишь Легендарного слайма из моих сказок.',
     letterSign: 'Люблю тебя! Твоя бабушка',
@@ -688,7 +688,7 @@ const TEXT = {
     noMoney: 'Не хватает монет', drag: 'Перетащи на такого же!', boostOn: 'Доход x2!', giftGot: 'Подарок!', tapBox: 'Открой подарок!',
     afterRepair: 'Так будет после починки:', repair: 'Починить', repaired: 'Починено ✓', first: 'Сначала почини:', bonus: '+15% к доходу',
     levelUp: 'Новый уровень!', claim: 'Забрать!',
-    q_fmerge: 'Соедини лесных слаймов 🌲 (кнопка «Лес» на ферме)', q_exp: 'Отправь слаймов в экспедицию 🧭', q_expdone: 'Забери находки из экспедиции 🧭', q_mg: 'Сыграй в мини-игру на мельнице или пруду', q_brew: 'Свари зелье в бабушкиной лаборатории', q_drink: 'Выпей зелье из сумки 🎒', q_bup: 'Улучши постройку 🔨', q_rebirth: 'Отправь ферму в «Звёздный сад» 🌟',
+    q_fmerge: 'Соедини лесных слаймов 🌲 (тропинка слева на ферме)', q_exp: 'Отправь слаймов в экспедицию 🧭', q_expdone: 'Забери находки из экспедиции 🧭', q_mg: 'Сыграй в мини-игру на мельнице или пруду', q_brew: 'Свари зелье в бабушкиной лаборатории', q_drink: 'Выпей зелье из сумки 🎒', q_bup: 'Улучши постройку 🔨', q_rebirth: 'Отправь ферму в «Звёздный сад» 🌟',
     q_merge: 'Соедини слаймов', q_buy: 'Купи слаймов', q_tap: 'Погладь слаймов (нажми на них)', q_gift: 'Открой подарки',
     q_level: 'Вырасти: ', q_restore: 'Почини: ', tapToRepair: 'Почини!',
     bugCome: 'Жук напал на слайма! Тапай по жуку!', bugSplit: 'Жук разделил слайма! Собери его обратно', bugDead: 'Жук побеждён!', bugStole: 'Жук утащил немного монет!',
@@ -720,10 +720,10 @@ const TEXT = {
     adGiftTitle: 'Подарок', adGiftText: 'Посмотри короткую рекламу и получи подарок: {n} монет!',
     toFarm: 'Идём на ферму…', toSlimes: 'Идём к слаймам…',
     how: ['Нажимай «Купить», чтобы получить нового слайма.', 'Перетащи слайма на такого же — они сольются в нового, более редкого.',
-      'Слаймы сами приносят монетки, даже когда ты не в игре (до 4 часов).', 'Нажимай на слаймов — они поделятся монетками. Устал? Погладь других, пока он отдыхает!', 'Кнопка «Соединить» объединяет все пары сразу.', 'Лови диких и прозрачных слаймов, которые иногда пробегают по грядкам!', '«Купить» даёт яйцо — тапай по нему, чтобы слайм вылупился быстрее. Бывают редкие!', 'Тапай по жукам, пока они не разделили слайма, лопай толстяков и перекати-поле!', 'Сияющие клетки на время дают ×3 доход или безлимитные тапы.', 'В бабушкиной лаборатории вари зелья из эссенции 💜 — они попадают в сумку 🎒, оттуда их можно выпить.', 'Одинаковые украшения копятся: 3 копии улучшают украшение до следующего уровня.', 'После Зефирки открывается Лес слаймов 🌲 (кнопка на ферме): лесные слаймы покупаются за монеты и дают эссенцию 💜.', 'Кнопка 🧭 — экспедиции: отправь слайма на луг, в лес или горы, и он вернётся с монетами, эссенцией, семенами и зельями.', 'Две Легенды дают звезду ⭐. Вырастив Солнышко, можно отправить ферму в «Звёздный сад»: начать заново со звёздами — постоянным бонусом к доходу.', 'На ферме кнопка 🔨 улучшает починенные постройки: +5% к доходу за уровень.',
+      'Слаймы сами приносят монетки, даже когда ты не в игре (до 4 часов).', 'Нажимай на слаймов — они поделятся монетками. Устал? Погладь других, пока он отдыхает!', 'Кнопка «Соединить» объединяет все пары сразу.', 'Лови диких и прозрачных слаймов, которые иногда пробегают по грядкам!', '«Купить» даёт яйцо — тапай по нему, чтобы слайм вылупился быстрее. Бывают редкие!', 'Тапай по жукам, пока они не разделили слайма, лопай толстяков и перекати-поле!', 'Сияющие клетки на время дают ×3 доход или безлимитные тапы.', 'В бабушкиной лаборатории вари зелья из эссенции 💜 — они попадают в сумку 🎒, оттуда их можно выпить.', 'Одинаковые украшения копятся: 3 копии улучшают украшение до следующего уровня.', 'После Зефирки открывается Лес слаймов 🌲 (тропинка слева на ферме): лесные слаймы покупаются за монеты и дают эссенцию 💜.', 'Кнопка 🧭 — экспедиции: отправь слайма на луг, в лес или горы, и он вернётся с монетами, эссенцией, семенами и зельями.', 'Две Легенды дают звезду ⭐. Вырастив Солнышко, можно отправить ферму в «Звёздный сад»: начать заново со звёздами — постоянным бонусом к доходу.', 'На ферме кнопка 🔨 улучшает починенные постройки: +5% к доходу за уровень.',
       'Открывай подарочные коробки, которые появляются на грядках.', 'Выполняй задания вверху экрана и забирай награды.',
       'Кнопка «Ферма» — чини бабушкины постройки, каждая даёт +15% к доходу.', 'Собери все 20 слаймов в Слаймопедии и вырасти Легендарного!'] },
-  en: { perSec: 'per sec', buy: 'Buy', start: 'Let\'s go!', level: 'Level', farm: 'Farm', slimes: 'Slimes',
+  en: { perSec: 'per sec', buy: 'Buy', start: 'Let\'s go!', level: 'Level', farm: 'Farm', slimes: 'Slimes', shopB: 'Shop', bagB: 'Bag',
     letterTitle: 'My dear Mila!',
     letterText: 'I am leaving you my magical farm. It has been abandoned for a long time, but the slimes still live there and wait for you. Merge them and they will grow. Repair the farm and it will come alive again. And if you try really hard, you will meet the Legendary Slime from my tales.',
     letterSign: 'Love you! Your Grandma',
@@ -732,7 +732,7 @@ const TEXT = {
     noMoney: 'Not enough coins', drag: 'Drag onto a twin!', boostOn: 'Income x2!', giftGot: 'Gift!', tapBox: 'Open the gift!',
     afterRepair: 'After the repair:', repair: 'Repair', repaired: 'Repaired ✓', first: 'Repair first:', bonus: '+15% income',
     levelUp: 'Level up!', claim: 'Claim!',
-    q_fmerge: 'Merge forest slimes 🌲 («Forest» button on the farm)', q_exp: 'Send slimes on an expedition 🧭', q_expdone: 'Collect expedition finds 🧭', q_mg: 'Play a mini-game at the windmill or pond', q_brew: 'Brew a potion in Grandma\'s lab', q_drink: 'Drink a potion from the bag 🎒', q_bup: 'Upgrade a building 🔨', q_rebirth: 'Send the farm to the «Star garden» 🌟',
+    q_fmerge: 'Merge forest slimes 🌲 (the path on the left of the farm)', q_exp: 'Send slimes on an expedition 🧭', q_expdone: 'Collect expedition finds 🧭', q_mg: 'Play a mini-game at the windmill or pond', q_brew: 'Brew a potion in Grandma\'s lab', q_drink: 'Drink a potion from the bag 🎒', q_bup: 'Upgrade a building 🔨', q_rebirth: 'Send the farm to the «Star garden» 🌟',
     q_merge: 'Merge slimes', q_buy: 'Buy slimes', q_tap: 'Pet slimes (tap them)', q_gift: 'Open gifts',
     q_level: 'Grow: ', q_restore: 'Repair: ', tapToRepair: 'Repair!',
     bugCome: 'A bug attacks a slime! Tap the bug!', bugSplit: 'The bug split a slime! Merge it back', bugDead: 'Bug defeated!', bugStole: 'The bug stole some coins!',
@@ -764,7 +764,7 @@ const TEXT = {
     adGiftTitle: 'Gift', adGiftText: 'Watch a short ad and get a gift: {n} coins!',
     toFarm: 'Going to the farm…', toSlimes: 'Going to the slimes…',
     how: ['Tap «Buy» to get a new slime.', 'Drag a slime onto a matching one — they merge into a new, rarer slime.',
-      'Slimes earn coins on their own, even while you are away (up to 4 hours).', 'Tap slimes to get coins. Tired? Pet the others while it rests!', 'The «Merge» button merges all pairs at once.', 'Catch the wild and clear slimes that sometimes run through the garden!', '«Buy» gives an egg — tap it to hatch faster. Rare ones happen!', 'Tap bugs before they split a slime, pop fat slimes and tumbleweeds!', 'Glowing plots temporarily give ×3 income or unlimited taps.', 'Brew potions from essence 💜 in Grandma\'s lab — they go to the bag 🎒 to drink later.', 'Duplicate decorations stack: 3 copies upgrade a decoration to the next level.', 'After Marshmallow the Slime Forest 🌲 opens (button on the farm): forest slimes cost coins and give essence 💜.', 'The 🧭 button — expeditions: send a slime to the meadow, forest or mountains, and it returns with coins, essence, seeds and potions.', 'Two Legends give a star ⭐. After growing Sunny you can send the farm to the «Star garden»: start over with stars — a permanent income bonus.', 'On the farm the 🔨 button upgrades repaired buildings: +5% income per level.',
+      'Slimes earn coins on their own, even while you are away (up to 4 hours).', 'Tap slimes to get coins. Tired? Pet the others while it rests!', 'The «Merge» button merges all pairs at once.', 'Catch the wild and clear slimes that sometimes run through the garden!', '«Buy» gives an egg — tap it to hatch faster. Rare ones happen!', 'Tap bugs before they split a slime, pop fat slimes and tumbleweeds!', 'Glowing plots temporarily give ×3 income or unlimited taps.', 'Brew potions from essence 💜 in Grandma\'s lab — they go to the bag 🎒 to drink later.', 'Duplicate decorations stack: 3 copies upgrade a decoration to the next level.', 'After Marshmallow the Slime Forest 🌲 opens (the path on the left of the farm): forest slimes cost coins and give essence 💜.', 'The 🧭 button — expeditions: send a slime to the meadow, forest or mountains, and it returns with coins, essence, seeds and potions.', 'Two Legends give a star ⭐. After growing Sunny you can send the farm to the «Star garden»: start over with stars — a permanent income bonus.', 'On the farm the 🔨 button upgrades repaired buildings: +5% income per level.',
       'Open the gift boxes that appear in the garden.', 'Complete tasks at the top of the screen and claim rewards.',
       '«Farm» button — repair Grandma\'s buildings, each gives +15% income.', 'Collect all 20 slimes in the Slimepedia and grow the Legendary one!'] },
 };
@@ -1255,7 +1255,11 @@ safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibili
 document.body.appendChild(safeProbe);
 const scr = { setScr: $('setScr'), intScr: $('intScr'), featScr: $('featScr'), slotScr: $('slotScr'), dailyScr: $('dailyScr'), achScr: $('achScr'), ghostScr: $('ghostScr'), menu: $('scrMenu'), how: $('scrHow'), ad: $('scrAd'), intro: $('scrIntro'), unlock: $('scrUnlock'), offline: $('scrOffline'), book: $('scrBook'), build: $('scrBuild'), level: $('scrLevel') };
 const modalQ = [];
+let scrOpenT = 0;
+document.addEventListener('click', e => { if (performance.now() - scrOpenT < 380 && e.target.closest && e.target.closest('.screen')) { e.stopPropagation(); e.preventDefault(); } }, true);
 function showScreen(name) {
+  if (name && S.modal !== name) scrOpenT = performance.now();
+  if (name !== 'featScr') featLive = null;
   for (const k in scr) scr[k].classList.toggle('show', k === name);
   S.modal = name;
   gameplay(!name);
@@ -1320,6 +1324,7 @@ function drawAvatar() {
   } else drawMila(c, w / 2, h * .5, w * .36, 'happy', 0);
 }
 let uiCache = {};
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('900 16px Nunito'), document.fonts.load('800 16px Nunito')]).then(() => { uiCache = {}; }).catch(() => {});
 function refreshUI(force) {
   const set = (k, v, fn) => { if (force || uiCache[k] !== v) { uiCache[k] = v; fn(v); } };
   set('c', fmt(S.shown), v => { $('coins').textContent = v; $('coins').style.fontSize = v.length > 6 ? '.85em' : v.length > 5 ? '.92em' : ''; });
@@ -1336,11 +1341,9 @@ function refreshUI(force) {
   set('ava', milaOK, () => drawAvatar());
   const pairs = S.modal ? 0 : S.view === 'board' && S.stats.merge >= 3 ? pairsAvailable() : S.view === 'forest' ? fPairs() : 0;
   set('rb', S.view === 'board' && !S.modal && S.runMax >= REBIRTH_LVL, v => { $('btnRebirth').hidden = !v; });
-  set('fbtn', S.view === 'farm' && !S.modal ? (forestOpen() ? 1 : 2) : 0, v => { $('btnForest').hidden = !v; $('btnForest').classList.toggle('lockd', v === 2); });
-  set('upg', S.view === 'farm' && !S.modal && S.restored > 0, v => { $('btnUpg').hidden = !v; });
   set('stars', S.stars, v => { $('starTag').hidden = !v; $('starN').textContent = v; });
   set('inv', S.canInvite && S.view === 'board' && !S.modal, v => { $('btnInviteSide').hidden = !v; });
-  set('bagN', POTIONS.reduce((a, p) => a + (S.inv[p.id] || 0), 0), v => { $('bagN').textContent = v; $('bagN').hidden = !v; });
+  set('bagN', POTIONS.reduce((a, p) => a + (S.inv[p.id] || 0), 0), v => { for (const id of ['bagN', 'bagN2']) { $(id).textContent = v; $(id).hidden = !v; } });
   set('pairs', pairs, v => { $('btnMergeAll').hidden = !v; $('pairsN').textContent = v; });
   const dd = S.intro && dailyClaimable(), ad = ACH.some(achReady);
   set('dd', dd, v => $('dailyDot').classList.toggle('on', v));
@@ -1350,6 +1353,7 @@ function refreshUI(force) {
   set('tagw', $('essTag').hidden + '' + $('starTag').hidden + S.ess + S.stars, () => requestAnimationFrame(() => { const tg = document.querySelector('.tags'); document.querySelector('.coinBox').style.setProperty('--tagw', (tg.offsetWidth + 6) + 'px'); }));
   set('fert', S.fertT > 0 || S.vigorT > 0, v => $('boostTag').classList.toggle('on', S.boostT > 0 || v));
   set('ad', ad, v => $('achDot').classList.toggle('on', v));
+  set('fv', S.view === 'farm', v => stage.classList.toggle('farmView', v));
   set('view', S.view + lang, () => { $('btnView').classList.toggle('farm', S.view === 'farm'); $('viewLbl').textContent = S.view === 'farm' ? t('slimes') : t('farm'); });
   // quest
   const q = questAt(S.qi), [cur, goal] = questProgress(q), done = cur >= goal;
@@ -1407,7 +1411,10 @@ let lvlReward = 0;
 function showLevelUp(lv, rw) {
   lvlReward = rw;
   $('lvlBig').textContent = lv; $('lvlReward').textContent = fmt(rw);
-  showScreen('level'); sfx.fanfare();
+  const cf = $('lvlConfetti'); cf.innerHTML = '';
+  const cols = ['#ff5fa2', '#ffd23f', '#5fd1ff', '#7be36b', '#b38bff', '#ff8a3d'];
+  for (let k = 0; k < 28; k++) { const i = document.createElement('i'); i.style.left = (Math.random() * 100) + '%'; i.style.background = cols[k % cols.length]; i.style.animationDelay = (Math.random() * .9) + 's'; i.style.animationDuration = (1.6 + Math.random() * 1.4) + 's'; i.style.transform = `rotate(${Math.random() * 360}deg)`; cf.appendChild(i); }
+  showScreen('level'); sfx.fanfare(); haptic('heavy');
 }
 function claimLevel(mult) {
   S.coins += lvlReward * mult;
@@ -1776,7 +1783,8 @@ function drawFarm() {
   }
   // items sorted by y
   const items = [];
-  for (const [x, y, s] of [[20, 250, .9], [380, 360, .8], [25, 455, .75], [385, 470, .7], [270, 236, .6]]) {
+  for (const o of FOBJ) if (o.on()) items.push({ y: o.y, draw: () => o.draw(o) });
+  for (const [x, y, s] of [[385, 470, .7], [270, 236, .6]]) {
     if (EVENT_NY && x === 385) items.push({ y, draw: () => drawXmasTree(x - 8, y + 6, S.time) });
     else items.push({ y, draw: () => drawTree(x, y, s, S.time) });
   }
@@ -1795,6 +1803,7 @@ function drawFarm() {
     drawSlime(ctx, w.x, w.y - 15 - hop, 15, w.l, { lx: w.dir * .7, ly: .2, time: S.time, squash: w.wait > 0 ? Math.sin(S.time * 3) * .03 : -Math.cos(w.hop * 2) * .06 });
   } });
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
+  TAGQ.splice(0).forEach(f => f());
   // feature bubbles over restored buildings
   const FE = { well: '🪣', barn: '🛒', windmill: '🎮', house: '⚗️', greenhouse: '🌱', pond: '🎣', fountain: '🎁' };
   for (let i = 0; i < S.restored; i++) {
@@ -1819,11 +1828,98 @@ function drawFarm() {
     ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('🔨', 0, 1);
     ctx.restore();
-    ctx.font = '900 13px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+    ctx.font = '900 13px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
     const label = gated ? `🔒 ${NAMES[lang][GATES[S.restored]]}` : `${t('tapToRepair')} ${fmt(BCOST(S.restored))}`;
     ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(label, mx, my - 26); ctx.fillStyle = can ? '#c6ff9e' : '#ffe066'; ctx.fillText(label, mx, my - 26);
   }
 }
+
+/* ================= v11: farm field objects (forest path, expedition post, workshop) ================= */
+const TAGQ = [];
+function objTag(x, y, txt, dot, lock) { TAGQ.push(() => objTag2(x, y, txt, dot, lock)); }
+function objTag2(x, y, txt, dot, lock) {
+  ctx.save();
+  ctx.font = '900 11px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(txt).width + (lock ? 16 : 0) + 14;
+  x = clamp(x, tw / 2 + 4, W - tw / 2 - 4);
+  rr(ctx, x - tw / 2, y - 9, tw, 18, 9); ctx.fillStyle = '#fff8e8'; ctx.fill(); ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#6b3d14'; ctx.fillText((lock ? '🔒 ' : '') + txt, x, y + 1);
+  if (dot) { const bx = x + tw / 2 - 2, by = y - 8 + Math.sin(S.time * 5) * 1.5; ctx.fillStyle = '#ff3d6e'; ctx.beginPath(); ctx.arc(bx, by, 5.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
+  ctx.restore(); ctx.textBaseline = 'alphabetic';
+}
+function drawPine(x, y, s, c1, c2) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(20,60,10,.22)'; ctx.beginPath(); ctx.ellipse(0, 0, 18 * s, 4.5 * s, 0, 0, TAU); ctx.fill();
+  rr(ctx, -4 * s, -16 * s, 8 * s, 16 * s, 2 * s); fillStroke(ctx, '#8a5530', 2);
+  ctx.rotate(Math.sin(S.time * 1.1 + x) * .015);
+  for (let k = 0; k < 3; k++) {
+    const by = -12 * s - k * 17 * s, w = (24 - k * 5) * s, h = 26 * s;
+    ctx.beginPath(); ctx.moveTo(-w, by); ctx.quadraticCurveTo(0, by + 5 * s, w, by); ctx.lineTo(0, by - h); ctx.closePath(); fillStroke(ctx, k % 2 ? c2 : c1, 2);
+  }
+  ctx.restore();
+}
+function drawForestPath(o) {
+  const open = forestOpen(), x = o.x, y = o.y;
+  // path disappearing into the woods
+  ctx.save(); ctx.strokeStyle = '#e8cf98'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x + 55, y + 6); ctx.quadraticCurveTo(x + 20, y + 2, x - 30, y - 18); ctx.stroke(); ctx.restore();
+  drawPine(x - 18, y - 22, .95, open ? '#2f8f4e' : '#5f8a66', open ? '#287c43' : '#557a5b');
+  drawPine(x + 6, y - 8, .75, open ? '#38a25a' : '#6a9670', open ? '#2f8f4e' : '#5f8a66');
+  // signpost
+  ctx.save(); ctx.translate(x + 30, y + 4);
+  rr(ctx, -2.5, -34, 5, 34, 2); fillStroke(ctx, '#9a6236', 1.8);
+  ctx.beginPath(); ctx.moveTo(-20, -32); ctx.lineTo(12, -32); ctx.lineTo(12, -20); ctx.lineTo(-20, -20); ctx.lineTo(-27, -26); ctx.closePath(); fillStroke(ctx, '#e0b07a', 1.8);
+  ctx.font = '900 8px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#6b3d14'; ctx.textAlign = 'center'; ctx.fillText('🌲', -7, -23);
+  ctx.restore();
+  if (open) for (let k = 0; k < 3; k++) { const a = S.time * 1.4 + k * 2.1; ctx.fillStyle = `rgba(255,250,170,${.5 + Math.sin(a * 3) * .4})`; ctx.beginPath(); ctx.arc(x - 20 + Math.cos(a) * 18, y - 40 + Math.sin(a * 1.3) * 12, 2, 0, TAU); ctx.fill(); }
+  objTag(x + 6, y - 24, ftx('forest'), false, !open);
+}
+function drawExpPost(o) {
+  const x = o.x, y = o.y;
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(20,60,10,.2)'; ctx.beginPath(); ctx.ellipse(0, 0, 24, 5, 0, 0, TAU); ctx.fill();
+  rr(ctx, -3, -58, 6, 58, 2); fillStroke(ctx, '#9a6236', 2);
+  const boards = [[-52, -1, '#f2c38a'], [-40, -1, '#e0a868'], [-28, -1, '#f6d29e']];
+  for (const [by, d, c] of boards) {
+    ctx.save(); ctx.translate(0, by); ctx.rotate(d * .08 + Math.sin(S.time * 1.5 + by) * .02);
+    ctx.beginPath(); ctx.moveTo(-6 * d, -5); ctx.lineTo(14 * d, -5); ctx.lineTo(20 * d, 0); ctx.lineTo(14 * d, 5); ctx.lineTo(-6 * d, 5); ctx.closePath(); fillStroke(ctx, c, 1.6);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(0, -60, 6, 0, TAU); fillStroke(ctx, '#ffd23f', 1.6);
+  ctx.fillStyle = '#ff5470'; ctx.beginPath(); ctx.moveTo(0, -65); ctx.lineTo(2, -60); ctx.lineTo(0, -55); ctx.lineTo(-2, -60); ctx.fill();
+  // backpack
+  ctx.save(); ctx.translate(6, -2);
+  rr(ctx, -9, -20, 18, 20, 6); fillStroke(ctx, '#ff8a3d', 1.8);
+  rr(ctx, -9, -20, 18, 8, 5); fillStroke(ctx, '#e0662a', 1.6);
+  rr(ctx, -5, -8, 10, 6, 2); fillStroke(ctx, '#ffb070', 1.4);
+  ctx.restore();
+  ctx.restore();
+  objTag(x, y + 36, lang === 'ru' ? 'Экспедиции' : 'Expeditions', expReady());
+}
+function drawWorkshop(o) {
+  const x = o.x, y = o.y, busy = Object.values(S.bup || {}).some(u => u && u.until > Date.now());
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(20,60,10,.2)'; ctx.beginPath(); ctx.ellipse(0, 0, 30, 5, 0, 0, TAU); ctx.fill();
+  for (const lx of [-22, 18]) { rr(ctx, lx, -20, 5, 20, 1.5); fillStroke(ctx, '#8a5530', 1.6); }
+  rr(ctx, -28, -26, 56, 8, 3); fillStroke(ctx, '#c98a52', 2);
+  // anvil
+  ctx.beginPath(); ctx.moveTo(-14, -26); ctx.lineTo(-10, -33); ctx.lineTo(-18, -38); ctx.lineTo(8, -38); ctx.quadraticCurveTo(16, -38, 18, -35); ctx.lineTo(4, -33); ctx.lineTo(6, -26); ctx.closePath(); fillStroke(ctx, '#7a8390', 1.8);
+  // hammer swinging when an upgrade is in progress
+  ctx.save(); ctx.translate(16, -30); ctx.rotate(busy ? -.6 + Math.abs(Math.sin(S.time * 5)) * .9 : -.4);
+  rr(ctx, -1.5, -20, 3, 20, 1); fillStroke(ctx, '#b07a44', 1.2);
+  rr(ctx, -6, -24, 12, 6, 1.5); fillStroke(ctx, '#5f6670', 1.4);
+  ctx.restore();
+  if (busy && Math.sin(S.time * 5) > .9) { ctx.fillStyle = '#ffe066'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(rand(-8, 8), -40 - rand(0, 8), 1.6, 0, TAU); ctx.fill(); } }
+  // planks
+  plank(ctx, -24, -30, 18, 4, -.2, '#e0b07a');
+  ctx.restore();
+  objTag(x, y + 13, lang === 'ru' ? 'Мастерская' : 'Workshop', false);
+}
+const FOBJ = [
+  { id: 'forest', x: 40, y: 206, hw: 44, hh: 62, on: () => true, draw: drawForestPath, tap: () => enterForest() },
+  { id: 'exp', x: 381, y: 376, hw: 22, hh: 72, on: () => true, draw: drawExpPost, tap: () => openExpeditions() },
+  { id: 'bench', x: 38, y: 400, hw: 34, hh: 46, on: () => S.restored > 0, draw: drawWorkshop, tap: () => openUpgrades() },
+];
 
 /* ---------- Random events ---------- */
 let achT = 1;
@@ -1869,7 +1965,7 @@ function drawEvents() {
     const w = S.wild, hop = Math.abs(Math.sin(w.hop)) * 16;
     ctx.fillStyle = 'rgba(20,60,10,.25)'; ctx.beginPath(); ctx.ellipse(w.x, w.y + 18, 16, 5, 0, 0, TAU); ctx.fill();
     drawSlime(ctx, w.x, w.y - hop, 22, w.l, { lx: Math.sign(w.vx), ly: .2, time: S.time, squash: -Math.cos(w.hop * 2) * .08, santa: EVENT_NY, scarf: EVENT_NY });
-    ctx.font = '900 12px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.85)';
+    ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.85)';
     ctx.strokeText(t('catchMe'), w.x, w.y - hop - 30); ctx.fillStyle = '#ffe066'; ctx.fillText(t('catchMe'), w.x, w.y - hop - 30);
   }
   if (S.ghost) {
@@ -1888,10 +1984,10 @@ function drawResRow() {
   let x = W - 22; const y = 168;
   ctx.textBaseline = 'middle';
   for (const [e, tx] of parts.reverse()) {
-    ctx.font = '900 12px "DejaVu Sans",sans-serif'; const w = ctx.measureText(tx).width + 30;
+    ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; const w = ctx.measureText(tx).width + 30;
     x -= w; ctx.fillStyle = 'rgba(40,20,70,.55)'; rr(ctx, x, y - 11, w, 22, 11); ctx.fill();
     ctx.font = `13px ${EMOJI_F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#000'; ctx.fillText(e, x + 6, y + 1);
-    ctx.font = '900 12px "DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(tx, x + 25, y + 1);
+    ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(tx, x + 25, y + 1);
     x -= 5;
   }
   ctx.textBaseline = 'alphabetic';
@@ -1907,10 +2003,10 @@ function drawGhostBadge() {
   let x = 22; const y = 168;
   ctx.textBaseline = 'middle';
   for (const [e, tx] of items) {
-    ctx.font = '900 11px "DejaVu Sans",sans-serif'; const w = ctx.measureText(tx).width + 30;
+    ctx.font = '900 11px Nunito,"DejaVu Sans",sans-serif'; const w = ctx.measureText(tx).width + 30;
     ctx.fillStyle = 'rgba(40,20,70,.55)'; rr(ctx, x, y - 10, w, 20, 10); ctx.fill();
     ctx.font = `13px ${EMOJI_F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#000'; ctx.fillText(e, x + 5, y + 1);
-    ctx.font = '900 11px "DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(tx, x + 24, y + 1);
+    ctx.font = '900 11px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(tx, x + 24, y + 1);
     x += w + 5;
   }
   ctx.textBaseline = 'alphabetic';
@@ -2023,7 +2119,7 @@ function drawBug(b) {
   if (b.state === 'bite') {
     const [tx, ty] = cellXY(b.target), k = b.bite / 7;
     ctx.strokeStyle = '#ff4a5e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(tx, ty, 38, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke();
-    ctx.font = `900 ${16 + Math.sin(S.time * 12) * 2}px "DejaVu Sans",sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#fff';
+    ctx.font = `900 ${16 + Math.sin(S.time * 12) * 2}px Nunito,"DejaVu Sans",sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#fff';
     ctx.strokeText('!', tx, ty - 34); ctx.fillStyle = '#ff4a5e'; ctx.fillText('!', tx, ty - 34);
   }
 }
@@ -2036,7 +2132,7 @@ function drawTapFest() {
     ctx.strokeStyle = '#c9a15a'; ctx.lineWidth = 2;
     for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.arc(0, 0, 23 + (k % 3) * 2, k * .9, k * .9 + 1.6); ctx.stroke(); }
     ctx.restore();
-    ctx.font = '900 12px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.85)';
+    ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.85)';
     ctx.strokeText(t('tapTap'), u.x, u.y - 32); ctx.fillStyle = '#ffe066'; ctx.fillText(t('tapTap'), u.x, u.y - 32);
   }
   if (S.fat) {
@@ -2057,7 +2153,7 @@ function drawBonusCell(x, y) {
   rr(ctx, x - CELL / 2 + 2, y - CELL / 2 + 2, CELL - 4, CELL - 4, 15); ctx.stroke();
   ctx.fillStyle = inc ? 'rgba(255,224,102,.25)' : 'rgba(255,143,200,.22)'; ctx.fill();
   ctx.fillStyle = inc ? '#ff9b1f' : '#e2407f'; rr(ctx, x - CELL / 2 + 4, y - CELL / 2 + 4, 30, 18, 8); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = '900 12px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(inc ? '×3' : '∞👆', x - CELL / 2 + 19, y - CELL / 2 + 17);
+  ctx.fillStyle = '#fff'; ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(inc ? '×3' : '∞👆', x - CELL / 2 + 19, y - CELL / 2 + 17);
   ctx.fillStyle = inc ? '#ffc93c' : '#ff8fc8'; ctx.fillRect(x - CELL / 2 + 8, y + CELL / 2 - 7, (CELL - 16) * left, 3);
   ctx.restore();
 }
@@ -2103,10 +2199,11 @@ function openUpgrades() {
   const rows = BUILDS.slice(0, S.restored).map((b, i) => {
     const u = S.bup[i] || {}, lv = u.lv || 0, busy = u.until && u.until > now;
     const right = lv >= BUP_MAX ? '<b>MAX</b>' : busy ? `${fbtn('bupAd_' + i, 'tiny ad', VIDI + '−30:00')}` : fbtn('bup_' + i, 'tiny' + (S.coins < bupCost(i) ? ' off' : ''), COIN_SVG + fmt(bupCost(i)));
-    const sub = lv >= BUP_MAX ? t('upMax') : busy ? `⏳ ${mmss(u.until - now)}` : `→ ${t('upLv')} ${lv + 1} · ⏱ ${Math.round(bupTime(i) / 60000)} ${t('upMin')}`;
+    const sub = lv >= BUP_MAX ? t('upMax') : busy ? `⏳ ${tmr(u.until)}` : `→ ${t('upLv')} ${lv + 1} · ⏱ ${Math.round(bupTime(i) / 60000)} ${t('upMin')}`;
     return `<div class="drow"><span class="dTxt"><span style="font-size:1.05em">${bname(i)} · ${t('upLv')} ${lv}</span><small>${sub}</small><small>+5% ${t('rbInc')} ${t('upPer')}</small></span>${right}</div>`;
   }).join('');
   featScreen('🔨 ' + t('upTitle'), `<p class="story">${t('upText')}</p><div class="dlist">${rows || `<p class="small">${t('upNone')}</p>`}</div>`);
+  featLive = openUpgrades;
   BUILDS.slice(0, S.restored).forEach((b, i) => {
     on('bup_' + i, () => {
       const c = bupCost(i); if (S.coins < c) { toast(t('noMoney')); sfx.deny(); return; }
@@ -2212,9 +2309,10 @@ function openExpeditions() {
     if (!e) return `<div class="drow"><span class="dTxt">🧭 ${xt('empty')}</span>${fbtn('exSend_' + k, 'tiny', xt('send'))}</div>`;
     const d = EXP_DEST.find(x => x.id === e.dest);
     if (e.until <= now) return `<div class="drow"><span class="dTxt">${d.e} ${NAMES[lang][e.l]} ${xt('back')}</span>${fbtn('exClaim_' + k, 'tiny', '🎁 ' + xt('claim'))}</div>`;
-    return `<div class="drow"><span class="dTxt">${d.e} ${xt(d.id)} · ${NAMES[lang][e.l]}<small>⏳ ${mmss(e.until - now)} ${xt('inWay')}</small></span>${fbtn('exAd_' + k, 'tiny ad', VIDI + xt('speed'))}</div>`;
+    return `<div class="drow"><span class="dTxt">${d.e} ${xt(d.id)} · ${NAMES[lang][e.l]}<small>⏳ ${tmr(e.until)} ${xt('inWay')}</small></span>${fbtn('exAd_' + k, 'tiny ad', VIDI + xt('speed'))}</div>`;
   }).join('');
   featScreen('🧭 ' + xt('title'), `<p class="story">${xt('text')}</p><div class="dlist">${slots}</div>`);
+  featLive = openExpeditions;
   [0, 1, 2].forEach(k => {
     on('exSend_' + k, () => { expPick = { k }; pickDest(); });
     on('exClaim_' + k, () => claimExp(k));
@@ -2394,7 +2492,7 @@ function drawForest() {
     const sq = Math.sin(S.time * 2.5 + i * 1.3) * .025 + Math.sin(c.bounce * Math.PI * 2) * .12 * c.bounce + bo * .18;
     drawSlime(ctx, x + (c.nope > 0 ? Math.sin(c.nope * 40) * 3 : 0), y + 4 - bo * 10, slimeR(c.l) * s, c.l, { forest: true, squash: sq, blink: c.blink, happy: c.happy > 0, boing: c.boing > 0, tired: c.milk < 1 && c.boing <= 0, ly: .3, time: S.time, shadow: true });
   }
-  ctx.font = '900 13px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,40,10,.85)'; ctx.lineJoin = 'round';
+  ctx.font = '900 13px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,40,10,.85)'; ctx.lineJoin = 'round';
   const tx = `🌲 ${ftx('forest')} · ${(S.fboard.reduce((a, c) => a + (c ? FRATE(c.l) : 0), 0) * 3600 * starMult()).toFixed(1)} ${ftx('essPer')}`;
   ctx.strokeText(tx, W / 2, GY + bh + 34); ctx.fillStyle = '#e6ffd8'; ctx.fillText(tx, W / 2, GY + bh + 34);
   if (!S.fboard.some(Boolean)) { ctx.strokeText(ftx('hint'), W / 2, GY + bh / 2); ctx.fillStyle = '#fff'; ctx.fillText(ftx('hint'), W / 2, GY + bh / 2); }
@@ -2528,7 +2626,7 @@ const POTIONS = [
 ];
 const PTXT = {
   ru: {
-    growth: ['Зелье роста', 'Два соседа по росту станут ещё выше…', 'Самый маленький слайм вырос на уровень!'],
+    growth: ['Зелье роста', 'Два соседа по росту станут ещё выше…', 'Малыши подросли на уровень!'],
     legend: ['Эликсир Легенды', 'Сложи силу двух великанов — и выйдет больше тридцати пяти…', '+60 эссенции!'],
     stardust: ['Звёздная пыль', 'Возьми того, кто светит как звезда…', '+20 эссенции!'],
     rainbow: ['Радужное зелье', 'Вместе их ровно десять…', 'Появился новый слайм!'],
@@ -2539,7 +2637,7 @@ const PTXT = {
     mud: 'Мутная жижа… Но немного эссенции получилось!',
   },
   en: {
-    growth: ['Growth potion', 'Two neighbors in height will grow even taller…', 'The smallest slime grew a level!'],
+    growth: ['Growth potion', 'Two neighbors in height will grow even taller…', 'The little ones grew a level!'],
     legend: ['Legend elixir', 'Add up the power of two giants — over thirty-five…', '+60 essence!'],
     stardust: ['Stardust', 'Take one who shines like a star…', '+20 essence!'],
     rainbow: ['Rainbow potion', 'Together they make exactly ten…', 'A new slime appeared!'],
@@ -2593,11 +2691,19 @@ function featureReady(i) {
   if (id === 'well') return S.cd.wishDay !== today();
   if (id === 'windmill') return !cdLeft('mill');
   if (id === 'pond') return !cdLeft('fish');
-  if (id === 'fountain') return S.cd.fountDay !== today();
+  if (id === 'fountain') return S.cd.fountDay !== today() || !cdLeft('splash');
   if (id === 'greenhouse') return S.ess >= 10 || S.cd.seedAdDay !== today();
   return false;
 }
-function featScreen(title, html) { $('featTitle').textContent = title; $('featBody').innerHTML = html; showScreen('featScr'); }
+let featLive = null;
+function featScreen(title, html) { featLive = null; $('featTitle').textContent = title; $('featBody').innerHTML = html; showScreen('featScr'); }
+const tmr = until => `<span class="tmr" data-until="${until}">${mmss(Math.max(0, until - Date.now()))}</span>`;
+setInterval(() => {
+  if (S.modal !== 'featScr') return;
+  const now = Date.now(); let done = false;
+  document.querySelectorAll('#featBody .tmr').forEach(el => { const left = +el.dataset.until - now; el.textContent = mmss(Math.max(0, left)); if (left <= 0) done = true; });
+  if (done && featLive) { const f = featLive; featLive = null; runTick(); f(); }
+}, 500);
 function fbtn(id, cls, inner) { return `<button class="btn ${cls}" id="${id}">${inner}</button>`; }
 const VIDI = '<svg viewBox="0 0 24 24" class="ico"><rect x="2" y="5" width="15" height="14" rx="3" fill="#fff"/><path d="M17 10l5-3v10l-5-3z" fill="#fff"/></svg>';
 function on(id, fn) { const el = document.getElementById(id); if (el) el.addEventListener('click', e => { e.stopPropagation(); unlockAudio(); fn(); }); }
@@ -2628,20 +2734,25 @@ function openWell() {
 /* --- barn shop --- */
 /* --- fountain --- */
 function openFountain() {
-  const ready = S.cd.fountDay !== today(), g = Math.max(1000, baseIncome() * 600);
+  const ready = S.cd.fountDay !== today(), g = Math.max(1000, baseIncome() * 600), left = cdLeft('splash'), ru = lang === 'ru';
   featScreen(ft('fountain'), `<div class="bigIco">⛲</div><p class="story">${ft('fountainText')}</p>
-    ${ready ? fbtn('fFount', '', `${ft('take')} ${COIN_SVG}${fmt(g)} + 20 💜`) : `<p class="small">${ft('wishTomorrow')}</p>`}`);
+    ${ready ? fbtn('fFount', '', `${ft('take')} ${COIN_SVG}${fmt(g)} + 20 💜`) : `<p class="small">${ft('wishTomorrow')}</p>`}
+    <div class="drow col"><div class="dTxt"><span style="font-size:1.05em">💦 ${ru ? 'Поймай слаймов!' : 'Catch the slimes!'}</span><small>${ru ? 'Слаймы выныривают из воды — успей нажать! Золотые ×5, за жука −3.' : 'Slimes pop out of the water — tap them fast! Golden ×5, a bug is −3.'}</small></div>
+    ${left ? `<p class="small">${ft('again')} ${tmr(S.cd.splash)}</p>` + fbtn('fSplashAd', 'ad', VIDI + ft('playAd')) : fbtn('fSplash', 'big', ft('play'))}</div>`);
+  featLive = openFountain;
   on('fFount', () => { S.cd.fountDay = today(); S.coins += g; addEss(20); sfx.fanfare(); save(); openFountain(); });
+  on('fSplash', () => startGame('splash'));
+  on('fSplashAd', async () => { const ok = await showRewarded(); if (ok) startGame('splash'); });
 }
 /* --- lab --- */
 /* ================= v8: lab with essence + bag ================= */
 const MIX_COST = 5;
 const PUSE = {
-  ru: { growth: 'Самый маленький слайм на ферме вырастет на 1 уровень.', legend: 'Весь доход ×3 на 3 минуты.', stardust: 'На свободных грядках появятся 3 подарка.',
-    rainbow: 'Появится новый слайм почти самого высокого уровня.', time: 'Мгновенно даёт доход фермы за 20 минут.', luck: 'Скоро прибегут дикий и прозрачный слаймы.',
+  ru: { growth: 'Три самых маленьких слайма вырастут на 1 уровень (только слаймы на 4+ уровня ниже лучшего).', legend: 'Весь доход ×3 на 3 минуты.', stardust: 'На свободных грядках появятся 3 подарка.',
+    rainbow: 'Появится крепкий слайм (на 4 уровня ниже лучшего).', time: 'Мгновенно даёт доход фермы за 20 минут.', luck: 'Скоро прибегут дикий и прозрачный слаймы.',
     gold: 'Мгновенно даёт доход фермы за 5 минут.', vigor: 'Слаймы не устают 5 минут — гладь сколько хочешь!' },
-  en: { growth: 'The smallest slime grows 1 level.', legend: 'All income ×3 for 3 minutes.', stardust: '3 gift boxes appear on free plots.',
-    rainbow: 'A new slime of almost the highest level appears.', time: 'Instantly gives 20 minutes of farm income.', luck: 'Wild and clear slimes come soon.',
+  en: { growth: 'The three smallest slimes grow 1 level (only slimes 4+ levels below your best).', legend: 'All income ×3 for 3 minutes.', stardust: '3 gift boxes appear on free plots.',
+    rainbow: 'A sturdy slime appears (4 levels below your best).', time: 'Instantly gives 20 minutes of farm income.', luck: 'Wild and clear slimes come soon.',
     gold: 'Instantly gives 5 minutes of farm income.', vigor: 'Slimes don\'t get tired for 5 minutes — pet all you want!' },
 };
 const PICON = { growth: '🌱', legend: '👑', stardust: '✨', rainbow: '🌈', time: '⏳', luck: '🍀', gold: '🪙', vigor: '💪' };
@@ -2667,7 +2778,8 @@ function openLab() {
     const left = S.brew.until - Date.now();
     if (left <= 0) return brewDone();
     featScreen(ft('house') + ' · ' + l8('cauldron'), `<div class="pull">🫕</div><p class="story">${lang === 'ru' ? 'Зелье варится… Загляни, когда будет готово!' : 'The potion is brewing… Come back when it\'s ready!'}</p>
-      <div class="bigCoins" style="color:#7a2fd0">⏳ ${mmss(left)}</div>${fbtn('fBrewAd', 'ad', VIDI + (lang === 'ru' ? 'Ускорить на 10 минут' : 'Speed up 10 minutes'))}`);
+      <div class="bigCoins" style="color:#7a2fd0">⏳ ${tmr(S.brew.until)}</div>${fbtn('fBrewAd', 'ad', VIDI + (lang === 'ru' ? 'Ускорить на 10 минут' : 'Speed up 10 minutes'))}`);
+    featLive = openLab;
     on('fBrewAd', async () => { const ok = await showRewarded(); if (ok && S.brew) { S.brew.until -= 10 * 60000; save(); } openLab(); });
     return;
   }
@@ -2726,20 +2838,27 @@ function openBag() {
   featScreen('🎒 ' + l8('bagT'), ids.length ? `<div class="dlist">${rows}</div>` : `<div class="bigIco">🎒</div><p class="story">${l8('bagEmpty')}</p>`);
   for (const id of ids) on('use_' + id, () => {
     if (!(S.inv[id] > 0)) return;
-    S.inv[id]--; applyPotion(id); stat('drink'); sfx.fanfare(); haptic('medium'); toast(PICON[id] + ' ' + l8('used')); save(); openBag();
+    if (applyPotion(id) === false) { sfx.deny(); return; }
+    S.inv[id]--; stat('drink'); sfx.fanfare(); haptic('medium'); toast(PICON[id] + ' ' + l8('used')); save(); openBag();
   });
 }
 function applyPotion(id) {
   const inc = baseIncome();
-  if (id === 'growth') { let mi = -1; for (const i of SLOT_ORDER.slice(0, S.slots)) { const c = S.board[i]; if (c && c.k === 's' && c.l < MAX && (mi < 0 || c.l < S.board[mi].l)) mi = i; } if (mi >= 0) { const nl = S.board[mi].l + 1; S.board[mi] = mk('s', nl); S.board[mi].pop = 1; S.board[mi].happy = 1; if (nl > S.maxLvl) { S.maxLvl = nl; queueModal(() => showUnlock(nl)); } } }
+  if (id === 'growth') {
+    const cap = growthCap(), list = SLOT_ORDER.slice(0, S.slots).filter(i => { const c = S.board[i]; return c && c.k === 's' && c.l < cap; }).sort((a, b) => S.board[a].l - S.board[b].l).slice(0, 3);
+    if (!list.length) { toast(lang === 'ru' ? `Нужны слаймы ниже «${NAMES[lang][cap]}» 🌱` : `Need slimes below «${NAMES[lang][cap]}» 🌱`); return false; }
+    for (const i of list) { const [x, y] = cellXY(i); S.board[i] = mk('s', S.board[i].l + 1); S.board[i].pop = 1; S.board[i].happy = 1; burst(x, y, S.board[i].l, 10); }
+  }
   if (id === 'legend') S.legendT = Math.min(900, (S.legendT || 0) + 180);
-  if (id === 'stardust') { const f = freeCells(); for (const i of f.slice(0, 3)) { S.board[i] = mk('b', Math.max(0, buyLvl())); S.board[i].pop = 1; } }
-  if (id === 'rainbow') giveSlime(Math.max(0, S.runMax - 1));
+  if (id === 'stardust') { const f = freeCells(); if (!f.length) { toast(lang === 'ru' ? 'Нет свободных грядок 🙈' : 'No free plots 🙈'); return false; } for (const i of f.slice(0, 3)) { S.board[i] = mk('b', Math.max(0, buyLvl())); S.board[i].pop = 1; } }
+  if (id === 'rainbow') giveSlime(Math.max(0, S.runMax - 4));
   if (id === 'time') S.coins += inc * 1200;
   if (id === 'luck') { S.wildT = Math.min(S.wildT, 3); S.ghostT = Math.min(S.ghostT, 8); }
   if (id === 'gold') S.coins += inc * 300;
   if (id === 'vigor') S.vigorT = Math.max(S.vigorT, 300);
+  return true;
 }
+const growthCap = () => Math.max(1, S.runMax - 3);
 /* --- greenhouse with copies & levels --- */
 const decorLv = id => clamp(S.dlv[id] || 1, 1, 3);
 const decorVal = d => d.v * (1 + .6 * (decorLv(d.id) - 1));
@@ -2794,7 +2913,7 @@ function drawDecor() {
     const [x, y] = pos[k], bob = Math.sin(S.time * 2 + k) * 2;
     ctx.fillStyle = 'rgba(40,20,0,.25)'; ctx.beginPath(); ctx.ellipse(x, y + 14, 14, 4, 0, 0, TAU); ctx.fill();
     ctx.font = '30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.fillText(d.e, x, y + bob);
-    const lv = decorLv(d.id); if (lv > 1) { ctx.font = '900 10px "DejaVu Sans",sans-serif'; ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#5a3416'; ctx.lineWidth = 3; ctx.strokeText('★'.repeat(lv - 1), x, y + 22); ctx.fillText('★'.repeat(lv - 1), x, y + 22); }
+    const lv = decorLv(d.id); if (lv > 1) { ctx.font = '900 10px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#5a3416'; ctx.lineWidth = 3; ctx.strokeText('★'.repeat(lv - 1), x, y + 22); ctx.fillText('★'.repeat(lv - 1), x, y + 22); }
   });
   ctx.textBaseline = 'alphabetic';
 }
@@ -2825,13 +2944,99 @@ function openShop() {
     sfx.buy(); save(); openShop();
   });
 }
+/* ================= v11: fountain "splash" mini-game (whack-a-slime) ================= */
+const SPOTS = [[100, 438], [158, 390], [242, 390], [300, 438], [138, 500], [262, 500], [200, 535]];
+function updateSplash(g, dt) {
+  g.t += dt; g.spawnT -= dt;
+  const k = Math.min(1, g.t / g.dur);
+  if (g.spawnT <= 0 && g.t < g.dur - .4) {
+    g.spawnT = .62 - k * .27 + rand(-.06, .06);
+    const free = SPOTS.map((p, i) => i).filter(i => !g.pops.some(p => p.i === i));
+    if (free.length) {
+      const i = free[Math.floor(Math.random() * free.length)], r = Math.random();
+      const kind = r < .09 ? 'gold' : r < .2 ? 'bug' : 'slime';
+      g.pops.push({ i, kind, t: 0, life: 1.15 - k * .4, l: kind === 'gold' ? 10 : Math.floor(rand(0, Math.min(10, S.maxLvl + 1))), hit: 0 });
+    }
+  }
+  for (const p of g.pops) { p.t += dt; if (p.hit) p.hit += dt; }
+  g.pops = g.pops.filter(p => p.hit ? p.hit < .35 : p.t < p.life);
+  if (g.t >= g.dur) endGame();
+}
+function tapSplash(g, x, y) {
+  let best = null, bd = 44;
+  for (const p of g.pops) {
+    if (p.hit) continue;
+    const ph = p.t / p.life; if (ph < .08 || ph > .95) continue;
+    const [sx, sy] = SPOTS[p.i], d = Math.hypot(x - sx, y - (sy - 24));
+    if (d < bd) { bd = d; best = p; }
+  }
+  if (!best) return;
+  best.hit = .001;
+  const [sx, sy] = SPOTS[best.i];
+  if (best.kind === 'bug') { g.score -= 3; sfx.splat(); haptic('heavy'); floatText(sx, sy - 50, '−3', { coin: false, c: '#ff6b6b', size: 22, any: true }); return; }
+  g.n++; g.score += best.kind === 'gold' ? 5 : 1; burst(sx, sy - 20, best.l, best.kind === 'gold' ? 18 : 8, ['#bfe9ff', '#ffffff', '#7fd0ff']); sfx.tap(best.l, .6); haptic('light');
+  floatText(sx, sy - 50, best.kind === 'gold' ? '+5' : '+1', { coin: false, c: best.kind === 'gold' ? '#ffe066' : '#fff', size: best.kind === 'gold' ? 22 : 17, any: true });
+}
+function drawSplash(g) {
+  mgBackdrop(false);
+  for (const [x, y, s] of [[35, 320, .9], [365, 315, .85], [40, 640, .75], [360, 650, .8]]) drawTree(x, y, s, S.time);
+  for (const [x, y, c] of [[90, 620, '#ff6fa8'], [150, 650, '#ffd23f'], [250, 640, '#9b7bff'], [310, 610, '#ff6fa8'], [200, 680, '#ffffff']]) { ctx.fillStyle = c; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 1.26) * 4, y + Math.sin(k * 1.26) * 4, 3, 0, TAU); ctx.fill(); } }
+  const cx = 200, cy = 460;
+  // stone rim
+  ctx.fillStyle = 'rgba(20,60,10,.25)'; ctx.beginPath(); ctx.ellipse(cx, cy + 22, 182, 118, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx, cy + 10, 178, 116, 0, 0, TAU); fillStroke(ctx, '#b8b2a8', 3);
+  ctx.beginPath(); ctx.ellipse(cx, cy, 178, 112, 0, 0, TAU); fillStroke(ctx, '#ddd7cc', 3);
+  for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; ctx.strokeStyle = 'rgba(120,110,100,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 160, cy + Math.sin(a) * 100); ctx.lineTo(cx + Math.cos(a) * 176, cy + Math.sin(a) * 110); ctx.stroke(); }
+  // water
+  const wg = ctx.createRadialGradient(cx, cy - 20, 20, cx, cy, 170); wg.addColorStop(0, '#7fd7ff'); wg.addColorStop(1, '#2f94e6');
+  ctx.beginPath(); ctx.ellipse(cx, cy, 160, 98, 0, 0, TAU); ctx.fillStyle = wg; ctx.fill(); ctx.strokeStyle = '#2a78c0'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, 158, 96, 0, 0, TAU); ctx.clip();
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
+  for (let k = 0; k < 7; k++) { const rx = 30 + ((S.time * 22 + k * 23) % 140); ctx.globalAlpha = 1 - rx / 170; ctx.beginPath(); ctx.ellipse(cx, cy, rx, rx * .6, 0, 0, TAU); ctx.stroke(); }
+  ctx.globalAlpha = 1; ctx.restore();
+  // holes (darker water spots)
+  for (const [sx, sy] of SPOTS) { ctx.fillStyle = 'rgba(20,80,150,.35)'; ctx.beginPath(); ctx.ellipse(sx, sy, 26, 9, 0, 0, TAU); ctx.fill(); }
+  // central statue
+  const drawStatue = () => {
+    ctx.save(); ctx.translate(cx, cy - 6);
+    rr(ctx, -10, -40, 20, 40, 4); fillStroke(ctx, '#ddd7cc', 2.5);
+    ctx.beginPath(); ctx.ellipse(0, -40, 26, 8, 0, 0, TAU); fillStroke(ctx, '#ddd7cc', 2.5);
+    drawSlime(ctx, 0, -62, 20, 10, { time: S.time, ly: .3 });
+    ctx.strokeStyle = 'rgba(200,240,255,.9)'; ctx.lineWidth = 3;
+    for (const sd of [-1, 1]) for (let k = 0; k < 2; k++) { const ph = (S.time * 1.2 + k * .5) % 1; ctx.globalAlpha = 1 - ph * .6; ctx.beginPath(); ctx.moveTo(sd * 10, -78); ctx.quadraticCurveTo(sd * (30 + k * 12), -110 + ph * 6, sd * (44 + k * 16), -42); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.restore();
+  };
+  // pops sorted by y (statue in the middle of the order)
+  const list = g.pops.map(p => ({ y: SPOTS[p.i][1], f: () => drawPop(p) })); list.push({ y: cy - 6, f: drawStatue });
+  list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+  ctx.fillStyle = 'rgba(60,30,10,.55)'; rr(ctx, 12, 14, W - 24, 46, 16); ctx.fill();
+  ctx.font = '900 20px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(`⏱ ${Math.max(0, Math.ceil(g.dur - g.t))}`, 28, 45); ctx.textAlign = 'right'; ctx.fillText(`${ft('score')}: ${g.score}`, W - 28, 45);
+  ctx.textAlign = 'left';
+}
+function drawPop(p) {
+  const [sx, sy] = SPOTS[p.i], ph = p.t / p.life;
+  let h = ph < .2 ? ph / .2 : ph > .8 ? (1 - ph) / .2 : 1;
+  if (p.hit) h = Math.max(0, 1 - p.hit / .25);
+  h = Math.max(0, Math.min(1, h));
+  const rise = 34 * (1 - Math.pow(1 - h, 3));
+  ctx.save(); ctx.beginPath(); ctx.rect(sx - 50, sy - 120, 100, 120 + 2); ctx.clip();
+  if (p.kind === 'gold') { ctx.fillStyle = 'rgba(255,230,100,.5)'; ctx.beginPath(); ctx.arc(sx, sy - rise + 4, 26 + Math.sin(S.time * 10) * 2, 0, TAU); ctx.fill(); }
+  if (p.kind === 'bug') drawBug({ x: sx, y: sy - rise + 10, dir: 1, leg: S.time * 18, hit: 0, hp: 1, max: 1, state: 'walk' });
+  else drawSlime(ctx, sx, sy - rise + 6, p.kind === 'gold' ? 22 : 19, p.l, { time: S.time, ly: .4, squash: p.hit ? .25 : 0 });
+  ctx.restore();
+  // water ring
+  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(sx, sy, 22 + (1 - h) * 6, 7, 0, 0, TAU); ctx.stroke();
+  if (ph < .25 || p.hit) { ctx.fillStyle = 'rgba(220,245,255,.9)'; for (let k = 0; k < 5; k++) { const a = -Math.PI * (k + .5) / 5, rr2 = 18 + (p.hit ? p.hit * 60 : ph * 50); ctx.beginPath(); ctx.arc(sx + Math.cos(a) * rr2, sy + Math.sin(a) * rr2 * .6, 2.5, 0, TAU); ctx.fill(); } }
+}
+
 /* --- mini-games (v8) --- */
 function openGame(type) {
   const k = type === 'mill' ? 'mill' : 'fish', left = cdLeft(k);
   const title = type === 'mill' ? ft('windmill') : ft('pond');
   const txt = type === 'mill' ? (lang === 'ru' ? 'Слаймы разлетаются из мельницы во все стороны! Лови их 20 секунд. Золотые ×5. Листья и колоски ничего не дают, а за жука −3 очка!' : 'Slimes fly out of the windmill in all directions! Catch them for 20 seconds. Golden ×5. Leaves and wheat give nothing, a bug is −3 points!') : ft('fishText');
   featScreen(title, `<div class="bigIco">${type === 'mill' ? '🌬️' : '🎣'}</div><p class="story">${txt}</p>
-    ${left ? `<p class="small">${ft('again')} ${mmss(left)}</p>` + fbtn('fGameAd', 'ad', VIDI + ft('playAd')) : fbtn('fGame', 'big', ft('play'))}`);
+    ${left ? `<p class="small">${ft('again')} ${tmr(S.cd[k])}</p>` + fbtn('fGameAd', 'ad', VIDI + ft('playAd')) : fbtn('fGame', 'big', ft('play'))}`);
+  featLive = () => openGame(type);
   on('fGame', () => startGame(type));
   on('fGameAd', async () => { const ok = await showRewarded(); if (ok) startGame(type); });
 }
@@ -2839,10 +3044,10 @@ const MG_HUB = [200, 318];
 function startGame(type) {
   S.inside = null;
   if (dlg.on) { dlg.q.unshift({ emo: dlg.emo, text: dlg.full, note: dlg.note }); dlg.on = false; $('dialog').classList.remove('show'); }
-  S.cd[type === 'mill' ? 'mill' : 'fish'] = Date.now() + (type === 'mill' ? 6 : 8) * 60000;
+  S.cd[type] = Date.now() + (type === 'mill' ? 6 : type === 'splash' ? 7 : 8) * 60000;
   showScreen(null); gameplay(true);
   stage.classList.add('mgMode');
-  S.mg = type === 'mill' ? { type, t: 0, dur: 20, score: 0, n: 0, items: [], spawnT: 0, birds: [0, 1, 2].map(i => ({ x: rand(-100, 400), y: rand(40, 140), v: rand(25, 45) })) }
+  S.mg = type === 'splash' ? { type, t: 0, dur: 20, score: 0, n: 0, pops: [], spawnT: .6 } : type === 'mill' ? { type, t: 0, dur: 20, score: 0, n: 0, items: [], spawnT: 0, birds: [0, 1, 2].map(i => ({ x: rand(-100, 400), y: rand(40, 140), v: rand(25, 45) })) }
     : { type, casts: 5, phase: 'ready', m: 0, dir: 1, speed: 1.1, zc: .5, zw: .18, t: 0, loot: { ess: 0, coins: 0, seeds: 0 }, msg: '', msgT: 0, caught: 0,
       flies: [0, 1, 2].map(i => ({ a: rand(0, 6), cx: rand(80, 320), cy: rand(380, 520) })) };
   save();
@@ -2852,17 +3057,18 @@ function endGame() {
   setTimeout(() => { if (!dlg.on && dlg.q.length && !S.modal) nextLine(); }, 400);
   const inc = Math.max(5, baseIncome());
   let coins, ess, line;
-  if (g.type === 'mill') { const sc = Math.max(0, g.score); coins = Math.round(inc * sc * 1.5); ess = 1 + Math.floor(sc / 4); line = `${ft('caught')}: ${g.n} · ${ft('score')}: ${sc}`; }
+  if (g.type === 'mill' || g.type === 'splash') { const sc = Math.max(0, g.score); coins = Math.round(inc * sc * 1.5); ess = 1 + Math.floor(sc / 4); line = `${ft('caught')}: ${g.n} · ${ft('score')}: ${sc}`; }
   else { coins = Math.round(g.loot.coins); ess = g.loot.ess; line = `${ft('caught')}: ${g.caught}/5${g.loot.seeds ? ` · 🌱×${g.loot.seeds}` : ''}`; }
   S.coins += coins; addEss(ess); addXP(15); stat('mg');
   for (let k = 0; k < (g.loot && g.loot.seeds || 0); k++) pullDecor();
   sfx.fanfare(); save();
-  featScreen(ft('result'), `<div class="bigIco">${g.type === 'mill' ? '🏆' : '🐟'}</div><p class="story">${line}</p>
+  featScreen(ft('result'), `<div class="bigIco">${g.type === 'fish' ? '🐟' : '🏆'}</div><p class="story">${line}</p>
     <div class="bigCoins">${COIN_SVG}${fmt(coins)}</div><div class="incLine">+${ess} 💜</div>${fbtn('fResX2', 'ad', VIDI + ft('x2'))}`);
   on('fResX2', async () => { const ok = await showRewarded(); if (ok) { S.coins += coins; addEss(ess); sfx.fanfare(); save(); } showScreen(null); });
 }
 function updateMg(dt) {
   const g = S.mg; if (!g) return;
+  if (g.type === 'splash') { updateSplash(g, dt); return; }
   if (g.type === 'mill') {
     g.t += dt; g.spawnT -= dt;
     for (const b of g.birds) { b.x += b.v * dt; if (b.x > W + 30) { b.x = -30; b.y = rand(40, 140); } }
@@ -2870,7 +3076,7 @@ function updateMg(dt) {
       g.spawnT = rand(.28, .5);
       const r = Math.random(), kind = r < .08 ? 'gold' : r < .16 ? 'bug' : r < .3 ? 'junk' : 'slime';
       g.lastA = (g.lastA || 0) + rand(1.3, 4.9);
-      const a = g.lastA, rad = rand(110, 170), sp = rand(70, 150);
+      const a = g.lastA, rad = rand(38, 66), sp = rand(80, 150);
       const sx = clamp(MG_HUB[0] + Math.cos(a) * rad, 30, W - 30), sy = clamp(MG_HUB[1] + Math.sin(a) * rad * .9, 110, H - 70);
       g.items.push({ kind, x: sx, y: sy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 90, l: kind === 'gold' ? 10 : Math.floor(rand(0, Math.min(10, S.maxLvl + 1))),
         r: kind === 'gold' ? 22 : 18, rot: 0, e: kind === 'junk' ? (Math.random() < .5 ? '🍂' : '🌾') : '', age: 0 });
@@ -2888,6 +3094,7 @@ function updateMg(dt) {
 }
 function mgTap(x, y) {
   const g = S.mg;
+  if (g.type === 'splash') { tapSplash(g, x, y); return; }
   if (g.type === 'mill') {
     for (const it of g.items) if (!it.dead && it.age > .3 && Math.hypot(x - it.x, y - it.y) < it.r + 14) {
       it.dead = true;
@@ -2929,9 +3136,10 @@ function mgBackdrop(calm) {
 }
 function drawMg() {
   const g = S.mg;
+  if (g.type === 'splash') { drawSplash(g); return; }
   const hud = (a, b) => {
     ctx.fillStyle = 'rgba(60,30,10,.55)'; rr(ctx, 12, 14, W - 24, 46, 16); ctx.fill();
-    ctx.font = '900 20px "DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(a, 28, 45); ctx.textAlign = 'right'; ctx.fillText(b, W - 28, 45);
+    ctx.font = '900 20px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(a, 28, 45); ctx.textAlign = 'right'; ctx.fillText(b, W - 28, 45);
   };
   if (g.type === 'mill') {
     mgBackdrop(false);
@@ -2965,7 +3173,7 @@ function drawMg() {
     hud(`🎣 ${g.casts}`, `${ft('caught')}: ${g.caught}`);
     ctx.textAlign = 'center';
     if (g.phase === 'ready' || g.phase === 'wait') {
-      ctx.font = '900 18px "DejaVu Sans",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(60,30,10,.8)'; ctx.lineJoin = 'round';
+      ctx.font = '900 18px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(60,30,10,.8)'; ctx.lineJoin = 'round';
       const tx = g.phase === 'ready' ? (lang === 'ru' ? 'Нажми, чтобы закинуть' : 'Tap to cast') : (lang === 'ru' ? 'Ждём поклёвку…' : 'Waiting for a bite…');
       ctx.strokeText(tx, 200, 660); ctx.fillStyle = '#fff'; ctx.fillText(tx, 200, 660);
     }
@@ -2975,11 +3183,11 @@ function drawMg() {
       ctx.fillStyle = '#e8d3a8'; rr(ctx, bx, y, bw, 20, 8); ctx.fill();
       ctx.fillStyle = '#3fbf4f'; rr(ctx, bx + (g.zc - g.zw / 2) * bw, y, g.zw * bw, 20, 6); ctx.fill();
       ctx.fillStyle = '#ff4a5e'; rr(ctx, bx + g.m * bw - 4, y - 8, 8, 36, 4); ctx.fill();
-      ctx.font = '900 20px "DejaVu Sans",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(60,30,10,.8)';
+      ctx.font = '900 20px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(60,30,10,.8)';
       ctx.strokeText(ft('tapToHook'), 200, 615); ctx.fillStyle = '#ffe066'; ctx.fillText(ft('tapToHook'), 200, 615);
     }
     if (g.msgT > 0) {
-      ctx.font = '900 26px "DejaVu Sans",sans-serif'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(60,30,10,.85)';
+      ctx.font = '900 26px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(60,30,10,.85)';
       ctx.strokeText(g.msg, 200, 350); ctx.fillStyle = '#fff'; ctx.fillText(g.msg, 200, 350);
     }
   }
@@ -3149,12 +3357,19 @@ canvas.addEventListener('pointerdown', e => {
   if (S.modal || dlg.on) return;
   const [x, y] = toWorld(e);
   if (S.mg) { mgTap(x, y); return; }
+  if (drag && drag.id !== e.pointerId) {
+    // second finger: instant pet, no dragging
+    if (S.view === 'forest') { const fi = cellAt(x, y); if (fi >= 0 && fi < FCELLS && S.fboard[fi] && fi !== drag.from) fTap(fi); return; }
+    if (S.view === 'board') { const i = cellAt(x, y); if (i >= 0 && i !== drag.from && unlocked(i) && S.board[i] && S.board[i].k === 's') tapSlime(i); }
+    return;
+  }
   if (S.view === 'forest') {
     const fi = cellAt(x, y); if (fi < 0 || fi >= FCELLS || !S.fboard[fi]) return;
-    drag = { forest: true, from: fi, l: S.fboard[fi].l, x, y, sx: x, sy: y, moved: false };
+    drag = { id: e.pointerId, forest: true, from: fi, l: S.fboard[fi].l, x, y, sx: x, sy: y, moved: false };
     try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
     return;
   }
+  if (S.view === 'farm') { const o = FOBJ.find(o => o.on() && Math.abs(x - o.x) < o.hw && y > o.y - o.hh && y < o.y + 22); if (o) { sfx.click(); o.tap(); return; } }
   if (S.view === 'farm' && EVENT_NY && Math.hypot(x - 377, y - 430) < 45) { openAdvent(); return; }
   if (S.view === 'farm') { const b = buildAt(x, y); if (b >= 0) { if (b < S.restored) openFeature(b); else { sfx.click(); openBuild(b); } } return; }
   if (S.ghost && Math.hypot(x - S.ghost.x, y - S.ghost.y) < 34) { catchGhost(); return; }
@@ -3166,16 +3381,16 @@ canvas.addEventListener('pointerdown', e => {
   if (!S.board[i]) return;
   if (S.board[i].k === 'b') { openBox(i); return; }
   if (S.board[i].k === 'e') { tapEgg(i); return; }
-  drag = { from: i, l: S.board[i].l, x, y, sx: x, sy: y, moved: false };
+  drag = { id: e.pointerId, from: i, l: S.board[i].l, x, y, sx: x, sy: y, moved: false };
   try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
 });
 canvas.addEventListener('pointermove', e => {
-  if (!drag) return;
+  if (!drag || drag.id !== e.pointerId) return;
   const [x, y] = toWorld(e); drag.x = x; drag.y = y;
   if (!drag.moved && Math.hypot(x - drag.sx, y - drag.sy) > 8) { drag.moved = true; sfx.pick(); }
 });
 function endDrag(e) {
-  if (!drag) return;
+  if (!drag || drag.id !== e.pointerId) return;
   const d = drag; drag = null;
   if (d.forest) {
     if (!d.moved) { fTap(d.from); return; }
@@ -3203,7 +3418,7 @@ function endDrag(e) {
   else if (b.k === 's') { S.board[to] = a; S.board[d.from] = b; a.pop = .5; b.pop = .5; sfx.place(); save(); }
 }
 canvas.addEventListener('pointerup', endDrag);
-canvas.addEventListener('pointercancel', () => { drag = null; });
+canvas.addEventListener('pointercancel', e => { if (drag && drag.id === e.pointerId) drag = null; });
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('touchmove', e => { if (!e.target.closest('#bookGrid')) e.preventDefault(); }, { passive: false });
 document.addEventListener('visibilitychange', () => {
@@ -3278,6 +3493,8 @@ bind('setAch', () => { sfx.click(); renderAch(); showScreen('achScr'); });
 bind('setHow', () => { sfx.click(); showScreen('how'); });
 bind('btnSetClose', () => { sfx.click(); showScreen(null); });
 bind('btnBag', () => { sfx.click(); openBag(); });
+bind('btnBagB', () => { sfx.click(); openBag(); });
+bind('btnShopB', () => { sfx.click(); if (S.restored > 2) openShop(); else { sfx.deny(); toast((lang === 'ru' ? 'Магазин откроется в амбаре: почини ' : 'The shop opens in the barn: repair the ') + bname(2)); } });
 bind('btnInviteSide', () => $('btnInvite').click());
 bind('setInvite', () => $('btnInvite').click());
 bind('btnPlay', () => {
@@ -3466,7 +3683,7 @@ function drawBoardScene() {
       ctx.font = `${next ? 24 : 18}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('🔒', x, y - (next ? 8 : 0));
       if (next) {
-        ctx.font = '900 12px "DejaVu Sans",sans-serif'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.9)'; ctx.lineJoin = 'round';
+        ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(60,30,10,.9)'; ctx.lineJoin = 'round';
         const lb = fmt(SLOTCOST()); ctx.strokeText(lb, x, y + 20); ctx.fillStyle = S.coins >= SLOTCOST() ? '#c6ff9e' : '#ffe066'; ctx.fillText(lb, x, y + 20);
       }
       ctx.textBaseline = 'alphabetic';
@@ -3507,7 +3724,7 @@ function drawBoard() {
       rr(ctx, -4, -16, 9, 22, 4.5); ctx.fill(); ctx.stroke();
       rr(ctx, -9, 0, 22, 20, 7); ctx.fill(); ctx.stroke();
       ctx.restore();
-      ctx.font = '900 16px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+      ctx.font = '900 16px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
       ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(t('drag'), W / 2, GY - 22);
       ctx.fillStyle = '#fff'; ctx.fillText(t('drag'), W / 2, GY - 22);
     }
@@ -3515,7 +3732,7 @@ function drawBoard() {
   const box = S.board.findIndex(c => c && c.k === 'b');
   if (box >= 0 && S.stats.merge >= 2 && S.time % 6 < 2.5) {
     const [x, y] = cellXY(box);
-    ctx.font = '900 13px "DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4;
+    ctx.font = '900 13px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4;
     ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(t('tapBox'), x, y - 38);
     ctx.fillStyle = '#ffe066'; ctx.fillText(t('tapBox'), x, y - 38);
   }
@@ -3540,7 +3757,7 @@ function drawFx() {
     if (x.view && x.view !== S.view) continue;
     const k = x.t / x.life;
     ctx.globalAlpha = k > .6 ? 1 - (k - .6) / .4 : 1;
-    ctx.font = `900 ${x.size}px "DejaVu Sans",sans-serif`;
+    ctx.font = `900 ${x.size}px Nunito,"DejaVu Sans",sans-serif`;
     const tw = ctx.measureText(x.txt).width, cw = x.coin ? x.size * .9 : 0, sx = x.x - (tw + cw) / 2;
     if (x.coin) {
       ctx.fillStyle = '#ffc93c'; ctx.strokeStyle = '#b86e00'; ctx.lineWidth = 1.5;
@@ -3620,6 +3837,6 @@ async function boot() {
   try { Y.sdk && Y.sdk.features.LoadingAPI && Y.sdk.features.LoadingAPI.ready(); } catch (e) { /* ignore */ }
 }
 window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS };
-window.__test = { openLab, openRecipes, openBag, openGreenhouse, openShop, startGame };
+window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame };
 boot();
 })();
