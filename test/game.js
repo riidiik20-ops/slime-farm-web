@@ -1793,7 +1793,7 @@ function posOf(i) {
   }
   return p;
 }
-const penR = c => c && c.k === 's' ? slimeR(c.l) * .86 : 26;
+const penR = c => c && c.k === 's' ? slimeR(c.l) * .86 * (FSPR.ok ? TS[TIER(c.l)] : 1) : 26;
 function penXY(i) { const p = posOf(i); return [p.x, p.y - p.h]; }
 function penAt(x, y) {
   let best = -1, bd = 1e9;
@@ -1834,12 +1834,14 @@ function updatePen(dt) {
       p.hop += dt / .42;
       const k = Math.min(1, p.hop), e = k * k * (3 - 2 * k);
       p.x = p.fx + (p.tx - p.fx) * e; p.y = p.fy + (p.ty - p.fy) * e; p.h = Math.sin(k * Math.PI) * (12 + Math.hypot(p.tx - p.fx, p.ty - p.fy) * .25);
-      if (k >= 1) { p.hop = 0; p.h = 0; p.land = .25; p.wait = rand(.7, 2.6); }
+      if (k >= 1) { p.hop = 0; p.h = 0; p.land = .25; p.wait = c.milk < 1 ? rand(2.5, 4.5) : rand(.7, 2.6); }
       continue;
     }
     if (p.land > 0) p.land -= dt;
     p.wait -= dt;
-    if (p.wait > 0 || c.milk < 1 || c.boing > 0) continue;
+    if (p.wait > 0 || c.boing > 0) continue;
+    // tired slimes rest, but still do a lazy hop on the spot now and then
+    if (c.milk < 1) { p.fx = p.tx = p.x; p.fy = p.ty = p.y; p.hop = .001; p.wait = rand(2.5, 4.5); continue; }
     const onB = S.bonus && S.bonus.i === i, rad = onB ? 6 : wr, r = penR(c);
     let done = false;
     for (let k = 0; k < 6 && !done; k++) {
@@ -1852,7 +1854,18 @@ function updatePen(dt) {
       if (clash) continue;
       p.fx = p.x; p.fy = p.y; p.tx = tx; p.ty = ty; p.hop = .001; p.dir = Math.sign(dx) || p.dir || 1; done = true;
     }
-    if (!done) p.wait = rand(.5, 1.5);
+    if (!done) {
+      // boxed in: step away from the neighbours if there is room, otherwise just bounce on the spot
+      let ax = 0, ay = 0;
+      for (const j of live) { if (j === i) continue; const q = posOf(j), dx = p.x - q.x, dy = p.y - q.y, dd = Math.hypot(dx, dy) || 1; if (dd < 120) { ax += dx / dd / dd; ay += dy / dd / dd; } }
+      const al = Math.hypot(ax, ay);
+      let tx = p.x, ty = p.y;
+      if (al > 0) { tx = clamp(p.x + ax / al * 22, PEN.x0, PEN.x1); ty = clamp(p.y + ay / al * 18, PEN.y0, PEN.y1); }
+      const clash = live.some(j => { if (j === i) return false; const q = posOf(j), rr2 = r + penR(S.board[j]) - 8; return Math.hypot(q.x - tx, q.y - ty) < rr2 || Math.hypot(q.tx - tx, q.ty - ty) < rr2; });
+      if (clash) { tx = p.x; ty = p.y; }
+      p.fx = p.x; p.fy = p.y; p.tx = tx; p.ty = ty; p.hop = .001;
+      if (tx !== p.x) { p.dir = Math.sign(tx - p.x) || p.dir || 1; p.hx = tx; p.hy = ty; }
+    }
   }
 }
 const PEN_CHIP = { x: 12, y: 182, w: 104, h: 28 };
