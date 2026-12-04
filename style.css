@@ -392,3 +392,6 @@ img.coin{object-fit:contain;vertical-align:middle}
 /* v13: quest tap points at the button to press */
 .nudge{animation:nudge .8s ease-in-out 3!important;box-shadow:0 0 0 .3em rgba(255,236,120,.9),0 0 1.2em rgba(255,220,80,.9)!important}
 @keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.shareRow{display:flex;gap:.5em;justify-content:center;margin:.3em 0}
+.shareRow .btn{font-size:.85em;padding:.5em .9em}
+.shareRow:not(:has(.btn:not([hidden]))){display:none}

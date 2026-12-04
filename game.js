@@ -723,7 +723,7 @@ const TEXT = {
     ad_earned: 'Заработай {n} монет', ad_merge: 'Соедини слаймов {n} раз', ad_tap: 'Погладь слаймов {n} раз', ad_collect: 'Открой {n} видов слаймов',
     ad_build: 'Почини построек: {n}', ad_wild: 'Поймай диких слаймов: {n}', ad_ghost: 'Поймай прозрачных слаймов: {n}', ad_level: 'Достигни уровня {n}',
     ad_gift: 'Открой подарков: {n}', ad_slots: 'Открой грядок: {n}',
-    titleA: 'СЛАЙМО', titleB: 'ФЕРМА', play: 'ИГРАТЬ', howTo: 'Как играть', invite: 'Позвать друзей', understood: 'Понятно!',
+    titleA: 'СЛАЙМО', titleB: 'ФЕРМА', play: 'ИГРАТЬ', howTo: 'Как играть', invite: 'Позвать друзей', toStory: 'В сторис', toFriend: 'Другу', farmStory: 'Ферма в сторис', channelBtn: 'Канал игры: +1 зелье', understood: 'Понятно!',
     soundOn: 'Звук: вкл', soundOff: 'Звук: выкл', watchAd: 'Смотреть рекламу', noThanks: 'Нет, спасибо',
     adBoostTitle: 'Доход x2', adBoostText: 'Посмотри короткую рекламу — и все слаймы будут приносить в 2 раза больше монет 3 минуты!',
     adGiftTitle: 'Подарок', adGiftText: 'Посмотри короткую рекламу и получи подарок: {n} монет!',
@@ -767,7 +767,7 @@ const TEXT = {
     ad_earned: 'Earn {n} coins', ad_merge: 'Merge slimes {n} times', ad_tap: 'Pet slimes {n} times', ad_collect: 'Discover {n} slime kinds',
     ad_build: 'Repair buildings: {n}', ad_wild: 'Catch wild slimes: {n}', ad_ghost: 'Catch clear slimes: {n}', ad_level: 'Reach level {n}',
     ad_gift: 'Open gifts: {n}', ad_slots: 'Unlock plots: {n}',
-    titleA: 'SLIME', titleB: 'FARM', play: 'PLAY', howTo: 'How to play', invite: 'Invite friends', understood: 'Got it!',
+    titleA: 'SLIME', titleB: 'FARM', play: 'PLAY', howTo: 'How to play', invite: 'Invite friends', toStory: 'To story', toFriend: 'Send', farmStory: 'Farm to story', channelBtn: 'Game channel: +1 potion', understood: 'Got it!',
     soundOn: 'Sound: on', soundOff: 'Sound: off', watchAd: 'Watch ad', noThanks: 'No, thanks',
     adBoostTitle: 'Income x2', adBoostText: 'Watch a short ad and all slimes earn 2x coins for 3 minutes!',
     adGiftTitle: 'Gift', adGiftText: 'Watch a short ad and get a gift: {n} coins!',
@@ -842,7 +842,7 @@ const S = {
   daily: null, ach: {},
   brew: null, exps: [null, null, null], fboard: new Array(16).fill(null), fmax: 0, fnbuy: 0, fess: 0,
   stars: 0, rebirths: 0, runMax: 0, runEarned: 0, bup: {},
-  music: true, fxLow: false, inv: {}, dcnt: {}, dlv: {}, legendT: 0, featBack: null,
+  music: true, fxLow: false, inv: {}, soc: {}, dcnt: {}, dlv: {}, legendT: 0, featBack: null,
   ess: 0, decor: [], placed: [null, null, null, null], recipes: {}, cd: {}, fertT: 0, vigorT: 0, mg: null,
 };
 const mk = (k, l) => ({ k, l, t: rand(0, TICK), pop: 1, bounce: 0, blinkT: rand(1, 4), blink: 0, look: [0, .3], lookT: 0, tapT: 0, milk: MILK, milkT: 0, boing: 0, nope: 0 });
@@ -895,7 +895,7 @@ function snapshot() {
     stars: S.stars, rebirths: S.rebirths, runMax: S.runMax, runEarned: Math.floor(S.runEarned), bup: S.bup,
     music: S.music, fxLow: S.fxLow, inv: S.inv, dcnt: S.dcnt, dlv: S.dlv, legendT: Math.floor(S.legendT || 0),
     v: 5, advent: S.advent || {}, sid: SID, ess: S.ess, decor: S.decor, placed: S.placed, recipes: S.recipes, cd: S.cd, fertT: Math.floor(S.fertT),
-    slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach,
+    slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach, soc: S.soc,
   };
 }
 function applySave(d) {
@@ -934,6 +934,7 @@ function applySave(d) {
   S.runEarned = +d.runEarned || 0;
   S.bup = d.bup && typeof d.bup === 'object' ? d.bup : {};
   S.inv = d.inv && typeof d.inv === 'object' ? d.inv : {};
+  S.soc = d.soc && typeof d.soc === 'object' ? d.soc : {};
   S.dlv = d.dlv && typeof d.dlv === 'object' ? d.dlv : {};
   S.dcnt = d.dcnt && typeof d.dcnt === 'object' ? d.dcnt : {};
   S.legendT = +d.legendT || 0;
@@ -1059,6 +1060,100 @@ function tgSave(d, force) {
   if (!force && now - TG.lastSave < 10000) return;
   TG.lastSave = now;
   try { TG.w.CloudStorage.setItem('save', JSON.stringify(d), () => {}); } catch (e) { /* ignore */ }
+  if (force) tgSync(false);
+}
+/* --- v14: Telegram social: referrals, stories, sharing, channel, reminders --- */
+const tgUid = () => { try { return TG.w.initDataUnsafe.user.id; } catch (e) { return 0; } };
+const tgRefLink = () => TG.cfg.link + (tgUid() ? '?startapp=r' + tgUid() : '');
+const tgBase = () => location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+const REF_LVL = 4; // Мармеладка+ (level index 4 = 5th slime)
+async function tgApi(path, body) {
+  if (!TG.cfg.api) return null;
+  try {
+    const r = await fetch(TG.cfg.api.replace(/\/$/, '') + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ initData: TG.w.initData }, body || {})) });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+function socReward(why) {
+  const ids = ['growth', 'luck', 'gold'], p = ids[Math.floor(Math.random() * ids.length)];
+  S.inv[p] = (S.inv[p] || 0) + 1; addEss(20);
+  return `${PIMG(p, 'pBig')}<p class="story">${why}</p><div class="incLine">+20 💜 · ${pt(p, 0)}</div>`;
+}
+function tgStart() {
+  S.soc = S.soc || {};
+  let sp = '';
+  try { sp = TG.w.initDataUnsafe.start_param || ''; } catch (e) { /* ignore */ }
+  const m = /^r(\d+)$/.exec(sp), ru = lang === 'ru';
+  if (m && +m[1] !== tgUid() && !S.soc.refBy && S.maxLvl < REF_LVL) {
+    S.soc.refBy = +m[1]; save();
+    setTimeout(() => toast(ru ? `Тебя пригласил друг! Вырасти слайма «${NAMES.ru[REF_LVL]}» — и вы оба получите подарок 🎁` : `A friend invited you! Grow ${NAMES.en[REF_LVL]} and you both get a gift 🎁`), 2500);
+  }
+  bind('btnStory', () => { sfx.click(); tgStory(S.unlockLvl); });
+  bind('btnSendFriend', () => { sfx.click(); tgSendSlime(S.unlockLvl); });
+  bind('setStory', () => { sfx.click(); tgStory(); });
+  bind('setChannel', () => { sfx.click(); tgChannel(); });
+  $('btnSendFriend').hidden = false;
+  $('setStory').hidden = !TG.w.shareToStory;
+  $('btnStory').hidden = !TG.w.shareToStory;
+  $('setChannel').hidden = !TG.cfg.channel || !!S.soc.sub;
+  setInterval(tgCheck, 5000);
+  setTimeout(() => tgSync(true), 4000);
+}
+// periodic: invited friend reached the goal level -> reward + tell the server
+function tgCheck() {
+  const sc = S.soc; if (!sc) return;
+  if (sc.refBy && S.maxLvl >= REF_LVL && !sc.refDone && !S.modal) {
+    sc.refDone = 1; save();
+    queueModal(() => featScreen(lang === 'ru' ? 'Подарок за приглашение' : 'Invite gift', socReward(lang === 'ru' ? `Ты вырастил слайма «${NAMES.ru[REF_LVL]}»! Подарок тебе — и другу, который тебя позвал.` : `You grew ${NAMES.en[REF_LVL]}! A gift for you and the friend who invited you.`)));
+  }
+  if (sc.refDone && !sc.refSent && TG.cfg.api && !sc.refBusy) { sc.refBusy = 1; tgApi('/ref', { inviter: sc.refBy }).then(r => { sc.refBusy = 0; if (r && r.ok) { sc.refSent = 1; save(); } }); }
+  if (!sc.waAsked && S.plvl >= 3 && TG.cfg.api && !S.modal && !dlg.on && S.view !== 'farm' && TG.w.requestWriteAccess) {
+    sc.waAsked = 1; save();
+    const ru = lang === 'ru';
+    try {
+      TG.w.showConfirm(ru ? 'Напомнить, когда слаймы накопят монетки? Пишем не чаще раза в день.' : 'Remind you when your slimes have piled up coins? At most once a day.', ok => {
+        if (!ok) return;
+        TG.w.requestWriteAccess(g => { sc.wa = g ? 1 : 0; save(); tgSync(false); });
+      });
+    } catch (e) { /* ignore */ }
+  }
+}
+// tell the server when to remind (offline earnings full) and collect friend rewards
+let tgSyncT = 0, tgClaimed = false;
+async function tgSync(claim) {
+  claim = claim || !tgClaimed;
+  if (!TG.cfg.api || (!claim && Date.now() - tgSyncT < 15000)) return;
+  tgSyncT = Date.now(); if (claim) tgClaimed = true;
+  const r = await tgApi('/sync', { notifyAt: S.soc && S.soc.wa ? Date.now() + 4 * 3600 * 1000 : 0, lang, claim: !!claim });
+  if (r && r.credits > 0) {
+    const n = r.credits, ru = lang === 'ru';
+    let html = '';
+    for (let k = 0; k < n; k++) html = socReward(ru ? (n > 1 ? `Друзья, которых ты позвал, вырастили слайма «${NAMES.ru[REF_LVL]}» (${n})! Спасибо!` : `Друг, которого ты позвал, вырастил слайма «${NAMES.ru[REF_LVL]}»! Спасибо!`) : `${n} invited friend(s) grew ${NAMES.en[REF_LVL]}! Thanks for inviting.`);
+    S.soc.friends = (S.soc.friends || 0) + n; save();
+    queueModal(() => featScreen(ru ? 'Друзья принесли подарки' : 'Gifts from friends', html + (n > 1 ? `<div class="small">×${n}</div>` : '')));
+  }
+}
+function tgStory(l) {
+  const ru = lang === 'ru', img = tgBase() + 'share/story_' + (l === undefined ? 'farm' : l) + '.jpg';
+  const text = (l === undefined ? (ru ? 'Моя слаймо-ферма 🐾 ' : 'My slime farm 🐾 ') : (ru ? `Мой новый слайм — ${NAMES.ru[l]}! ` : `My new slime: ${NAMES.en[l]}! `)) + tgRefLink();
+  const o = { text: text.slice(0, 200) };
+  try { if (TG.w.initDataUnsafe.user.is_premium) o.widget_link = { url: tgRefLink(), name: ru ? 'Играть' : 'Play' }; } catch (e) { /* ignore */ }
+  try { TG.w.shareToStory(img, o); } catch (e) { toast(ru ? 'Сторис недоступны в этой версии Telegram' : 'Stories are not available here'); }
+}
+function tgSendSlime(l) {
+  const ru = lang === 'ru', url = tgBase() + 'share/' + l + '.html' + (tgUid() ? '?r=' + tgUid() : '');
+  const txt = ru ? `Смотри, кто у меня вырос: ${NAMES.ru[l]}! Заходи на мою ферму 🐾` : `Look who I grew: ${NAMES.en[l]}! Come play 🐾`;
+  try { TG.w.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(txt)); } catch (e) { /* ignore */ }
+}
+async function tgChannel() {
+  const ru = lang === 'ru', sc = S.soc; if (sc.sub) return;
+  const link = 'https://t.me/' + String(TG.cfg.channel).replace(/^@/, '');
+  if (!sc.chOpened) { sc.chOpened = 1; try { TG.w.openTelegramLink(link); } catch (e) { /* ignore */ } $('setChannelTxt').textContent = ru ? 'Я подписался — забрать зелье' : 'I subscribed — get the potion'; return; }
+  let ok = true;
+  if (TG.cfg.api) { const r = await tgApi('/sub', {}); ok = !!(r && r.member); }
+  if (!ok) { try { TG.w.openTelegramLink(link); } catch (e) { /* ignore */ } toast(ru ? 'Подписка пока не видна — подпишись на канал и нажми ещё раз' : 'Not subscribed yet — subscribe and tap again'); return; }
+  sc.sub = 1; save(); $('setChannel').hidden = true;
+  featScreen(ru ? 'Спасибо за подписку!' : 'Thanks for subscribing!', socReward(ru ? 'В канале — новости фермы, розыгрыши и подсказки.' : 'News, giveaways and tips in the channel.'));
 }
 
 /*@/TG*/
@@ -3717,8 +3812,8 @@ bind('btnSlotAd', async () => { showScreen(null); const ok = await showRewarded(
 bind('btnInvite', async () => {
   sfx.click();
   /*@TG*/  if (TG.on) {
-    const txt = lang === 'ru' ? 'Играй со мной в Слаймо-ферму! 🟣' : 'Play Slime Farm with me! 🟣';
-    try { TG.w.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(TG.cfg.link) + '&text=' + encodeURIComponent(txt)); } catch (e) { /* ignore */ }
+    const txt = lang === 'ru' ? `Играй со мной в Слаймо-ферму! 🟣 Вырасти слайма «${NAMES.ru[REF_LVL]}» — и мы оба получим подарок 🎁` : `Play Slime Farm with me! 🟣 Grow ${NAMES.en[REF_LVL]} and we both get a gift 🎁`;
+    try { TG.w.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(tgRefLink()) + '&text=' + encodeURIComponent(txt)); } catch (e) { /* ignore */ }
     return;
   }
   /*@/TG*/
@@ -4029,6 +4124,7 @@ async function boot() {
   requestAnimationFrame(frame);
   $('btnInvite').hidden = !((VK.on && !VK.isOK) || (TG.on && TG.cfg.link));
   S.canInvite = !$('btnInvite').hidden;
+  /*@TG*/ if (TG.on) tgStart(); /*@/TG*/
   if (!S.intro) showScreen('intro'); else { showScreen(null); checkOffline(); }
   initNative();
   loader(false);
@@ -4036,6 +4132,6 @@ async function boot() {
   try { Y.sdk && Y.sdk.features.LoadingAPI && Y.sdk.features.LoadingAPI.ready(); } catch (e) { /* ignore */ }
 }
 window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS };
-window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot };
+window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot, drawSlime, NAMES, BGI };
 boot();
 })();
