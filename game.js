@@ -1386,14 +1386,41 @@ function questText(q) {
   if (q.t === 'restore') return t('q_restore') + bname(q.n);
   return t('q_' + q.t);
 }
+// tapping an unfinished quest takes the player straight to where it can be done (no interstitial on the way)
+let questHintT = 0;
+function goQuest(q) {
+  const ru = lang === 'ru', bi = id => BUILDS.findIndex(b => b.id === id), has = id => { const i = bi(id); return i >= 0 && i < S.restored; };
+  const farm = () => { if (S.view !== 'farm') setView('farm'); };
+  const board = () => { if (S.view !== 'board') setView('board'); };
+  const needBuild = id => { farm(); const i = bi(id); if (i >= S.restored) openBuild(S.restored); };
+  const nudge = id => { const el = $(id); if (!el) return; el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); setTimeout(() => el.classList.remove('nudge'), 2600); };
+  switch (q.t) {
+    case 'restore': farm(); openBuild(q.n); return;
+    case 'exp': case 'expdone': farm(); openExpeditions(); return;
+    case 'fmerge':
+      if (forestOpen()) { enterForest(); return; }
+      board(); toast(ru ? `Лес откроется, когда вырастишь: ${NAMES.ru[FOREST_REQ]}` : `The forest opens at: ${NAMES.en[FOREST_REQ]}`); return;
+    case 'mg':
+      if (has('windmill')) { farm(); openGame('mill'); } else if (has('pond')) { farm(); openGame('fish'); } else needBuild('windmill'); return;
+    case 'brew': if (has('house')) { farm(); openLab(); } else needBuild('house'); return;
+    case 'drink': openBag(); return;
+    case 'bup': farm(); openUpgrades(); return;
+    case 'rebirth': openRebirth(); return;
+    case 'buy': board(); nudge('btnBuy'); return;
+    case 'gift': {
+      board(); const k = S.board.findIndex(c => c && c.k === 'b');
+      if (k >= 0) { S.board[k].pop = 1; questHintT = 3; }
+      else toast(ru ? 'Коробки с подарками сами появляются в загоне — открой, когда увидишь 🎁' : 'Gift boxes appear in the pen by themselves — open them when you see one 🎁');
+      return;
+    }
+    case 'tap': board(); questHintT = 3; toast(ru ? 'Нажимай на слаймов в загоне' : 'Tap the slimes in the pen'); return;
+    default: board(); questHintT = 3; if (!S.board.some((c, i) => c && c.k === 's' && S.board.some((d, j) => j !== i && d && d.k === 's' && d.l === c.l))) nudge('btnBuy');
+  }
+}
 const questReward = () => Math.max(50, Math.round(baseIncome() * 45));
 function claimQuest() {
   const q = questAt(S.qi), [cur, goal] = questProgress(q);
-  if (cur < goal) {
-    if (q.t === 'restore') { setView('farm'); openBuild(q.n); }
-    else if (S.view === 'farm') switchView('board');
-    return;
-  }
+  if (cur < goal) { goQuest(q); return; }
   const r = questReward();
   S.coins += r;
   floatText(W / 2, 110, '+' + fmt(r), { size: 22, life: 1.3 });
@@ -3714,6 +3741,7 @@ function update(dt) {
   if (S.boostT > 0) S.boostT = Math.max(0, S.boostT - dt);
   const mult = (S.boostT > 0 ? 2 : 1) * farmMult();
   if (S.view === 'board' && !S.mg) updatePen(dt);
+  if (questHintT > 0) questHintT -= dt;
   if (S.modal !== 'intro') {
     S.board.forEach((c, i) => {
       if (!c || c.k !== 's') return;
@@ -3881,7 +3909,7 @@ function drawBoard() {
       ctx.fillStyle = c.milk < 1 ? '#7fa0ff' : '#ffe066'; rr(ctx, bx, by, bw2 * Math.min(1, (c.milk + c.milkT / MILK_REFILL) / MILK), 4, 2); ctx.fill();
     }
   }
-  if (S.stats.merge < 2 && !S.modal && !dlg.on && !(drag && drag.moved)) {
+  if ((S.stats.merge < 2 || questHintT > 0) && !S.modal && !dlg.on && !(drag && drag.moved)) {
     const seen = {};
     let pair = null;
     S.board.forEach((c, i) => { if (!pair && c && c.k === 's') { if (seen[c.l] !== undefined) pair = [seen[c.l], i]; else seen[c.l] = i; } });
@@ -3901,7 +3929,7 @@ function drawBoard() {
     }
   }
   const box = S.board.findIndex(c => c && c.k === 'b');
-  if (box >= 0 && S.stats.merge >= 2 && S.time % 6 < 2.5) {
+  if (box >= 0 && S.stats.merge >= 2 && (S.time % 6 < 2.5 || questHintT > 0)) {
     const [x, y] = cellXY(box);
     ctx.font = '900 13px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4;
     ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.strokeText(t('tapBox'), x, y - 38);

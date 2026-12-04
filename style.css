@@ -389,3 +389,6 @@ img.coin{object-fit:contain;vertical-align:middle}
 .bLeft #btnBuy{flex:1;min-width:0;padding:.2em .35em;font-size:.95em}
 #stage.farmView .bLeft,#stage.farmView .bRight{padding:0 .4em}
 #stage.wide #bottom{grid-template-columns:1fr auto 1fr}
+/* v13: quest tap points at the button to press */
+.nudge{animation:nudge .8s ease-in-out 3!important;box-shadow:0 0 0 .3em rgba(255,236,120,.9),0 0 1.2em rgba(255,220,80,.9)!important}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
