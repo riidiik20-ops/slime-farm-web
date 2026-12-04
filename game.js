@@ -433,6 +433,11 @@ function shadowE(ctx, w) { ctx.fillStyle = 'rgba(20,60,10,.22)'; ctx.beginPath()
 
 const BUILD_DRAW = {
   fence(ctx, b) {
+    if (!b && typeof BGI !== 'undefined' && BGI.fence && BGI.fence.complete && BGI.fence.naturalWidth) {
+      const tw = 145, th = 62, step = 111;
+      for (let k = 0; k < 3; k++) ctx.drawImage(BGI.fence, -183 + k * step, -th + 10, tw, th);
+      return;
+    }
     const wood = gcol('#e0a868', b), dark = gcol('#b97a3e', b);
     for (let i = 0; i < 9; i++) {
       const x = -176 + i * 44, broke = b && (i % 3 === 1);
@@ -3155,7 +3160,7 @@ function mgTap(x, y) {
 const EMOJI_F = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const BGI = {};
 for (const k of ['mill', 'pond', 'fountain', 'farm']) { const im = new Image(); im.src = `assets/bg_${k}.webp`; BGI[k] = im; }
-for (const k of ['sails', 'pic_barn', 'pic_house', 'pic_windmill']) { const im = new Image(); im.src = `assets/${k}.webp`; BGI[k] = im; }
+for (const k of ['sails', 'fence', 'pic_barn', 'pic_house', 'pic_windmill', 'pic_well', 'pic_greenhouse', 'pic_pond', 'pic_fountain']) { const im = new Image(); im.src = `assets/${k}.webp`; BGI[k] = im; }
 const bgOk = k => BGI[k] && BGI[k].complete && BGI[k].naturalWidth > 0;
 function mgBackdrop(calm) {
   const sky = ctx.createLinearGradient(0, 0, 0, 300);
