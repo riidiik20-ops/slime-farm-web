@@ -644,14 +644,14 @@ const LORE = {
     'Flew in from a distant galaxy. Misses home.', 'The legendary slime from Grandma\'s tales. You did the impossible!'],
 };
 const BUILDS = [
-  { id: 'fence', x: 200, y: 590, cost: 150, w: 370, h: 52, ru: 'Забор', en: 'Fence' },
-  { id: 'well', x: 318, y: 412, cost: 1500, w: 96, h: 126, ru: 'Колодец', en: 'Well' },
+  { id: 'fence', x: 200, y: 636, cost: 150, w: 370, h: 52, ru: 'Забор', en: 'Fence' },
+  { id: 'well', x: 320, y: 418, cost: 1500, w: 96, h: 126, ru: 'Колодец', en: 'Well' },
   { id: 'barn', x: 78, y: 352, cost: 12e3, w: 130, h: 136, ru: 'Амбар', en: 'Barn' },
   { id: 'windmill', x: 334, y: 300, cost: 1e5, w: 120, h: 190, ru: 'Мельница', en: 'Windmill' },
   { id: 'house', x: 192, y: 292, cost: 9e5, w: 160, h: 170, ru: 'Бабушкин дом', en: 'Grandma\'s house' },
-  { id: 'greenhouse', x: 92, y: 520, cost: 8e6, w: 120, h: 92, ru: 'Теплица', en: 'Greenhouse' },
-  { id: 'pond', x: 292, y: 530, cost: 8e7, w: 170, h: 70, ru: 'Пруд', en: 'Pond' },
-  { id: 'fountain', x: 196, y: 445, cost: 1e9, w: 116, h: 120, ru: 'Фонтан', en: 'Fountain' },
+  { id: 'greenhouse', x: 88, y: 548, cost: 8e6, w: 120, h: 92, ru: 'Теплица', en: 'Greenhouse' },
+  { id: 'pond', x: 296, y: 568, cost: 8e7, w: 170, h: 70, ru: 'Пруд', en: 'Pond' },
+  { id: 'fountain', x: 196, y: 462, cost: 1e9, w: 116, h: 120, ru: 'Фонтан', en: 'Fountain' },
 ];
 const BONUS = .1;
 const DECOR_IDS = ['daisy', 'tulip', 'shroom', 'balloon', 'sunflower', 'bell', 'bear', 'lantern', 'rainbow', 'star', 'crystal', 'crown', 'xtree', 'snowman', 'present', 'santa'];
@@ -780,12 +780,13 @@ const TEXT = {
 let lang = 'ru';
 const t = k => (TEXT[lang] && TEXT[lang][k]) || TEXT.en[k] || k;
 const SY = () => SAY[lang] || SAY.en;
-const pickLang = c => ['ru', 'be', 'kk', 'uk', 'uz'].includes((c || '').slice(0, 2).toLowerCase()) ? 'ru' : 'en';
+const LANGS = ['ru', 'en', 'es'], LANG_NAME = { ru: '🇷🇺 Русский', en: '🇬🇧 English', es: '🇪🇸 Español' };
+const pickLang = c => { const p = (c || '').slice(0, 2).toLowerCase(); return S.langSet && LANGS.includes(S.langSet) ? S.langSet : ['ru', 'be', 'kk', 'uk', 'uz'].includes(p) ? 'ru' : p === 'es' ? 'es' : 'en'; };
 const bname = i => BUILDS[i][lang] || BUILDS[i].en;
 function applyI18n() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.title = lang === 'ru' ? 'Слаймо-ферма' : 'Slime Farm';
+  document.title = lang === 'ru' ? 'Слаймо-ферма' : lang === 'es' ? 'Granja de Slimes' : 'Slime Farm';
   const hl = document.getElementById('howList');
   if (hl) hl.innerHTML = t('how').map(x => `<li>${x}</li>`).join('');
 }
@@ -895,12 +896,13 @@ function snapshot() {
     stars: S.stars, rebirths: S.rebirths, runMax: S.runMax, runEarned: Math.floor(S.runEarned), bup: S.bup,
     music: S.music, fxLow: S.fxLow, inv: S.inv, dcnt: S.dcnt, dlv: S.dlv, legendT: Math.floor(S.legendT || 0),
     v: 5, advent: S.advent || {}, sid: SID, ess: S.ess, decor: S.decor, placed: S.placed, recipes: S.recipes, cd: S.cd, fertT: Math.floor(S.fertT),
-    slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach, soc: S.soc,
+    slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach, soc: S.soc, langSet: S.langSet || '',
   };
 }
 function applySave(d) {
   if (!d || typeof d !== 'object' || !Array.isArray(d.board)) return false;
   S.coins = +d.coins || 0;
+  S.langSet = ['ru', 'en', 'es'].includes(d.langSet) ? d.langSet : '';
   S.board = new Array(NCELL).fill(null).map((_, i) => {
     const v = d.board[i];
     if (Array.isArray(v) && v[0] === 'e') { const e = mk('e', clamp(v[1] | 0, 0, MAX)); e.rar = clamp(v[2] | 0, 0, 3); e.hatch = 0; return e; }
@@ -1124,7 +1126,7 @@ async function tgSync(claim) {
   claim = claim || !tgClaimed;
   if (!TG.cfg.api || (!claim && Date.now() - tgSyncT < 15000)) return;
   tgSyncT = Date.now(); if (claim) tgClaimed = true;
-  const r = await tgApi('/sync', { notifyAt: S.soc && S.soc.wa ? Date.now() + 4 * 3600 * 1000 : 0, lang, claim: !!claim });
+  const r = await tgApi('/sync', { notifyAt: S.soc && S.soc.wa ? Date.now() + 4 * 3600 * 1000 : 0, lang: lang === 'ru' ? 'ru' : 'en', claim: !!claim });
   if (r && r.credits > 0) {
     const n = r.credits, ru = lang === 'ru';
     let html = '';
@@ -1216,7 +1218,7 @@ function showRewarded() {
       setAdMute(true);
       VK.b.send('VKWebAppShowNativeAds', { ad_format: 'reward' })
         .then(r => { setAdMute(false); vkPreload(); res(!!(r && r.result)); })
-        .catch(() => { setAdMute(false); vkPreload(); toast(lang === 'ru' ? 'Реклама пока недоступна' : 'Ad not available'); res(false); });
+        .catch(() => { setAdMute(false); vkPreload(); toast(lang === 'ru' ? 'Реклама пока недоступна' : lang === 'es' ? 'Anuncio no disponible' : 'Ad not available'); res(false); });
       return;
     }
     if (!Y.sdk) return res(true);
@@ -1509,7 +1511,7 @@ function goQuest(q) {
     case 'exp': case 'expdone': farm(); openExpeditions(); return;
     case 'fmerge':
       if (forestOpen()) { enterForest(); return; }
-      board(); toast(ru ? `Лес откроется, когда вырастишь: ${NAMES.ru[FOREST_REQ]}` : `The forest opens at: ${NAMES.en[FOREST_REQ]}`); return;
+      board(); toast(ru ? `Лес откроется, когда вырастишь: ${NAMES.ru[FOREST_REQ]}` : lang === 'es' ? `El bosque se abre con: ${NAMES.es[FOREST_REQ]}` : `The forest opens at: ${NAMES.en[FOREST_REQ]}`); return;
     case 'mg':
       if (has('windmill')) { farm(); openGame('mill'); } else if (has('pond')) { farm(); openGame('fish'); } else needBuild('windmill'); return;
     case 'brew': if (has('house')) { farm(); openLab(); } else needBuild('house'); return;
@@ -1520,10 +1522,10 @@ function goQuest(q) {
     case 'gift': {
       board(); const k = S.board.findIndex(c => c && c.k === 'b');
       if (k >= 0) { S.board[k].pop = 1; questHintT = 3; }
-      else toast(ru ? 'Коробки с подарками сами появляются в загоне — открой, когда увидишь 🎁' : 'Gift boxes appear in the pen by themselves — open them when you see one 🎁');
+      else toast(ru ? 'Коробки с подарками сами появляются в загоне — открой, когда увидишь 🎁' : lang === 'es' ? 'Las cajas de regalo aparecen solas en el corral: ábrelas cuando las veas 🎁' : 'Gift boxes appear in the pen by themselves — open them when you see one 🎁');
       return;
     }
-    case 'tap': board(); questHintT = 3; toast(ru ? 'Нажимай на слаймов в загоне' : 'Tap the slimes in the pen'); return;
+    case 'tap': board(); questHintT = 3; toast(ru ? 'Нажимай на слаймов в загоне' : lang === 'es' ? 'Toca a los slimes del corral' : 'Tap the slimes in the pen'); return;
     default: board(); questHintT = 3; if (!S.board.some((c, i) => c && c.k === 's' && S.board.some((d, j) => j !== i && d && d.k === 's' && d.l === c.l))) nudge('btnBuy');
   }
 }
@@ -1752,7 +1754,7 @@ function buy() {
   const i = f[0], eg = rollEgg(l);
   S.board[i] = mk('e', eg.l); S.board[i].rar = eg.rar; S.board[i].pop = 1; S.board[i].hatch = 0;
   if (S.view === 'board') { const [x, y] = cellXY(i); burst(x, y, 2, 6, ['#fff6dd', '#ffe9b0']); }
-  else toast(lang === 'ru' ? '+1 яйцо' : '+1 egg');
+  else toast(lang === 'ru' ? '+1 яйцо' : lang === 'es' ? '+1 huevo' : '+1 egg');
   sfx.buy(); thump(140, .18, .3); save();
 }
 function drawEgg(c2, x, y, r, e, tm) {
@@ -1846,7 +1848,7 @@ function updateMFX(dt) {
   if (!MFX.length && MFX.total) {
     const n = MFX.total; MFX.total = 0;
     sfx.merge(Math.min(MAX, S.maxLvl)); haptic('medium');
-    if (n > 1) floatText(W / 2, 330, (lang === 'ru' ? 'Слияний: ' : 'Merges: ') + n + '!', { coin: false, c: '#ffe066', size: 26, life: 1.4 });
+    if (n > 1) floatText(W / 2, 330, (lang === 'ru' ? 'Слияний: ' : lang === 'es' ? 'Fusiones: ' : 'Merges: ') + n + '!', { coin: false, c: '#ffe066', size: 26, life: 1.4 });
   }
 }
 // draw-time helpers: stretch toward the partner + jelly bridge
@@ -2210,7 +2212,7 @@ function drawExpPost(o) {
   rr(ctx, -5, -8, 10, 6, 2); fillStroke(ctx, '#ffb070', 1.4);
   ctx.restore();
   ctx.restore();
-  objTag(x, y + 36, lang === 'ru' ? 'Экспедиции' : 'Expeditions', expReady());
+  objTag(x, y + 36, lang === 'ru' ? 'Экспедиции' : lang === 'es' ? 'Expediciones' : 'Expeditions', expReady());
 }
 function drawWorkshop(o) {
   const x = o.x, y = o.y, busy = Object.values(S.bup || {}).some(u => u && u.until > Date.now());
@@ -2229,7 +2231,7 @@ function drawWorkshop(o) {
   // planks
   plank(ctx, -24, -30, 18, 4, -.2, '#e0b07a');
   ctx.restore();
-  objTag(x, y + 13, lang === 'ru' ? 'Мастерская' : 'Workshop', false);
+  objTag(x, y + 13, lang === 'ru' ? 'Мастерская' : lang === 'es' ? 'Taller' : 'Workshop', false);
 }
 const FOBJ = [
   { id: 'forest', x: 40, y: 206, hw: 44, hh: 62, on: () => true, draw: drawForestPath, tap: () => enterForest() },
@@ -2678,7 +2680,7 @@ function claimExp(k) {
 let expNotified = false;
 let brewNotified = false;
 function expTick() {
-  if (S.brew && S.brew.until <= Date.now()) { if (!brewNotified) { brewNotified = true; if (S.intro) toast(lang === 'ru' ? '⚗️ Зелье сварилось! Загляни в бабушкин дом' : '⚗️ The potion is ready! Visit Grandma\'s house'); } } else brewNotified = false;
+  if (S.brew && S.brew.until <= Date.now()) { if (!brewNotified) { brewNotified = true; if (S.intro) toast(lang === 'ru' ? '⚗️ Зелье сварилось! Загляни в бабушкин дом' : lang === 'es' ? '⚗️ ¡La poción está lista! Visita la casa de la abuela' : '⚗️ The potion is ready! Visit Grandma\'s house'); } } else brewNotified = false;
   const r = expReady();
   if (r && !expNotified) { expNotified = true; if (S.intro) toast('🧭 ' + xt('ready')); }
   if (!r) expNotified = false;
@@ -3053,7 +3055,7 @@ function openFountain() {
   const ready = S.cd.fountDay !== today(), g = Math.max(1000, baseIncome() * 600), left = cdLeft('splash'), ru = lang === 'ru';
   featScreen(ft('fountain'), `<div class="bigIco">⛲</div><p class="story">${ft('fountainText')}</p>
     ${ready ? fbtn('fFount', '', `${ft('take')} ${COIN_SVG}${fmt(g)} + 20 💜`) : `<p class="small">${ft('wishTomorrow')}</p>`}
-    <div class="drow col"><div class="dTxt"><span style="font-size:1.05em">💦 ${ru ? 'Поймай слаймов!' : 'Catch the slimes!'}</span><small>${ru ? 'Слаймы выныривают из воды — успей нажать! Золотые ×5, за жука −3.' : 'Slimes pop out of the water — tap them fast! Golden ×5, a bug is −3.'}</small></div>
+    <div class="drow col"><div class="dTxt"><span style="font-size:1.05em">💦 ${ru ? 'Поймай слаймов!' : lang === 'es' ? '¡Atrapa los slimes!' : 'Catch the slimes!'}</span><small>${ru ? 'Слаймы выныривают из воды — успей нажать! Золотые ×5, за жука −3.' : lang === 'es' ? 'Los slimes salen del agua: ¡tócalos rápido! Dorados ×5, un bicho −3.' : 'Slimes pop out of the water — tap them fast! Golden ×5, a bug is −3.'}</small></div>
     ${left ? `<p class="small">${ft('again')} ${tmr(S.cd.splash)}</p>` + fbtn('fSplashAd', 'ad', VIDI + ft('playAd')) : fbtn('fSplash', 'big', ft('play'))}</div>`);
   featLive = openFountain;
   on('fFount', () => { S.cd.fountDay = today(); S.coins += g; addEss(20); sfx.fanfare(); save(); openFountain(); });
@@ -3094,8 +3096,8 @@ function openLab() {
   if (S.brew) {
     const left = S.brew.until - Date.now();
     if (left <= 0) return brewDone();
-    featScreen(ft('house') + ' · ' + l8('cauldron'), `<div class="pull">🫕</div><p class="story">${lang === 'ru' ? 'Зелье варится… Загляни, когда будет готово!' : 'The potion is brewing… Come back when it\'s ready!'}</p>
-      <div class="bigCoins" style="color:#7a2fd0">⏳ ${tmr(S.brew.until)}</div>${fbtn('fBrewAd', 'ad', VIDI + (lang === 'ru' ? 'Ускорить на 10 минут' : 'Speed up 10 minutes'))}`);
+    featScreen(ft('house') + ' · ' + l8('cauldron'), `<div class="pull">🫕</div><p class="story">${lang === 'ru' ? 'Зелье варится… Загляни, когда будет готово!' : lang === 'es' ? 'La poción se está preparando… ¡Vuelve cuando esté lista!' : 'The potion is brewing… Come back when it\'s ready!'}</p>
+      <div class="bigCoins" style="color:#7a2fd0">⏳ ${tmr(S.brew.until)}</div>${fbtn('fBrewAd', 'ad', VIDI + (lang === 'ru' ? 'Ускорить на 10 минут' : lang === 'es' ? 'Acelerar 10 minutos' : 'Speed up 10 minutes'))}`);
     featLive = openLab;
     on('fBrewAd', async () => { const ok = await showRewarded(); if (ok && S.brew) { S.brew.until -= 10 * 60000; save(); } openLab(); });
     return;
@@ -3163,11 +3165,11 @@ function applyPotion(id) {
   const inc = baseIncome();
   if (id === 'growth') {
     const cap = growthCap(), list = SLOT_ORDER.slice(0, S.slots).filter(i => { const c = S.board[i]; return c && c.k === 's' && c.l < cap; }).sort((a, b) => S.board[a].l - S.board[b].l).slice(0, 3);
-    if (!list.length) { toast(lang === 'ru' ? `Нужны слаймы ниже «${NAMES[lang][cap]}» 🌱` : `Need slimes below «${NAMES[lang][cap]}» 🌱`); return false; }
+    if (!list.length) { toast(lang === 'ru' ? `Нужны слаймы ниже «${NAMES[lang][cap]}» 🌱` : lang === 'es' ? `Necesitas slimes por debajo de «${NAMES[lang][cap]}» 🌱` : `Need slimes below «${NAMES[lang][cap]}» 🌱`); return false; }
     for (const i of list) { const [x, y] = cellXY(i); S.board[i] = mk('s', S.board[i].l + 1); S.board[i].pop = 1; S.board[i].happy = 1; burst(x, y, S.board[i].l, 10); }
   }
   if (id === 'legend') S.legendT = Math.min(900, (S.legendT || 0) + 180);
-  if (id === 'stardust') { const f = freeCells(); if (!f.length) { toast(lang === 'ru' ? 'Нет свободных грядок 🙈' : 'No free plots 🙈'); return false; } for (const i of f.slice(0, 3)) { S.board[i] = mk('b', Math.max(0, buyLvl())); S.board[i].pop = 1; } }
+  if (id === 'stardust') { const f = freeCells(); if (!f.length) { toast(lang === 'ru' ? 'Нет свободных грядок 🙈' : lang === 'es' ? 'No hay sitios libres 🙈' : 'No free plots 🙈'); return false; } for (const i of f.slice(0, 3)) { S.board[i] = mk('b', Math.max(0, buyLvl())); S.board[i].pop = 1; } }
   if (id === 'rainbow') giveSlime(Math.max(0, S.runMax - 4));
   if (id === 'time') S.coins += inc * 1200;
   if (id === 'luck') { S.wildT = Math.min(S.wildT, 3); S.ghostT = Math.min(S.ghostT, 8); }
@@ -3205,7 +3207,7 @@ function openGreenhouse(last) {
       const lv = decorLv(d.id), n = S.dcnt[d.id] || 1, can = n >= 3 && lv < 3;
       return `<div class="dItem r${d.r}${S.placed.includes(d.id) ? ' placed' : ''}" data-id="${d.id}"><span>${d.e}</span>${dn(d.id)}<br><b>${l8('lv')}${lv}</b> · +${Math.round(decorVal(d) * 100)}% ${BNAME[lang][d.b]}<br><small>${n}/3 ${l8('copies')}</small>${can ? `<button class="upg" data-up="${d.id}">⬆ ${l8('upgrade')}</button>` : ''}</div>`;
     }).join('')}</div>`);
-  on('fPull', () => { if (S.ess < 10) { toast(lang === 'ru' ? 'Нужно 10 💜' : 'Need 10 💜'); return; } S.ess -= 10; const r = pullDecor(); sfx.fanfare(); save(); openGreenhouse(r); });
+  on('fPull', () => { if (S.ess < 10) { toast(lang === 'ru' ? 'Нужно 10 💜' : lang === 'es' ? 'Necesitas 10 💜' : 'Need 10 💜'); return; } S.ess -= 10; const r = pullDecor(); sfx.fanfare(); save(); openGreenhouse(r); });
   on('fPullAd', async () => { const ok = await showRewarded(); if (ok) { S.cd.seedAdDay = today(); const r = pullDecor(); sfx.fanfare(); save(); openGreenhouse(r); } });
   document.querySelectorAll('.upg').forEach(el => el.addEventListener('click', e => {
     e.stopPropagation(); const id = el.dataset.up;
@@ -3368,7 +3370,7 @@ function drawPop(p) {
 function openGame(type) {
   const k = type === 'mill' ? 'mill' : 'fish', left = cdLeft(k);
   const title = type === 'mill' ? ft('windmill') : ft('pond');
-  const txt = type === 'mill' ? (lang === 'ru' ? 'Слаймы разлетаются из мельницы во все стороны! Лови их 20 секунд. Золотые ×5. Листья и колоски ничего не дают, а за жука −3 очка!' : 'Slimes fly out of the windmill in all directions! Catch them for 20 seconds. Golden ×5. Leaves and wheat give nothing, a bug is −3 points!') : ft('fishText');
+  const txt = type === 'mill' ? (lang === 'ru' ? 'Слаймы разлетаются из мельницы во все стороны! Лови их 20 секунд. Золотые ×5. Листья и колоски ничего не дают, а за жука −3 очка!' : lang === 'es' ? '¡Los slimes salen volando del molino en todas direcciones! Atrápalos durante 20 segundos. Dorados ×5. Las hojas y espigas no dan nada, ¡un bicho resta 3 puntos!' : 'Slimes fly out of the windmill in all directions! Catch them for 20 seconds. Golden ×5. Leaves and wheat give nothing, a bug is −3 points!') : ft('fishText');
   featScreen(title, `<div class="bigIco">${type === 'mill' ? '🌬️' : '🎣'}</div><p class="story">${txt}</p>
     ${left ? `<p class="small">${ft('again')} ${tmr(S.cd[k])}</p>` + fbtn('fGameAd', 'ad', VIDI + ft('playAd')) : fbtn('fGame', 'big', ft('play'))}`);
   featLive = () => openGame(type);
@@ -3448,7 +3450,7 @@ function mgTap(x, y) {
         g.caught++;
         const r = Math.random();
         if (r < .08) { g.loot.ess += 20; g.msg = '🐠 +20 💜'; }
-        else if (r < .2) { g.loot.seeds++; g.msg = '🌱 ' + (lang === 'ru' ? 'Семечко!' : 'Seed!'); }
+        else if (r < .2) { g.loot.seeds++; g.msg = '🌱 ' + (lang === 'ru' ? 'Семечко!' : lang === 'es' ? '¡Semilla!' : 'Seed!'); }
         else if (r < .6) { const n = 2 + Math.floor(Math.random() * 5); g.loot.ess += n; g.msg = `🐟 +${n} 💜`; }
         else { const c = Math.max(50, baseIncome() * 120); g.loot.coins += c; g.msg = `👢 +${fmt(c)}`; }
         sfx.fanfare(); burst(bgOk('pond') ? 172 : 200, bgOk('pond') ? 424 : 430, 5, 20); haptic('medium');
@@ -3534,7 +3536,7 @@ function drawMg() {
     ctx.textAlign = 'center';
     if (g.phase === 'ready' || g.phase === 'wait') {
       ctx.font = '900 18px Nunito,"DejaVu Sans",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(60,30,10,.8)'; ctx.lineJoin = 'round';
-      const tx = g.phase === 'ready' ? (lang === 'ru' ? 'Нажми, чтобы закинуть' : 'Tap to cast') : (lang === 'ru' ? 'Ждём поклёвку…' : 'Waiting for a bite…');
+      const tx = g.phase === 'ready' ? (lang === 'ru' ? 'Нажми, чтобы закинуть' : lang === 'es' ? 'Toca para lanzar' : 'Tap to cast') : (lang === 'ru' ? 'Ждём поклёвку…' : lang === 'es' ? 'Esperando a que piquen…' : 'Waiting for a bite…');
       ctx.strokeText(tx, 200, 660); ctx.fillStyle = '#fff'; ctx.fillText(tx, 200, 660);
     }
     if (g.phase === 'bar') {
@@ -3698,14 +3700,14 @@ function openAdvent(last) {
     const inner = got ? '✓' : special ? DECOR.find(x => x.id === special).e : isT ? '🎁' : past ? '📺' : '❄️';
     cells += `<div class="adv ${cls}" data-d="${d}"><b>${d}</b><span>${inner}</span></div>`;
   }
-  featScreen(ru ? 'Новогодний календарь' : 'Advent calendar', `${last ? `<div class="pull" style="font-size:1.7em">${last}</div>` : '<div class="bigIco">🎄</div>'}
-    <p class="story">${ru ? 'Открывай окошко каждый день до Нового года! В особые дни — новогодние украшения для огорода. Пропущенный день можно открыть за рекламу.' : 'Open a window every day until New Year! Special days give holiday decorations. A missed day can be opened for an ad.'}</p>
+  featScreen(ru ? 'Новогодний календарь' : lang === 'es' ? 'Calendario de Adviento' : 'Advent calendar', `${last ? `<div class="pull" style="font-size:1.7em">${last}</div>` : '<div class="bigIco">🎄</div>'}
+    <p class="story">${ru ? 'Открывай окошко каждый день до Нового года! В особые дни — новогодние украшения для огорода. Пропущенный день можно открыть за рекламу.' : lang === 'es' ? '¡Abre una ventanita cada día hasta Año Nuevo! Los días especiales dan decoraciones navideñas. Un día perdido se puede abrir con un anuncio.' : 'Open a window every day until New Year! Special days give holiday decorations. A missed day can be opened for an ad.'}</p>
     <div class="advGrid">${cells}</div>`);
   document.querySelectorAll('.adv').forEach(el => el.addEventListener('click', async () => {
     const d = +el.dataset.d; if (advGot()[d]) return;
     if (d === today) { advGot()[d] = 1; const r = advReward(d); sfx.fanfare(); save(); openAdvent(r); return; }
     if (d < today) { const ok = await showRewarded(); if (ok) { advGot()[d] = 1; const r = advReward(d); sfx.fanfare(); save(); openAdvent(r); } return; }
-    sfx.deny(); toast(ru ? 'Ещё рано! ❄️' : 'Too early! ❄️');
+    sfx.deny(); toast(ru ? 'Ещё рано! ❄️' : lang === 'es' ? '¡Todavía es pronto! ❄️' : 'Too early! ❄️');
   }));
 }
 
@@ -3847,10 +3849,12 @@ function renderSettings() {
   $('setMusic').textContent = `🎵 ${l8('music')}: ${S.music ? l8('on') : l8('off')}`;
   $('setSounds').textContent = `🔊 ${l8('sounds')}: ${S.sound ? l8('on') : l8('off')}`;
   $('setFx').textContent = `✨ ${l8('fx')}: ${S.fxLow ? l8('fxLo') : l8('fxHi')}`;
+  $('setLang').textContent = `🌐 ${LANG_NAME[lang] || lang}`;
 }
 bind('btnMenu', () => { sfx.click(); renderSettings(); showScreen('setScr'); });
 bind('setMusic', () => { S.music = !S.music; save(); renderSettings(); sfx.click(); });
 bind('setSounds', () => { S.sound = !S.sound; updateAudio(); save(); renderSettings(); sfx.click(); });
+bind('setLang', () => { sfx.click(); setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]); });
 bind('setFx', () => { S.fxLow = !S.fxLow; save(); layout(); renderSettings(); sfx.click(); });
 bind('setBook', () => { sfx.click(); bookFrom = 'setScr'; renderBook(); showScreen('book'); });
 bind('setAch', () => { sfx.click(); renderAch(); showScreen('achScr'); });
@@ -3858,7 +3862,7 @@ bind('setHow', () => { sfx.click(); showScreen('how'); });
 bind('btnSetClose', () => { sfx.click(); showScreen(null); });
 bind('btnBag', () => { sfx.click(); openBag(); });
 bind('btnBagB', () => { sfx.click(); openBag(); });
-bind('btnShopB', () => { sfx.click(); if (S.restored > 2) openShop(); else { sfx.deny(); toast((lang === 'ru' ? 'Магазин откроется в амбаре: почини ' : 'The shop opens in the barn: repair the ') + bname(2)); } });
+bind('btnShopB', () => { sfx.click(); if (S.restored > 2) openShop(); else { sfx.deny(); toast((lang === 'ru' ? 'Магазин откроется в амбаре: почини ' : lang === 'es' ? 'La tienda se abre en el granero: repara el ' : 'The shop opens in the barn: repair the ') + bname(2)); } });
 bind('btnInviteSide', () => $('btnInvite').click());
 bind('setInvite', () => $('btnInvite').click());
 bind('btnPlay', () => {
@@ -3890,7 +3894,7 @@ bind('btnSlotAd', async () => { showScreen(null); const ok = await showRewarded(
 bind('btnInvite', async () => {
   sfx.click();
   /*@TG*/  if (TG.on) {
-    const txt = lang === 'ru' ? `Играй со мной в Слаймо-ферму! 🟣 Вырасти слайма «${NAMES.ru[REF_LVL]}» — и мы оба получим подарок 🎁` : `Play Slime Farm with me! 🟣 Grow ${NAMES.en[REF_LVL]} and we both get a gift 🎁`;
+    const txt = lang === 'ru' ? `Играй со мной в Слаймо-ферму! 🟣 Вырасти слайма «${NAMES.ru[REF_LVL]}» — и мы оба получим подарок 🎁` : lang === 'es' ? `¡Juega conmigo a Granja de Slimes! 🟣 Cría a ${NAMES.es[REF_LVL]} y los dos recibiremos un regalo 🎁` : `Play Slime Farm with me! 🟣 Grow ${NAMES.en[REF_LVL]} and we both get a gift 🎁`;
     try { TG.w.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(tgRefLink()) + '&text=' + encodeURIComponent(txt)); } catch (e) { /* ignore */ }
     return;
   }
@@ -3901,7 +3905,7 @@ bind('btnInvite', async () => {
     if (e1 && e1.error_data && e1.error_data.error_code === 4) return; // user closed the box
     try { await VK.b.send('VKWebAppShare', { link: 'https://vk.com/app' + VK.appId }); } catch (e2) {
       if (e2 && e2.error_data && e2.error_data.error_code === 4) return;
-      toast((lang === 'ru' ? 'Не удалось открыть приглашение (' : 'Could not open invite (') + code(e1) + '/' + code(e2) + ')');
+      toast((lang === 'ru' ? 'Не удалось открыть приглашение (' : lang === 'es' ? 'No se pudo abrir la invitación (' : 'Could not open invite (') + code(e1) + '/' + code(e2) + ')');
     }
   }
 });
@@ -4189,8 +4193,22 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+const ES = {"NAMES":["Gotita","Burbujita","Gominola","Gelatina","Mentita","Azulito","Arándano","Violeta","Fresita","Malvavisco","Rey Slime","Escarchita","Esmeralda","Chispita","Astrónomo","Lunita","Solecito","Arcoíris","Cosmo","Leyenda"],"LORE":["La primerísima gota de la granja. ¡Siempre tiene hambre!","Le encanta reventar burbujas y reírse.","Huele a naranja. ¡No te lo comas!","Tiembla de alegría al ver monedas.","Fresco como una mañana en la granja.","Sueña con ver el mar algún día.","Recoge bayas a escondidas de los arbustos del vecino.","Canta canciones por la noche. Un poco desafinado.","El slime más dulce de la zona.","Suave como una nube. Le encantan los abrazos.","Lleva la corona de la abuela. ¡Muy importante!","Llegó de las montañas del norte. Frío pero amable.","Brilla tanto que los vecinos usan gafas de sol.","¡Qué carácter! En invierno calienta toda la granja.","Conoce cada estrella por su nombre.","Se queda despierto toda la noche y brilla en la oscuridad.","Con él siempre es verano en la granja.","Dicen que concede deseos.","Llegó volando desde una galaxia lejana. Echa de menos su hogar.","El slime legendario de los cuentos de la abuela. ¡Lograste lo imposible!"],"SAY":{"mila":"Mila","note":"Nota de la abuela","intro":[["surprised","Vaya… ¡la granja de la abuela está hecha un desastre!"],["happy","Pero mira: ¡slimes! ¡Qué monos!"],["thinking","La abuela escribió que dos slimes iguales se fusionan y crecen. ¡Probemos!"]],"firstMerge":[["surprised","¡Ha crecido! ¡Y da monedas!"],["happy","Compra slimes con el botón «Comprar» y fusiónalos. ¡Arriba te iré dejando tareas!"]],"firstRepair":[["thinking","La valla está rota del todo… ¡Pulsa «Granja» abajo y arréglala!"]],"repaired":["¡Bien! La valla está como nueva. ¡Ahora los slimes no se escaparán!","¡Agua! A los slimes les encanta bañarse.","¡El granero está listo! Aquí dormirán los slimes.","¡El molino gira! Igual que cuando era pequeña.","La casa de la abuela… Me siento niña otra vez.","¡Un invernadero! Cultivaremos las bayas más ricas para los slimes.","¡El estanque ha revivido! ¡Mira, nenúfares!","Una fuente con el Rey Slime… ¡Abuela, estarías orgullosa!"],"notes":["\"A los slimes les encanta que los acaricien. Acarícialos y te darán una moneda.\"","\"En el pozo vive un eco. Grita tu deseo y se hará realidad.\"","\"Los slimes más raros aparecen para quien nunca se rinde.\"","\"Tu abuelo construyó el molino. Decía: el viento siempre vuelve.\"","\"Bajo la tabla del suelo del dormitorio está mi libro de cuentos. Lee sobre el Slime Legendario.\"","\"Los slimes crecen más rápido cerca de las flores.\"","\"En este estanque conocí al Rey Slime.\"","\"Si lees esto, la granja vuelve a estar viva. Ahora es tuya. ¡Cría a la Leyenda!\""],"legend":[["surprised","¡Es… el Slime Legendario! ¡Existe de verdad!"],["happy","¡Gracias! Sin ti no lo habría logrado. ¡La abuela estaría feliz!"]]},"TEXT":{"perSec":"por seg","buy":"Comprar","start":"¡Vamos!","level":"Nivel","farm":"Granja","slimes":"Slimes","shopB":"Tienda","bagB":"Mochila","letterTitle":"¡Mi querida Mila!","letterText":"Te dejo mi granja mágica. Lleva mucho tiempo abandonada, pero los slimes aún viven allí y te esperan. Fusiónalos y crecerán. Arregla la granja y volverá a la vida. Y si te esfuerzas de verdad, conocerás al Slime Legendario de mis cuentos.","letterSign":"¡Te quiero! Tu abuela","newSlime":"¡Nuevo slime!","great":"¡Hurra!","welcomeBack":"¡Bienvenida de nuevo!","offlineText":"Mientras no estabas, tus slimes ganaron:","collect":"Recoger","collectX2":"Recoger x2","slimepedia":"Slimepedia","close":"Cerrar","full":"¡No hay sitio! Fusiona slimes","noMoney":"No hay suficientes monedas","drag":"¡Arrástralo a su gemelo!","boostOn":"¡Ingresos x2!","giftGot":"¡Regalo!","tapBox":"¡Abre el regalo!","afterRepair":"Tras la reparación:","repair":"Reparar","repaired":"Reparado ✓","first":"Primero repara:","bonus":"+15% de ingresos","levelUp":"¡Subes de nivel!","claim":"¡Recoger!","q_fmerge":"Fusiona slimes del bosque 🌲 (el camino a la izquierda de la granja)","q_exp":"Envía slimes de expedición 🧭","q_expdone":"Recoge los hallazgos de la expedición 🧭","q_mg":"Juega un minijuego en el molino o el estanque","q_brew":"Prepara una poción en el laboratorio de la abuela","q_drink":"Bebe una poción de la mochila 🎒","q_bup":"Mejora un edificio 🔨","q_rebirth":"Envía la granja al «Jardín de estrellas» 🌟","q_merge":"Fusiona slimes","q_buy":"Compra slimes","q_tap":"Acaricia slimes (tócalos)","q_gift":"Abre regalos","q_level":"Consigue: ","q_restore":"Repara: ","tapToRepair":"¡Repara!","bugCome":"¡Un bicho ataca a un slime! ¡Toca el bicho!","bugSplit":"¡El bicho partió un slime! Vuelve a fusionarlo","bugDead":"¡Bicho derrotado!","bugStole":"¡El bicho robó monedas!","fatCome":"¡Un slime gordo! ¡Reviéntalo!","fatPop":"¡Salieron slimes pequeñitos!","tumCome":"¡Una planta rodadora! ¡Toca sin parar!","tapTap":"¡Toca!","forestBtn":"Bosque de slimes","setTitle":"Ajustes","toFarmBtn":"A la granja","lockTitle":"La granja está abierta en otro sitio","lockText":"Parece que el juego está abierto en otra ventana o dispositivo. Para no perder el progreso, continúa aquí: cargaremos la última partida.","lockBtn":"Jugar aquí","d_bug":"Derrota bichos","d_fat":"Revienta un slime gordo","a_stars":"Guardián de estrellas","ad_stars":"Reúne estrellas: {n}","a_bug":"Cazabichos","a_fat":"Revientagordos","ad_bug":"Derrota bichos: {n}","ad_fat":"Revienta slimes gordos: {n}","starMerge":"¡Dos Leyendas se convirtieron en una estrella! +1 ⭐","starSay":"¡Dos Leyendas se convirtieron en una estrella! Las estrellas aumentan los ingresos de la granja para siempre.","rbTitle":"Jardín de estrellas","rbText":"Envía a los slimes al cuento de la abuela: ¡vuelven convertidos en estrellas! La granja empieza de nuevo, pero las estrellas aumentan los ingresos para siempre.","rbNow":"Estrellas ahora","rbInc":"ingresos","rbAfter":"pasará a","rbGo":"Enviar al cuento","rbNeed":"El renacimiento se desbloquea al conseguir el slime","rbKeep":"Se conservan: estrellas, edificios y sus niveles, decoración, esencia, pociones, colección, logros y nivel del jugador","rbReset":"Se reinician: los slimes del corral y las monedas","rbSay":"¡Una nueva primavera en la granja! Ya tenemos {n} ⭐: ¡ahora todo crecerá más rápido!","upTitle":"Mejoras de edificios","upText":"Cada nivel de edificio da +5% de ingresos. Las mejoras tardan un tiempo, de una en una.","upLv":"nv.","upMin":"min","upPer":"por nivel","upMax":"Nivel máximo","upBusy":"Espera a que termine la mejora actual","upDone":"mejorado a nv.","upNone":"Primero repara edificios","mergeAll":"Fusionar","tiredHint":"¡Este slime está cansado! Acaricia a los demás mientras descansa","slotOrder":"Primero desbloquea el sitio de al lado","slotTitle":"Más espacio","slotText":"Amplía el corral: ¡un sitio más para un slime!","slotAd":"Desbloquear con un anuncio","needSlime":"Necesita el slime:","wildCome":"¡Un slime salvaje en el corral! ¡Atrápalo!","wildGot":"¡Slime salvaje atrapado!","catchMe":"¡Atrápame!","ghostTitle":"¡Slime transparente!","ghostText":"¡Atrapaste un raro slime transparente! Vive en la granja un día entero y da +25% de ingresos.","dailyTitle":"Tareas diarias","dailySub":"Se renuevan cada día","dChest":"Cofre","d_merge":"Fusiona slimes","d_tap":"Acaricia slimes","d_buy":"Compra slimes","d_gift":"Abre regalos","d_wild":"Atrapa un slime salvaje","d_ghost":"Atrapa un slime transparente","achTitle":"Logros","a_earned":"Ricachón","a_merge":"Maestro de fusiones","a_tap":"Mejor amigo","a_collect":"Coleccionista","a_build":"Manitas","a_wild":"Cazador","a_ghost":"Cazafantasmas","a_level":"Granjero experto","a_gift":"Abrerregalos","a_slots":"Hortelano","ad_earned":"Gana {n} monedas","ad_merge":"Fusiona slimes {n} veces","ad_tap":"Acaricia slimes {n} veces","ad_collect":"Descubre {n} tipos de slime","ad_build":"Repara edificios: {n}","ad_wild":"Atrapa slimes salvajes: {n}","ad_ghost":"Atrapa slimes transparentes: {n}","ad_level":"Alcanza el nivel {n}","ad_gift":"Abre regalos: {n}","ad_slots":"Desbloquea sitios: {n}","titleA":"GRANJA","titleB":"SLIME","play":"JUGAR","howTo":"Cómo jugar","invite":"Invitar amigos","toStory":"A historias","toFriend":"Enviar","farmStory":"Granja a historias","channelBtn":"Canal del juego: +1 poción","understood":"¡Entendido!","soundOn":"Sonido: sí","soundOff":"Sonido: no","watchAd":"Ver anuncio","noThanks":"No, gracias","adBoostTitle":"Ingresos x2","adBoostText":"¡Mira un anuncio corto y todos los slimes ganarán el doble durante 3 minutos!","adGiftTitle":"Regalo","adGiftText":"¡Mira un anuncio corto y recibe un regalo: {n} monedas!","toFarm":"Vamos a la granja…","toSlimes":"Vamos con los slimes…","how":["Pulsa «Comprar» para conseguir un slime nuevo.","Arrastra un slime sobre otro igual: se fusionan en un slime nuevo y más raro.","Los slimes ganan monedas solos, incluso cuando no estás (hasta 4 horas).","Toca a los slimes para conseguir monedas. ¿Cansado? ¡Acaricia a los demás mientras descansa!","El botón «Fusionar» fusiona todas las parejas a la vez.","¡Atrapa los slimes salvajes y transparentes que a veces cruzan el corral!","«Comprar» te da un huevo: tócalo para que eclosione antes. ¡Los hay raros!","¡Toca a los bichos antes de que partan a un slime, revienta slimes gordos y plantas rodadoras!","Los círculos brillantes en la hierba dan por un tiempo ×3 de ingresos o toques ilimitados. ¡Arrastra un slime allí!","Prepara pociones con esencia 💜 en el laboratorio de la abuela: van a la mochila 🎒 para beberlas luego.","Las decoraciones repetidas se acumulan: 3 copias mejoran la decoración al siguiente nivel.","Tras Malvavisco se abre el Bosque de slimes 🌲 (el camino a la izquierda de la granja): los slimes del bosque cuestan monedas y dan esencia 💜.","Expediciones (el poste del camino en la granja): envía un slime al prado, al bosque o a las montañas y volverá con monedas, esencia, semillas y pociones.","Dos Leyendas dan una estrella ⭐. Tras conseguir a Solecito puedes enviar la granja al «Jardín de estrellas»: empezar de nuevo con estrellas, un bonus permanente de ingresos.","En la granja, el banco de trabajo mejora los edificios reparados: +5% de ingresos por nivel.","Abre las cajas de regalo que aparecen en el corral.","Completa las tareas de arriba y recoge las recompensas.","Botón «Granja»: repara los edificios de la abuela, cada uno da +15% de ingresos.","¡Reúne los 20 slimes en la Slimepedia y consigue el Legendario!"]},"STORY":[["happy","¡Funcionó! La abuela escribió que los primeros slimes siempre son los más graciosos."],["thinking","Más slimes, más diversión. ¿Qué haría la abuela con ellos todo el día?"],{"note":true,"text":"\"Mila, empieza por la valla. Sin ella los slimes se escapan a casa del vecino Fiódor: refunfuña, pero les da de comer a escondidas.\""},["surprised","¿¡El vecino Fiódor!? Tengo que visitarlo… cuando me ocupe de esta pandilla."],["happy","¡Regalos! A la abuela le encantaba esconderlos por toda la granja."],["thinking","La abuela escribió sobre expediciones: los slimes se van de viaje y traen hallazgos. ¡Mandemos a alguien al prado!"],{"note":true,"text":"\"El abuelo cavó el pozo. Decía que en el fondo vive un eco que recuerda cada deseo.\""},["happy","¡Quince fusiones! Los slimes ya me reconocen y saltan a saludarme."],["surprised","¡Vino Fiódor! Dijo: \"Tu abuela crió un slime tal que se me voló el sombrero.\" ¿Cuál sería?"],["happy","El granero está como nuevo. Los pequeños tienen dónde dormir cuando llueve."],["happy","Parece que a los slimes les gusta que los acaricien aún más que las monedas."],["surprised","¡Volvió la expedición! Mira lo que trajeron. La abuela decía que en el bosque hay todo un pueblo de slimes…"],["thinking","Violeta canta por las tardes. La abuela escribió que es una nana que inventó el abuelo."],{"note":true,"text":"\"El molino cruje porque se aburre. Juega con él: le encanta cuando los slimes vuelan.\""},["happy","¡Los minijuegos son divertidos! ¿La abuela también jugaba así?"],["surprised","¡Malvavisco! Fiódor dijo que solo había visto uno en casa de la abuela. ¡Vamos bien!"],["happy","La casa de la abuela… Huele a tartas y a hierbas. Me siento niña otra vez."],["surprised","¡El Bosque de slimes! Allí viven los slimes del bosque: dan esencia. La abuela iba allí a por setas… y a ver a sus amigos."],["thinking","El caldero aún está caliente. La abuela preparaba pociones con esencia de slime. ¿Probamos?"],["surprised","¡Vaya, la poción funciona! La abuela era una auténtica bruja."],["happy","¡Cincuenta fusiones! Fiódor me llamó \"nieta de su abuela\". ¡Es un cumplido!"],["thinking","Esmeralda brilla tanto… La abuela escribió que estos slimes aparecen cuando la granja es feliz."],{"note":true,"text":"\"En el invernadero cultivaba flores que brillan de noche. Plántalas y la granja se volverá mágica.\""},["happy","¡Si mejoramos los edificios, la granja será aún mejor que en los tiempos de la abuela!"],["surprised","Astrónomo dice que cada estrella del cielo es un slime que se fue a un cuento…"],{"note":true,"text":"\"En el estanque conocí al Rey Slime. Todavía nada allí por las tardes.\""},["happy","Nuestros slimes viajeros han explorado toda la zona. ¡Fiódor pide unirse a la próxima expedición!"],["surprised","¡Solecito! Ahora podemos enviar la granja al «Jardín de estrellas». La abuela escribió que así nacen los cuentos nuevos."],{"note":true,"text":"\"La fuente del Rey Slime es mi regalo para ti. Cada mañana te dará algo bonito.\""},["happy","Jardín de estrellas… Cada nueva primavera en la granja es un nuevo capítulo. Abuela, lo tenías todo planeado, ¿verdad?"],["surprised","¡La Leyenda! ¡Existe! Abuela… gracias. Ahora esta granja es nuestro cuento compartido."]],"EXP_TXT":{"title":"Expediciones","text":"Envía un slime de viaje: ¡vuelve con hallazgos! Mientras está fuera no gana nada en la granja. Los slimes de más nivel traen más monedas.","meadow":"Prado","forest":"Bosque","mountain":"Montañas","send":"Enviar","pick":"¿Quién va?","claim":"Recoger hallazgos","empty":"Libre","locked":"Se desbloquea al reparar:","loot":"Hallazgos","back":"¡ha vuelto a la granja!","noRoom":"Deja un sitio libre en el corral para que el slime vuelva","noSlimes":"No hay slimes en la granja para enviar","inWay":"en camino","speed":"−30:00","ready":"¡Ha vuelto una expedición!"},"FNAMES":["Musgoso","Bellotita","Setita","Helechito","Arandanero","Luciérnaga","Zorrito","Buhito","Cervatillo","Espíritu floral","Guardián del bosque","Espíritu del bosque"],"FLORE":["Crece en tocones viejos y le encanta la lluvia.","Lleva un sombrerito de bellota y guarda nueces para el invierno.","El sombrero rojo es solo por estética, ¡de verdad!","Esponjoso y callado, se esconde a la sombra de los árboles.","Si lo acaricias, las manos te huelen a arándanos.","Brilla de noche y guía a los que se pierden.","Pícaro pero bueno. Solo roba piñas.","Trasnocha y conoce todos los secretos del bosque.","Tímido pero muy curioso.","Allá donde pasa, brotan flores.","Vigila el bosque junto con el vecino Fiódor.","El antiguo guardián del bosque. La abuela era su amiga desde niña."],"FT":{"forest":"Bosque de slimes","locked":"🔒 El bosque se abre cuando consigas el slime","newF":"¡Nuevo slime del bosque!","essPer":"esencia por hora","back":"A la granja","hint":"Los slimes del bosque dan esencia 💜, no monedas. ¡Cómpralos con monedas y fusiónalos!","full":"El claro está lleno: fusiona slimes del bosque","twoSpirits":"¡Dos Espíritus del bosque dieron fuerza al bosque! +40 💜","enter":"¡El Bosque de slimes está abierto! La abuela escribió que allí viven slimes totalmente distintos: los del bosque. ¡Dan esencia para pociones y semillas!"},"FEAT_HINT":[null,"¡Toca el pozo y pide un deseo! Uno nuevo cada día.","¡En el granero abrió la tienda del granjero! Compra un slime en tarro y cosas útiles.","¡Del molino salen slimes volando! Tócalo y atrápalos en un minijuego.","¡El laboratorio de la abuela está en la casa! Mezcla slimes distintos y descubre recetas de pociones.","Planta semillas de decoración en el invernadero por esencia 💜. ¡Las decoraciones dan bonus!","El estanque ha revivido: ¡vamos a pescar! Pesca esencia y semillas.","¡La fuente te dará un gran regalo cada día!"],"DNAME":{"xtree":"Árbol de Navidad","snowman":"Muñeco de nieve","present":"Regalo","santa":"Papá Noel","daisy":"Margaritas","tulip":"Tulipanes","shroom":"Seta","balloon":"Globo","sunflower":"Girasol","bell":"Campana","bear":"Osito","lantern":"Farolillo","rainbow":"Arcoíris","star":"Estrella","crystal":"Cristal","crown":"Corona"},"RNAME":["Común","Raro","Épico","Legendario"],"BNAME":{"inc":"a los ingresos","milk":"al descanso de los slimes","gift":"a los regalos","wild":"a los slimes salvajes","ghost":"a los slimes transparentes"},"PTXT":{"growth":["Poción de crecimiento","Dos vecinos de altura crecerán aún más…","¡Los pequeños subieron un nivel!"],"legend":["Elixir de leyenda","Suma la fuerza de dos gigantes: más de treinta y cinco…","¡+60 de esencia!"],"stardust":["Polvo de estrellas","Toma a uno que brille como una estrella…","¡+20 de esencia!"],"rainbow":["Poción arcoíris","Juntos suman justo diez…","¡Apareció un slime nuevo!"],"time":["Poción del tiempo","Juntos quince, como un cuarto de hora…","¡Recibiste una hora de ingresos!"],"luck":["Poción de la suerte","Uno grande y uno pequeño, con un hueco entre ellos…","¡Pronto vendrán slimes salvajes y transparentes!"],"gold":["Poción de oro","Los dos pares, los dos ordenados…","¡Recibiste 15 minutos de ingresos!"],"vigor":["Poción de vigor","Los dos impares, los dos inquietos…","¡Los slimes no se cansan durante 5 minutos!"],"mud":"Un mejunje turbio… ¡pero salió algo de esencia!"},"F_TXT":{"well":"Pozo de los deseos","barn":"Tienda del granjero","windmill":"¡Atrapa los slimes!","house":"Laboratorio de la abuela","greenhouse":"Invernadero de decoración","pond":"Pesca","fountain":"Fuente de los deseos","fence":"¡Una valla resistente mantiene a los slimes en casa!","wishText":"¡Lanza una moneda al pozo y pide un deseo!","wishFree":"Pedir un deseo","wishAd":"Un deseo más","wishTomorrow":"Vuelve mañana para un nuevo deseo","shop":[["jar","🫙","Slime en tarro","Un slime raro directo al corral"],["can","🚿","Regadera","Todos los slimes descansan"],["fert","🧪","Abono","Ingresos x1,5 durante 10 minutos"],["net","🥅","Red","Atrae a un slime salvaje"],["bag","👝","Bolsita de esencia","+5 de esencia"]],"millText":"¡Del molino salen slimes volando! Atrápalos en 20 segundos. Los dorados valen ×5.","play":"Jugar","again":"Otra vez en","playAd":"Jugar ya","fishText":"¡Lanza la caña y tira cuando el flotador esté en la zona verde! 5 lanzamientos.","labText":"Elige dos slimes distintos y mézclalos. ¡Resuelve los acertijos para descubrir todas las pociones!","mix":"Mezclar","book":"Libro de recetas","needTwo":"Elige dos slimes distintos","ghText":"Planta una semilla: ¡crecerá una decoración para el jardín! Coloca hasta 4 decoraciones alrededor del corral.","pull":"Plantar (10 💜)","pullAd":"Semilla por un anuncio","placed":"En el jardín","inventory":"Mis decoraciones","tapToPlace":"Toca una decoración para colocarla o quitarla","fountainText":"¡La fuente del Rey Slime da un gran regalo cada día!","take":"Recoger","result":"Resultado","caught":"Atrapados","got":"Recompensa","x2":"Recoger x2","ess":"esencia","noRoom":"¡No hay sitio en el corral!","escaped":"¡Se escapó!","score":"Puntos","time":"Tiempo","casts":"Lanzamientos","tapToHook":"¡TOCA!","newDecor":"¡Nueva decoración!","dup":"Repetida: se convirtió en esencia"},"PUSE":{"growth":"Los tres slimes más pequeños suben 1 nivel (solo los que están 4+ niveles por debajo de tu mejor slime).","legend":"Todos los ingresos ×3 durante 3 minutos.","stardust":"Aparecen 3 cajas de regalo en el corral (necesita sitio libre).","rainbow":"Aparece un slime fuerte (4 niveles por debajo de tu mejor slime).","time":"Da al instante 20 minutos de ingresos de la granja.","luck":"Pronto vendrán slimes salvajes y transparentes.","gold":"Da al instante 5 minutos de ingresos de la granja.","vigor":"Los slimes no se cansan durante 5 minutos: ¡acarícialos cuanto quieras!"},"SHOP_MORE":{"jar":"Al corral salta enseguida un slime 2 niveles por encima del que se vende con «Comprar». Necesita un sitio libre.","can":"Todos los slimes descansan al instante: puedes volver a acariciar a cada uno 5 veces.","fert":"Todos los ingresos de la granja ×1,5 durante 10 minutos. Se acumula al volver a comprarlo (hasta 1 hora).","net":"En un par de segundos un slime salvaje cruzará el corral. ¡Tócalo a tiempo y se quedará contigo!","bag":"+5 de esencia 💜 para el laboratorio de la abuela y las semillas del invernadero."},"INT_TXT":{"title":{"windmill":"Molino","barn":"Granero","house":"Laboratorio de la abuela","room":"Habitación de la abuela","greenhouse":"Invernadero"},"hello":{"windmill":"¡Aquí huele a harina! La piedra de moler aún funciona: ¡a jugar!","barn":"¡La tienda del granjero! Mira todo lo que hay en el mostrador.","house":"El laboratorio de la abuela… ¡El caldero aún está caliente! Su habitación está tras la puerta.","room":"Aquí la abuela me leía cuentos. El libro de la estantería parece brillar…","greenhouse":"¡Cuántas flores! Aquí puedes cultivar decoraciones para el jardín."},"lbl":{"mill":"Jugar","secret":"Secreto","gears":"Engranajes","shop":"Tienda","lab":"Caldero","recipes":"Recetas","room":"Habitación","tales":"Cuentos","cat":"Gatito","photo":"Foto","toHouse":"Volver","decor":"Semillas","bells":"Campanas"},"secretGot":["¡Uy, aquí se cayeron unas monedas!","¡Mira lo que encontré!","¡El escondite de la abuela! ¡Gracias, abuela!"],"secretNone":"Aquí no hay nada… ¡Vuelve mañana!","gears":"¡Chirrí, chirrí! Los engranajes giran: el molino está vivo.","cat":["¡Rrrr! El gatito se alegra de verte.","El gatito persigue rayos de sol.","¡Miau! Parece que el gatito tiene hambre."],"photo":"Son la abuela y el abuelo junto al molino. ¡Qué jóvenes!","bells":"¡Tilín, tilín! Las campanas mágicas brillan más cerca de los slimes.","talesTitle":"Cuentos de la abuela","locked":"Repara otro edificio para desbloquear el capítulo"},"TALES":[["La granja junto al río","Hace mucho, este lugar era un prado vacío. Una niña, tu abuela, encontró aquí una diminuta gota rosa. La gota parpadeó y sonrió."],["El pozo mágico","El abuelo cavó un pozo y su agua era especial: los slimes que se lavaban en ella eran más felices y crecían más rápido."],["El primer granero","Cada vez había más slimes. La abuela y el abuelo construyeron un granero para que los pequeños durmieran en las noches de lluvia."],["La canción del viento","El abuelo decía: \"El viento siempre vuelve.\" Construyó el molino, y con su crujido los slimes se dormían enseguida."],["El laboratorio","La abuela notó que al mezclar dos slimes distintos salía algo nuevo. Así nacieron sus primeras pociones y su libro de recetas."],["Jardín de maravillas","En el invernadero la abuela cultivaba flores que brillaban de noche. A los slimes les encantaba dormir entre ellas."],["El Rey Slime","Un día apareció en el estanque un enorme slime dorado con corona. Dijo: \"Donde se quiere a los slimes, algún día nacerá una Leyenda.\""],["La Leyenda","La abuela esperó a la Leyenda toda su vida. \"Quizá la críe mi nieta\", escribió en la última página. ¡Mila, eso va por ti!"]],"L8":{"cauldron":"Caldero","cauldText":"Elige dos tipos de slime distintos. Mezclar cuesta 5 💜 de esencia: ¡los slimes de la granja no se gastan! La poción se prepara en 15 minutos y luego va a tu mochila 🎒.","needEss":"Necesitas 5 💜. La esencia se consigue con bichos, slimes gordos, minijuegos, secretos y regalos.","recipesT":"Libro de recetas","bagT":"Mochila","bagEmpty":"La mochila está vacía. ¡Prepara pociones en el laboratorio de la abuela!","drink":"Beber","have":"Tienes","mud":"Un mejunje turbio… Salió mal. Se devuelven 2 💜.","newRec":"✨ ¡Nueva receta!","toBag":"Poción en la mochila 🎒","used":"¡Poción usada!","upgrade":"Mejorar","copies":"copias","lv":"Nv.","dupGot":"¡Repetida! +1 copia. Reúne 3 para mejorar la decoración.","info":"Detalles","settings":"Ajustes","music":"Música","sounds":"Sonidos","fx":"Efectos","fxHi":"altos","fxLo":"ahorro","on":"sí","off":"no","faq":"Cómo jugar","level":"Nivel","income":"Ingresos","perSec":"por seg","from":"Se obtiene de dos:","exitHint":"Pulsa Atrás otra vez para salir","lowFx":"Efectos de ahorro activados para más fluidez"},"BUILDS":["Valla","Pozo","Granero","Molino","Casa de la abuela","Invernadero","Estanque","Fuente"]};
+function initEs() {
+  const D = { NAMES, LORE, SAY, TEXT, STORY, EXP_TXT, FNAMES, FLORE, FT, FEAT_HINT, DNAME, RNAME, BNAME, PTXT, F_TXT, PUSE, SHOP_MORE, INT_TXT, TALES, L8 };
+  for (const k in D) {
+    const X = D[k], e = ES[k];
+    if (!X || !X.en || !e) continue;
+    X.es = Array.isArray(X.en) ? X.en.map((v, i) => e[i] != null ? e[i] : v) : Object.assign({}, X.en, e);
+  }
+  BUILDS.forEach((b, i) => { if (ES.BUILDS[i]) b.es = ES.BUILDS[i]; });
+}
+function setLang(l) {
+  lang = l; S.langSet = l; applyI18n(); renderSettings(); refreshUI(true); save();
+}
 /* ---------- Boot ---------- */
 async function boot() {
+  initEs();
   try { applySave(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { /* ignore */ }
   lang = pickLang(navigator.language);
   loader(true);
@@ -4214,6 +4232,6 @@ async function boot() {
   try { Y.sdk && Y.sdk.features.LoadingAPI && Y.sdk.features.LoadingAPI.ready(); } catch (e) { /* ignore */ }
 }
 window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS };
-window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot, drawSlime, NAMES, BGI };
+window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot, drawSlime, NAMES, BGI, dicts: () => ({ NAMES, LORE, SAY, TEXT, STORY, EXP_TXT, FNAMES, FLORE, FT, FEAT_HINT, DNAME, RNAME, BNAME, PTXT, F_TXT, PUSE, SHOP_MORE, INT_TXT, TALES, L8, BUILDS: BUILDS.map(b => b.en) }) };
 boot();
 })();
