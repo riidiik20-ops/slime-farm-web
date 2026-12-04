@@ -379,3 +379,13 @@ img.coin{object-fit:contain;vertical-align:middle}
 .tIco{width:1.1em;height:1.1em;object-fit:contain;vertical-align:middle;margin-right:.1em}
 .pIco{width:2.1em;height:2.1em;object-fit:contain;vertical-align:middle}
 .pBig{width:4.5em;height:4.5em;object-fit:contain}
+
+/* v12: view toggle always in the center */
+#bottom{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:.35em;padding:0!important}
+.bSide{display:flex;align-items:center;gap:.35em;min-width:0}
+.bLeft{justify-content:flex-start}.bRight{justify-content:flex-end}
+#btnView,#stage.farmView #btnView{width:4.5em;height:4.5em;margin-top:-.5em;box-shadow:0 .25em 0 #0d6b66,0 0 0 .22em #fff,0 .5em 1em rgba(0,0,0,.3)}
+#btnView .vLbl{font-size:.66em}
+.bLeft #btnBuy{flex:1;min-width:0;padding:.2em .35em;font-size:.95em}
+#stage.farmView .bLeft,#stage.farmView .bRight{padding:0 .4em}
+#stage.wide #bottom{grid-template-columns:1fr auto 1fr}
