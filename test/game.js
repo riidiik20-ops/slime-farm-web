@@ -884,8 +884,8 @@ function fmt(n) {
 }
 
 /* ---------- Economy ---------- */
-const INC = l => Math.pow(2.3, l);
-const PRICE = l => 7.5 * Math.pow(2.3, l) * Math.pow(1.06, S.nbuy);
+const INC = l => Math.pow(3, l * 5 / 19);
+const PRICE = l => 10 * INC(l) * Math.pow(1.06, S.nbuy);
 const EGG_T = 6;
 const RARC = ['#9be15d', '#3fb6ff', '#b25cff', '#ffc93c'];
 const facCount = f => S.board.reduce((a, c) => a + (c && c.k === 's' && c.f === f ? 1 : 0), 0);
@@ -895,9 +895,10 @@ const buyLvl = () => { const m = S.runMax; return Math.max(0, m - (m < 6 ? 3 : m
 const starMult = () => 1 + .1 * (S.stars || 0);
 const bupSum = () => Object.values(S.bup || {}).reduce((a, b) => a + ((b && b.lv) || 0), 0);
 const GATES = [1, 3, 5, 7, 9, 11, 13, 15];
-const BCOST = i => 300 * INC(GATES[i]);
+const BCA = [300, 1500, 5e3, 15e3, 4e4, 1e5, 25e4, 6e5];
+const BCOST = i => BCA[i];
 const SLOT_ORDER = [12, 13, 14, 15, 16, 17, 18, 19, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2, 3];
-const SLOTCOST = () => 150 * Math.pow(3.2, S.slots - 8);
+const SLOTCOST = () => 150 * Math.pow(1.9, S.slots - 8);
 const unlocked = i => SLOT_ORDER.indexOf(i) < S.slots;
 const MILK = 5, MILK_REFILL = 5;
 const ghostOn = () => S.ghostUntil > Date.now();
