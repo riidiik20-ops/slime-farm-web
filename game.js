@@ -2490,11 +2490,12 @@ function drawTapFest() {
   for (const b of S.bugs) drawBug(b);
 }
 function drawBonusCell(x, y) {
-  const b = S.bonus, inc = b.type === 'inc', pulse = .55 + .3 * Math.sin(S.time * 6), left = 1 - b.t / b.dur;
+  // v17d: calm "breathing" instead of a fast alpha pulse (looked like flicker on phones)
+  const b = S.bonus, inc = b.type === 'inc', br = 1 + .035 * Math.sin(S.time * 2.4), left = 1 - b.t / b.dur;
   ctx.save();
   ctx.fillStyle = inc ? 'rgba(255,224,102,.5)' : 'rgba(255,143,200,.45)';
-  ctx.beginPath(); ctx.ellipse(x, y, 42, 17, 0, 0, TAU); ctx.fill();
-  ctx.strokeStyle = inc ? `rgba(255,200,40,${pulse})` : `rgba(255,95,162,${pulse})`; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x, y, 42 * br, 17 * br, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = inc ? 'rgba(255,200,40,.85)' : 'rgba(255,95,162,.85)'; ctx.lineWidth = 4; ctx.stroke();
   ctx.strokeStyle = inc ? '#ffc93c' : '#ff8fc8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, 48, 21, 0, -Math.PI / 2, -Math.PI / 2 + TAU * left); ctx.stroke();
   ctx.fillStyle = inc ? '#ff9b1f' : '#e2407f'; rr(ctx, x - 17, y + 16, 34, 18, 8); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = '#fff'; ctx.font = '900 12px Nunito,"DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(inc ? '×3' : '∞👆', x, y + 29);
@@ -4060,7 +4061,7 @@ function drawBoardScene() {
   for (const [x, y, sc] of [[16, 340, .8], [386, 480, .75]]) drawTree(x, y, sc, S.time);
   for (const [x, y, c] of [[30, 520, '#ff6fa8'], [372, 300, '#ffd23f'], [28, 270, '#9b7bff'], [372, 590, '#ff6fa8'], [24, 600, '#fff']]) { ctx.fillStyle = c; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 1.26) * 4, y + Math.sin(k * 1.26) * 4, 3, 0, TAU); ctx.fill(); } }
   // bonus spot on the grass
-  if (S.bonus) { const p = posOf(S.bonus.i); drawBonusCell(p.x, p.y + 14); }
+  if (S.bonus) { const p = posOf(S.bonus.i); drawBonusCell(p.hx, p.hy + 14); }
   // matching slimes glow while dragging
   if (drag && drag.moved && !drag.forest) {
     const hov = penAt(drag.x, drag.y);
