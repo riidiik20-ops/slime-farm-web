@@ -1711,7 +1711,7 @@ function penPlace(i, x, y) {
 function penReset(i) { delete POS[i]; }
 function updatePen(dt) {
   const n = S.slots, wr = clamp(100 - n * 4, 20, 64);
-  for (let i = 0; i < NCELL; i++) if (!S.board[i] && POS[i]) delete POS[i];
+  for (let i = 0; i < NCELL; i++) if (!S.board[i] && POS[i] && !(S.bonus && S.bonus.i === i)) delete POS[i]; // keep the bonus spot still (it used to jump around = flicker)
   const live = SLOT_ORDER.slice(0, n).filter(i => S.board[i]);
   for (const i of live) {
     const c = S.board[i], p = posOf(i);
