@@ -493,6 +493,10 @@ const BUILD_DRAW = {
     ctx.beginPath(); ctx.arc(0, -70, 7, 0, TAU); fillStroke(ctx, b ? '#3a2b22' : '#8fd3ff', 2);
     ctx.beginPath(); ctx.ellipse(0, -112, 26, 18, 0, Math.PI, TAU); fillStroke(ctx, cap);
     if (b) crack(ctx, 8, -90, 1.2);
+    if (!b && typeof bgOk === 'function' && bgOk('sails')) {
+      ctx.save(); ctx.translate(0, -112); ctx.rotate(tm * 1.2); ctx.drawImage(BGI.sails, -63, -63, 126, 126); ctx.restore();
+      return;
+    }
     ctx.save(); ctx.translate(0, -112);
     ctx.rotate(b ? .4 : tm * 1.2);
     for (let i = 0; i < 4; i++) {
@@ -1660,6 +1664,9 @@ function openBuild(i) {
   else if (i > S.restored) { btn.innerHTML = `🔒 ${t('first')} ${bname(S.restored)}`; btn.classList.add('off'); }
   else { btn.innerHTML = `🔨 ${t('repair')} ${COIN_SVG}${fmt(BCOST(i))}`; if (S.coins < BCOST(i)) btn.classList.add('off'); }
   $('buildBonus').textContent = t('bonus');
+  const pk = 'pic_' + BUILDS[i].id, hasPic = bgOk(pk);
+  $('buildPic').hidden = !hasPic; $('buildHero').hidden = hasPic;
+  if (hasPic) $('buildPic').src = BGI[pk].src;
   showScreen('build');
 }
 function repair() {
@@ -3148,6 +3155,7 @@ function mgTap(x, y) {
 const EMOJI_F = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const BGI = {};
 for (const k of ['mill', 'pond', 'fountain', 'farm']) { const im = new Image(); im.src = `assets/bg_${k}.webp`; BGI[k] = im; }
+for (const k of ['sails', 'pic_barn', 'pic_house', 'pic_windmill']) { const im = new Image(); im.src = `assets/${k}.webp`; BGI[k] = im; }
 const bgOk = k => BGI[k] && BGI[k].complete && BGI[k].naturalWidth > 0;
 function mgBackdrop(calm) {
   const sky = ctx.createLinearGradient(0, 0, 0, 300);
