@@ -1051,11 +1051,41 @@ async function initTG() {
     w.onEvent('deactivated', () => { AU.hidden = true; updateAudio(); S.lastSeen = Date.now(); save(true); });
     w.onEvent('activated', () => { AU.hidden = false; updateAudio(); checkOffline(); S.lastSeen = Date.now(); });
   } catch (e) { /* ignore */ }
-  if (TG.cfg.adsgramBlock) {
-    await Promise.race([new Promise(res => { const sc = document.createElement('script'); sc.src = 'https://sad.adsgram.ai/js/sad.min.js'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); }), new Promise(res => setTimeout(res, 4000))]);
-    try { if (window.Adsgram) TG.ads = window.Adsgram.init({ blockId: String(TG.cfg.adsgramBlock) }); } catch (e) { /* ignore */ }
-  }
+  if (TG.cfg.adsgramBlock) await Promise.race([tgAdsLoad(), new Promise(res => setTimeout(res, 4000))]);
   return true;
+}
+// Adsgram: the script may load slower than 4 s (weak network), so it keeps loading in the background
+// and is retried when the player presses an ad button.
+let tgAdsP = null, adBusy = false;
+function tgAdsInit() {
+  try { if (!TG.ads && window.Adsgram) TG.ads = window.Adsgram.init({ blockId: String(TG.cfg.adsgramBlock) }); } catch (e) { /* ignore */ }
+  return !!TG.ads;
+}
+function tgAdsLoad() {
+  if (TG.ads || tgAdsInit()) return Promise.resolve(true);
+  if (!tgAdsP) tgAdsP = new Promise(res => {
+    const sc = document.createElement('script'); sc.src = 'https://sad.adsgram.ai/js/sad.min.js';
+    sc.onload = () => res(tgAdsInit());
+    sc.onerror = () => { tgAdsP = null; sc.remove(); res(false); };
+    document.head.appendChild(sc);
+  });
+  return tgAdsP;
+}
+function tgRewarded(res) {
+  if (!TG.cfg.adsgramBlock) return res(true); // ads switched off in tg-config.js: free bonus
+  if (adBusy) return res(false); // a second tap while the ad is opening
+  adBusy = true;
+  const noAd = () => toast(lang === 'ru' ? 'Реклама сейчас недоступна, попробуй чуть позже' : lang === 'es' ? 'Anuncio no disponible, inténtalo más tarde' : 'No ad right now, try again a bit later');
+  const end = ok => { adBusy = false; setAdMute(false); res(ok); };
+  Promise.race([tgAdsLoad(), new Promise(r => setTimeout(() => r(false), 6000))]).then(ok => {
+    if (!ok || !TG.ads) { noAd(); return end(false); }
+    setAdMute(true);
+    TG.ads.show().then(r => end(!!(r && r.done))).catch(r => {
+      // closed early: no reward, no message; no fill / error: tell the player
+      if (!r || r.error !== false) noAd();
+      end(false);
+    });
+  });
 }
 function tgSave(d, force) {
   const now = Date.now();
@@ -1208,12 +1238,7 @@ function showInterstitial() {
 }
 function showRewarded() {
   return new Promise(res => {
-    if (TG.on) {
-      if (!TG.ads) return res(true); // ads not connected yet: reward as a free bonus
-      setAdMute(true);
-      TG.ads.show().then(r => { setAdMute(false); res(!!(r && r.done)); }).catch(() => { setAdMute(false); res(false); });
-      return;
-    }
+    /*@TG*/ if (TG.on) return tgRewarded(res); /*@/TG*/
     if (VK.on) {
       setAdMute(true);
       VK.b.send('VKWebAppShowNativeAds', { ad_format: 'reward' })
@@ -4231,7 +4256,7 @@ async function boot() {
   S.lastSeen = Date.now();
   try { Y.sdk && Y.sdk.features.LoadingAPI && Y.sdk.features.LoadingAPI.ready(); } catch (e) { /* ignore */ }
 }
-window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS };
+window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS, showRewarded };
 window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot, drawSlime, NAMES, BGI, dicts: () => ({ NAMES, LORE, SAY, TEXT, STORY, EXP_TXT, FNAMES, FLORE, FT, FEAT_HINT, DNAME, RNAME, BNAME, PTXT, F_TXT, PUSE, SHOP_MORE, INT_TXT, TALES, L8, BUILDS: BUILDS.map(b => b.en) }) };
 boot();
 })();
