@@ -409,3 +409,5 @@ body.testv::after{content:'ТЕСТ';position:fixed;left:.3em;bottom:.3em;z-inde
 .facRow .btn{flex:none;width:auto;min-width:0;padding:.35em .9em}
 .facRow .dTxt small{display:block}
 #bookGrid{grid-template-columns:repeat(3,1fr)!important}
+.facBtn{display:none!important}
+.jarGrid .labI{background:rgba(200,235,255,.6);border:2px solid #9cc8e8}
