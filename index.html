@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#6ec6ff">
 <title>Слаймо-ферма</title>
-<link rel="stylesheet" href="style.css?v=1796412962">
-<script src="tg-config.js?v=1796412962"></script>
+<link rel="stylesheet" href="style.css?v=1796456207">
+<script src="tg-config.js?v=1796456207"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -49,6 +49,7 @@
   <div id="bottom">
     <div class="bSide bLeft">
     <button class="round big shopB" id="btnShopB" aria-label="shop"><img class="uiIco" src="assets/ui/shop.webp" alt=""><span class="vLbl" data-i18n="shopB"></span></button>
+    <button class="facBtn" id="btnFac" aria-label="family"><canvas id="facIcon"></canvas></button>
     <button class="btn buy" id="btnBuy">
       <canvas id="buyIcon"></canvas>
       <span class="buyTxt"><span data-i18n="buy"></span><span class="price"><img class="coin" src="assets/ui/coin.webp" alt=""><b id="price">0</b></span></span>
@@ -162,6 +163,7 @@
       <button class="btn ghost wideBtn" id="setSounds"></button>
       <button class="btn ghost wideBtn" id="setFx"></button>
       <button class="btn ghost wideBtn" id="setLang"></button>
+      <button class="btn green wideBtn" id="setImport" hidden>📥 Копия основного сохранения</button>
       <button class="btn blue wideBtn" id="setBook">📖 <span data-i18n="slimepedia"></span></button>
       <button class="btn blue wideBtn" id="setAch">🏆 <span data-i18n="achTitle"></span></button>
       <button class="btn green wideBtn" id="setInvite" hidden>👋 <span data-i18n="invite"></span></button>
@@ -254,6 +256,6 @@
     </div>
   </div>
 </div>
-<script src="game.js?v=1796412962"></script>
+<script src="game.js?v=1796456207"></script>
 </body>
 </html>
