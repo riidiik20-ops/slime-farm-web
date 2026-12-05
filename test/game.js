@@ -4179,6 +4179,7 @@ function renderSettings() {
   $('setFx').textContent = `✨ ${l8('fx')}: ${S.fxLow ? l8('fxLo') : l8('fxHi')}`;
   $('setLang').textContent = `🌐 ${LANG_NAME[lang] || lang}`;
   $('setImport').hidden = !TESTV;
+  $('setReset').hidden = !TESTV; resetArm = 0; $('setReset').textContent = lang === 'ru' ? '🔄 Начать с нуля' : lang === 'es' ? '🔄 Empezar de cero' : '🔄 Start from scratch';
 }
 bind('btnMenu', () => { sfx.click(); renderSettings(); showScreen('setScr'); });
 bind('setMusic', () => { S.music = !S.music; save(); renderSettings(); sfx.click(); });
@@ -4190,6 +4191,19 @@ bind('setImport', () => {
   const go = d => { if (!d || !applySave(d)) { toast(lang === 'ru' ? 'Основное сохранение не найдено' : 'Main save not found'); return; } S.intro = true; save(true); toast(lang === 'ru' ? 'Копия загружена!' : 'Copy loaded!'); setTimeout(() => location.reload(), 900); };
   if (TG.on && TG.w && TG.w.CloudStorage) TG.w.CloudStorage.getItem('save', (e, v) => { let c = null; try { c = v ? JSON.parse(v) : null; } catch (x) { /* ignore */ } go(pick([loc, c])); });
   else go(loc);
+});
+// test version only: wipe the test save (local + cloud) and start over
+let resetArm = 0;
+bind('setReset', async () => {
+  sfx.click();
+  if (!TESTV) return;
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); $('setReset').textContent = lang === 'ru' ? '⚠️ Точно? Нажми ещё раз' : lang === 'es' ? '⚠️ ¿Seguro? Pulsa otra vez' : '⚠️ Sure? Tap again'; return; }
+  S.locked = true; // no more saves from this session
+  try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+  const wait = p => Promise.race([p, new Promise(r => setTimeout(r, 2500))]);
+  try { if (TG.on && TG.w && TG.w.CloudStorage) await wait(new Promise(r => TG.w.CloudStorage.removeItem(SKEY, () => r()))); } catch (e) { /* ignore */ }
+  try { if (VK.on) await wait(VK.b.send('VKWebAppStorageSet', { key: SKEY, value: '' })); } catch (e) { /* ignore */ }
+  location.reload();
 });
 bind('setLang', () => { sfx.click(); setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]); });
 bind('setFx', () => { S.fxLow = !S.fxLow; save(); layout(); renderSettings(); sfx.click(); });
