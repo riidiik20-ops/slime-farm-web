@@ -1910,10 +1910,14 @@ function updatePen(dt) {
     if (p.land > 0) p.land -= dt;
     p.wait -= dt;
     if (p.wait > 0 || c.boing > 0) continue;
-    // tired slimes rest, but still do a lazy hop on the spot now and then
-    if (c.milk < 1) { p.fx = p.tx = p.x; p.fy = p.ty = p.y; p.hop = .001; p.wait = rand(2.5, 4.5); continue; }
     const onB = S.bonus && S.bonus.i === i, rad = onB ? 6 : wr, r = penR(c);
-    let done = false;
+    // free space around a point: distance to the nearest neighbour's edge (negative = overlapping)
+    const clr = (x, y) => { let m = 999; for (const j of live) { if (j === i) continue; const q = posOf(j), rj = r + penR(S.board[j]); m = Math.min(m, Math.hypot(q.x - x, q.y - y) - rj, Math.hypot(q.tx - x, q.ty - y) - rj); } return m; };
+    const cur = clr(p.x, p.y), squeezed = cur < -6;
+    // tired slimes rest (a lazy hop on the spot now and then) — unless someone is standing on them
+    if (c.milk < 1 && !squeezed) { p.fx = p.tx = p.x; p.fy = p.ty = p.y; p.hop = .001; p.wait = rand(2.5, 4.5); continue; }
+    let done = squeezed; // squeezed slimes skip the wander and go straight to "find room"
+    if (c.milk < 1) p.wait = rand(2.5, 4.5);
     for (let k = 0; k < 6 && !done; k++) {
       const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * rad;
       let tx = clamp(p.hx + Math.cos(a) * d, PEN.x0, PEN.x1), ty = clamp(p.hy + Math.sin(a) * d * .8, PEN.y0, PEN.y1);
@@ -1924,17 +1928,17 @@ function updatePen(dt) {
       if (clash) continue;
       p.fx = p.x; p.fy = p.y; p.tx = tx; p.ty = ty; p.hop = .001; p.dir = Math.sign(dx) || p.dir || 1; done = true;
     }
-    if (!done) {
-      // boxed in: step away from the neighbours if there is room, otherwise just bounce on the spot
-      let ax = 0, ay = 0;
-      for (const j of live) { if (j === i) continue; const q = posOf(j), dx = p.x - q.x, dy = p.y - q.y, dd = Math.hypot(dx, dy) || 1; if (dd < 120) { ax += dx / dd / dd; ay += dy / dd / dd; } }
-      const al = Math.hypot(ax, ay);
-      let tx = p.x, ty = p.y;
-      if (al > 0) { tx = clamp(p.x + ax / al * 22, PEN.x0, PEN.x1); ty = clamp(p.y + ay / al * 18, PEN.y0, PEN.y1); }
-      const clash = live.some(j => { if (j === i) return false; const q = posOf(j), rr2 = r + penR(S.board[j]) - 8; return Math.hypot(q.x - tx, q.y - ty) < rr2 || Math.hypot(q.tx - tx, q.ty - ty) < rr2; });
-      if (clash) { tx = p.x; ty = p.y; }
-      p.fx = p.x; p.fy = p.y; p.tx = tx; p.ty = ty; p.hop = .001;
-      if (tx !== p.x) { p.dir = Math.sign(tx - p.x) || p.dir || 1; p.hx = tx; p.hy = ty; }
+    if (!done || squeezed) {
+      // boxed in or squeezed: hop to whichever nearby spot has the most room; bounce on the spot only if nothing is better
+      let best = null, bc = cur + 2;
+      for (let k = 0; k < 14; k++) {
+        const a = Math.random() * TAU, d = rand(18, onB ? 20 : 40);
+        const tx = clamp(p.x + Math.cos(a) * d, PEN.x0, PEN.x1), ty = clamp(p.y + Math.sin(a) * d * .8, PEN.y0, PEN.y1), cc = clr(tx, ty);
+        if (cc > bc) { bc = cc; best = [tx, ty]; }
+      }
+      p.fx = p.x; p.fy = p.y; p.hop = .001;
+      if (best) { [p.tx, p.ty] = best; p.dir = Math.sign(best[0] - p.x) || p.dir || 1; if (!onB) { p.hx = best[0]; p.hy = best[1]; } }
+      else { p.tx = p.x; p.ty = p.y; }
     }
   }
 }
