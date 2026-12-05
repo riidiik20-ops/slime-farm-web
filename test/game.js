@@ -1242,12 +1242,13 @@ function tgRewarded(res) {
   adBusy = true;
   const noAd = () => toast(lang === 'ru' ? 'Реклама сейчас недоступна, попробуй чуть позже' : lang === 'es' ? 'Anuncio no disponible, inténtalo más tarde' : 'No ad right now, try again a bit later');
   const end = ok => { adBusy = false; setAdMute(false); res(ok); };
+  const fail = () => { adBusy = false; setAdMute(false); adFallback(res, noAd); };
   Promise.race([tgAdsLoad(), new Promise(r => setTimeout(() => r(false), 6000))]).then(ok => {
-    if (!ok || !TG.ads) { noAd(); return end(false); }
+    if (!ok || !TG.ads) return fail();
     setAdMute(true);
     TG.ads.show().then(r => end(!!(r && r.done))).catch(r => {
-      // closed early: no reward, no message; no fill / error: tell the player
-      if (!r || r.error !== false) noAd();
+      // closed early: no reward, no message; no fill / error: free bonus (limited) or a message
+      if (!r || r.error !== false) return fail();
       end(false);
     });
   });
@@ -1401,6 +1402,12 @@ function showInterstitial() {
     } catch (e) { fin(); }
   });
 }
+// v19b: when the ad network has nothing to show, the player still gets the reward — at most once per 3 minutes
+let freeAdT = -1e9;
+function adFallback(res, sayNo) {
+  if (NOW() - freeAdT >= 180000) { freeAdT = NOW(); toast(lang === 'ru' ? 'Реклама не загрузилась — держи бонус бесплатно 🎁' : lang === 'es' ? 'El anuncio no cargó: ¡bonus gratis! 🎁' : 'The ad did not load — here is the bonus for free 🎁'); return res(true); }
+  sayNo(); res(false);
+}
 function showRewarded() {
   return new Promise(res => {
     /*@TG*/ if (TG.on) return tgRewarded(res); /*@/TG*/
@@ -1408,7 +1415,7 @@ function showRewarded() {
       setAdMute(true);
       VK.b.send('VKWebAppShowNativeAds', { ad_format: 'reward' })
         .then(r => { setAdMute(false); vkPreload(); res(!!(r && r.result)); })
-        .catch(() => { setAdMute(false); vkPreload(); toast(lang === 'ru' ? 'Реклама пока недоступна' : lang === 'es' ? 'Anuncio no disponible' : 'Ad not available'); res(false); });
+        .catch(() => { setAdMute(false); vkPreload(); adFallback(res, () => toast(lang === 'ru' ? 'Реклама пока недоступна' : lang === 'es' ? 'Anuncio no disponible' : 'Ad not available')); });
       return;
     }
     if (!Y.sdk) return res(true);
