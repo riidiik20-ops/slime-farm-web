@@ -976,7 +976,7 @@ const S = {
   stars: 0, rebirths: 0, runMax: 0, runEarned: 0, bup: {},
   music: true, fxLow: false, inv: {}, soc: {}, dcnt: {}, dlv: {}, legendT: 0, featBack: null,
   ess: 0, decor: [], placed: [null, null, null, null], recipes: {}, cd: {}, fertT: 0, vigorT: 0, mg: null,
-  fsel: 0, fseen: [-1, -1, -1, -1, -1, -1, -1], essF: 0, jars: [],
+  fsel: 0, fseen: [-1, -1, -1, -1, -1, -1, -1, -1], essF: 0, jars: [],
 };
 const mk = (k, l, f) => ({ k, l: f === -1 ? l : snapG(l), f: f === undefined ? rollFac() : f === -1 ? 0 : f, t: rand(0, TICK), pop: 1, bounce: 0, blinkT: rand(1, 4), blink: 0, look: [0, .3], lookT: 0, tapT: 0, milk: MILK, milkT: 0, boing: 0, nope: 0 });
 function baseIncome() {
