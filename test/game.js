@@ -184,24 +184,27 @@ function drawAcc(ctx, r, a, tm, ex, ey, er) {
 /* ---------- v18 factions ---------- */
 // 0 Весельчаки, 1 Ворчуны, 2 Плаксы, 3 Милашки, 4 Соньки. Level 0..19 stays the economy;
 // the art changes at 6 tiers, the small number on a slime is its level.
-const NFAC = 7; // + 5 Ангелочки, 6 Бесики (rare)
-const FCOL = ['#ffc93c', '#ff4a3d', '#3fb6ff', '#ff6fb0', '#a86bff', '#f2c230', '#b03cff'];
+const NFAC = 8; // + 5 Королевские (rare egg), 6 Домовята (caught in buildings), 7 Водяные (caught fishing)
+const FCOL = ['#ffc93c', '#ff4a3d', '#3fb6ff', '#ff6fb0', '#a86bff', '#f5b82e', '#c49a6c', '#22cfa8'];
 // v18b: no levels on screen — 6 grades; internally a grade sits on one of these economy levels
 const G = [0, 3, 7, 11, 15, 19];
 const TIER = l => l >= 19 ? 5 : l >= 15 ? 4 : l >= 11 ? 3 : l >= 7 ? 2 : l >= 3 ? 1 : 0;
 const TIER_START = G;
 const snapG = l => G[TIER(l)], nextG = l => G[Math.min(5, TIER(l) + 1)], prevG = l => G[Math.max(0, TIER(l) - 1)];
 const TS = [.74, .9, 1, 1.06, 1.12, 1.18];
-const FAC_P = [18, 18, 18, 18, 18, 5, 5]; // egg chances, %
+const FAC_P = [19, 19, 19, 19, 19, 5, 0, 0]; // egg chances, %; Домовята and Водяные are never in eggs — only caught
 function rollFac() {
-  const w = FAC_P.slice(); let cb = 0; try { cb = cuteBonus() * 100; } catch (e) { /* ignore */ } w[5] += cb / 2; w[6] += cb / 2;
+  const w = FAC_P.slice(); let cb = 0; try { cb = cuteBonus() * 100; } catch (e) { /* ignore */ } w[5] += cb;
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
   for (let f = 0; f < w.length; f++) { r -= w[f]; if (r < 0) return f; }
   return 0;
 }
-const isRare = f => f >= 5;
+const isRare = f => f === 5;
+const isCatch = f => f >= 6; // only caught: 6 in buildings, 7 fishing
+// faction strength: a grade-1 baby = 1, every grade doubles (so merging never loses bonus)
+const facPow = f => S.board.reduce((a, c) => a + (c && c.k === 's' && (c.f | 0) === f ? Math.pow(2, TIER(c.l)) : 0), 0);
 const OLDF = [3, 0, 0, 0, 2, 2, 4, 4, 1, 3, 0, 2, 2, 1, 0, 4, 1, 3, 4, 0]; // old colour -> faction (save migration, decor slimes)
-const FMETA = [[[0,0,151,113,74.7,111.5],[155,0,150,114,75.2,112.7],[309,0,150,143,74.8,141.6],[463,0,150,154,74.8,153.6],[617,0,155,145,79.8,144.2],[776,0,169,154,85.0,144.6]],[[0,158,151,112,74.7,111.6],[155,158,150,116,74.8,115.1],[309,158,150,130,74.8,129.0],[463,158,150,144,74.8,143.2],[617,158,152,155,76.7,154.6],[773,158,165,157,79.7,145.8]],[[0,319,150,120,74.7,118.6],[154,319,151,132,75.2,131.5],[309,319,150,124,75.2,123.2],[463,319,150,153,74.8,151.8],[617,319,158,157,80.6,156.2],[779,319,164,177,82.1,168.8]],[[0,500,150,122,74.7,121.3],[154,500,150,121,74.8,120.1],[308,500,150,155,74.8,154.1],[462,500,150,151,74.8,150.0],[616,500,151,164,76.0,163.6],[771,500,158,161,76.7,149.4]],[[0,668,151,98,75.4,96.8],[155,668,151,105,75.3,103.6],[310,668,151,122,74.7,121.4],[465,668,151,118,75.2,116.6],[620,668,152,141,76.1,140.3],[776,668,155,112,75.8,104.6]],[[0,813,150,118,74.6,115.9],[154,813,151,114,74.7,113.1],[309,813,151,97,75.3,96.1],[464,813,150,131,74.8,130.4],[618,813,152,126,76.4,125.3],[774,813,150,142,74.8,134.8]],[[0,959,150,108,74.6,106.3],[154,959,151,106,74.7,105.4],[309,959,150,121,74.7,120.0],[463,959,150,106,74.8,105.3],[617,959,152,129,76.1,128.4],[773,959,152,125,76.8,122.9]]];
+const FMETA = [[[0,0,151,113,74.7,111.5],[155,0,150,114,75.2,112.7],[309,0,150,143,74.8,141.6],[463,0,150,154,74.8,153.6],[617,0,155,145,79.8,144.2],[776,0,169,154,85.0,144.6]],[[0,158,151,112,74.7,111.6],[155,158,150,116,74.8,115.1],[309,158,150,130,74.8,129.0],[463,158,150,144,74.8,143.2],[617,158,152,155,76.7,154.6],[773,158,165,157,79.7,145.8]],[[0,319,150,120,74.7,118.6],[154,319,151,132,75.2,131.5],[309,319,150,124,75.2,123.2],[463,319,150,153,74.8,151.8],[617,319,158,157,80.6,156.2],[779,319,164,177,82.1,168.8]],[[0,500,150,122,74.7,121.3],[154,500,150,121,74.8,120.1],[308,500,150,155,74.8,154.1],[462,500,150,151,74.8,150.0],[616,500,151,164,76.0,163.6],[771,500,158,161,76.7,149.4]],[[0,668,151,98,75.4,96.8],[155,668,151,105,75.3,103.6],[310,668,151,122,74.7,121.4],[465,668,151,118,75.2,116.6],[620,668,152,141,76.1,140.3],[776,668,155,112,75.8,104.6]],[[0,813,150,118,74.6,115.9],[154,813,151,114,74.7,113.1],[309,813,151,97,75.3,96.1],[464,813,150,131,74.8,130.4],[618,813,152,126,76.4,125.3],[774,813,150,142,74.8,134.8]],[[0,959,151,98,75.4,96.8],[155,959,151,105,75.3,103.6],[310,959,151,122,74.7,121.4],[465,959,151,118,75.2,116.6],[620,959,152,141,76.1,140.3],[776,959,155,112,75.8,104.6]],[[0,1104,150,120,74.7,118.6],[154,1104,151,132,75.2,131.5],[309,1104,150,124,75.2,123.2],[463,1104,150,153,74.8,151.8],[617,1104,158,157,80.6,156.2],[779,1104,164,177,82.1,168.8]]];
 const FSPR = { img: new Image(), ok: false, sil: null };
 FSPR.img.onload = () => {
   FSPR.ok = true;
@@ -864,24 +867,30 @@ const FAC_TXT = {
     tier: [['Хихоня', 'Смешинка', 'Хохолок', 'Тусовщик', 'Конфетти', 'Король смеха'], ['Бурчун', 'Ворчун', 'Рогач', 'Вояка', 'Огневик', 'Король гнева'], ['Слезинка', 'Капелька', 'Ушастик', 'Дождевичок', 'Ливень', 'Ледяная королева'], ['Сердечко', 'Милашка', 'Зайка', 'Бантик', 'Влюбляшка', 'Королева любви'], ['Дрёма', 'Сонька', 'Колпачок', 'Масочка', 'Сопун', 'Король снов']],
     bonus: ['+20% к доходу этих слаймов', 'Поглаживание даёт ×2 монет', 'Понемногу дают эссенцию 💜', 'Чаще выпадают редкие яйца', '+50% к их доходу, пока тебя нет'],
     lore: ['Смеются над всем подряд и подпрыгивают от радости.', 'Хмурятся и топают, но в беде всегда заступятся.', 'Плачут по любому поводу — зато их слёзки волшебные.', 'Обожают обнимашки и всем подмигивают.', 'Спят почти всегда. И даже во сне работают!'],
-    rare: ['Ангелочки', 'Бесики'], rtier: [['Пушинка', 'Облачко', 'Крылышко', 'Нимбик', 'Херувим', 'Архангел'], ['Бесёнок', 'Чертёнок', 'Рожкин', 'Хвостик', 'Пламенный', 'Князь бесиков']],
-    rbonus: ['+10% к доходу всей фермы за каждого', 'Поглаживания: шанс ×10 монет'], rlore: ['Редкие небесные гости. Где ангелочек — там удача.', 'Редкие хулиганы. Шалят, но приносят кучу монет.'], rareTag: 'РЕДКИЙ',
+    rare: ['Королевские', 'Домовята', 'Водяные'], rtier: [['Пажик', 'Придворный', 'Рыцарь', 'Герцог', 'Принц', 'Король слаймов'], ['Пылинка', 'Комочек', 'Пушок', 'Тапочек', 'Домовой', 'Хранитель очага'], ['Брызга', 'Пузырёк', 'Плавничок', 'Ракушка', 'Волна', 'Владыка вод']],
+    catchTag: ['ЛОВИТСЯ В ПОСТРОЙКАХ', 'ЛОВИТСЯ НА РЫБАЛКЕ'], catchHint: ['Загляни в постройки (мельница, амбар, дом, теплица) — иногда там прячется домовёнок. Успей нажать!', 'Иногда на рыбалке вместо рыбы клюёт водяной слайм!'],
+    dustCome: 'Ой, кто там шуршит? Лови!', dustGot: 'Поймала домовёнка! 🏠', dustRun: 'Убежал… Загляни попозже!', waterGot: 'Водяной слайм!', caughtJar: 'Загон полон — слайм в банке 🫙',
+    rbonus: ['+5% к доходу всей фермы за каждого малыша (выросшие считаются за нескольких), до +100%', 'Подарки на ферме появляются чаще (до ×2,5)', 'Уставшие слаймы отдыхают быстрее (до ×3)'], rlore: ['Гости из слаймового королевства. Любят порядок, золото и поклоны.', 'Живут по углам построек и прячутся под шкафами. В яйцах не бывают — только поймать!', 'Ныряют в пруду и щекочут поплавок. В яйцах не бывают — только поймать!'], rareTag: 'РЕДКИЙ',
     grade: n => `Слайм ${n}-й ступени`, bigFull: 'Нет места для выросшего слайма 🐾 Открой новое место (+) или убери кого-то в банку. Малыши 1-й ступени и яйца места не занимают!', jar: 'Банка', jars: 'Слаймы в банках', jarText: 'Перетащи слайма на банку внизу — он ляжет в сумку и перестанет приносить монеты. Нажми на банку, чтобы выпустить его обратно.', jarEmpty: 'Пока пусто. Перетащи слайма на банку во время перетаскивания.', release: 'Выпустить', jarIn: 'Слайм в банке 🫙', jarFull: 'Нет места в загоне!',
     lv: 'ур.', pick: 'Кого покупать?', pickText: 'Кнопка «Купить» даёт яйцо выбранной фракции. Соединять можно только слаймов одной фракции и одного уровня. Цифра на слайме — его уровень.', chosen: 'Выбрано', choose: 'Выбрать', levels: 'уровни', slime: 'Слайм', newFac: 'Новая ступень!' },
   en: { fac: ['Jolly', 'Grumpy', 'Weepy', 'Sweeties', 'Sleepy'],
     tier: [['Giggle', 'Chuckle', 'Curly', 'Partygoer', 'Confetti', 'King of Laughs'], ['Grumble', 'Grump', 'Hornlet', 'Warrior', 'Blaze', 'King of Rage'], ['Teardrop', 'Droplet', 'Floppy', 'Raincoat', 'Downpour', 'Ice Queen'], ['Heartlet', 'Sweetie', 'Bunny', 'Bow', 'Lovebug', 'Queen of Love'], ['Doze', 'Sleepy', 'Nightcap', 'Eyemask', 'Snorer', 'King of Dreams']],
     bonus: ['+20% income from these slimes', 'Petting gives ×2 coins', 'Slowly produce essence 💜', 'Rare eggs drop more often', '+50% of their income while you are away'],
     lore: ['They laugh at everything and bounce with joy.', 'They frown and stomp, but always stand up for friends.', 'They cry over anything — but their tears are magic.', 'They love hugs and wink at everyone.', 'Asleep almost all the time. And they work even in their sleep!'],
-    rare: ['Angels', 'Imps'], rtier: [['Fluff', 'Cloudlet', 'Winglet', 'Halo', 'Cherub', 'Archangel'], ['Impling', 'Imp', 'Hornling', 'Tailly', 'Hellfire', 'Imp Lord']],
-    rbonus: ['+10% to the whole farm income for each', 'Petting: chance of ×10 coins'], rlore: ['Rare heavenly guests. Where there is an angel, there is luck.', 'Rare troublemakers. Naughty, but bring loads of coins.'], rareTag: 'RARE',
+    rare: ['Royals', 'Dustlings', 'Splashies'], rtier: [['Page', 'Courtier', 'Knight', 'Duke', 'Prince', 'Slime King'], ['Dust Bunny', 'Fluffball', 'Fuzzy', 'Slipper', 'Brownie', 'Hearth Keeper'], ['Splash', 'Bubble', 'Finlet', 'Seashell', 'Wave', 'Lord of Waters']],
+    catchTag: ['CAUGHT IN BUILDINGS', 'CAUGHT FISHING'], catchHint: ['Look inside buildings (windmill, barn, house, greenhouse) — sometimes a dustling hides there. Tap it quickly!', 'Sometimes a water slime bites instead of a fish!'],
+    dustCome: 'Oh, who is rustling there? Catch it!', dustGot: 'Caught a dustling! 🏠', dustRun: 'It ran away… Come back later!', waterGot: 'Water slime!', caughtJar: 'The pen is full — the slime went into a jar 🫙',
+    rbonus: ['+5% to the whole farm income per baby (grown ones count as several), up to +100%', 'Gifts appear on the farm more often (up to ×2.5)', 'Tired slimes rest faster (up to ×3)'], rlore: ['Guests from the slime kingdom. They love order, gold and bows.', 'They live in the corners of buildings and hide under cupboards. Never in eggs — only caught!', 'They dive in the pond and tickle the float. Never in eggs — only caught!'], rareTag: 'RARE',
     grade: n => `Grade ${n} slime`, bigFull: 'No room for a grown slime 🐾 Open a new place (+) or put someone in a jar. Grade 1 babies and eggs take no room!', jar: 'Jar', jars: 'Slimes in jars', jarText: 'Drag a slime onto the jar at the bottom — it goes to the bag and stops earning coins. Tap a jar to let it out.', jarEmpty: 'Empty for now. While dragging a slime, drop it on the jar.', release: 'Let out', jarIn: 'Slime in a jar 🫙', jarFull: 'No room in the pen!',
     lv: 'lv.', pick: 'Which slimes to buy?', pickText: 'The «Buy» button gives an egg of the chosen family. Only slimes of the same family and the same level can merge. The number on a slime is its level.', chosen: 'Chosen', choose: 'Choose', levels: 'levels', slime: 'Slime', newFac: 'New stage!' },
   es: { fac: ['Alegres', 'Gruñones', 'Llorones', 'Monadas', 'Dormilones'],
     tier: [['Risita', 'Carcajada', 'Rizito', 'Fiestero', 'Confeti', 'Rey de la risa'], ['Gruñón', 'Refunfuñón', 'Cuernitos', 'Guerrero', 'Llamarada', 'Rey de la furia'], ['Lagrimita', 'Gotita', 'Orejitas', 'Impermeable', 'Aguacero', 'Reina de hielo'], ['Corazoncito', 'Monada', 'Conejita', 'Lacito', 'Enamorada', 'Reina del amor'], ['Modorra', 'Dormilón', 'Gorrito', 'Antifaz', 'Roncador', 'Rey de los sueños']],
     bonus: ['+20% de ingresos de estos slimes', 'Acariciarlos da ×2 monedas', 'Producen esencia 💜 poco a poco', 'Salen huevos raros más a menudo', '+50% de sus ingresos mientras no estás'],
     lore: ['Se ríen de todo y saltan de alegría.', 'Fruncen el ceño y patalean, pero siempre defienden a sus amigos.', 'Lloran por cualquier cosa, pero sus lágrimas son mágicas.', 'Adoran los abrazos y guiñan el ojo a todos.', 'Duermen casi siempre. ¡Y trabajan incluso dormidos!'],
-    rare: ['Ángeles', 'Diablillos'], rtier: [['Plumita', 'Nubecita', 'Alita', 'Aureola', 'Querubín', 'Arcángel'], ['Diablillo', 'Duendecillo', 'Cuernín', 'Colita', 'Infernal', 'Señor diablillo']],
-    rbonus: ['+10% a los ingresos de toda la granja por cada uno', 'Caricias: probabilidad de ×10 monedas'], rlore: ['Raros visitantes del cielo. Donde hay un ángel, hay suerte.', 'Raros traviesos. Hacen travesuras, pero traen montones de monedas.'], rareTag: 'RARO',
+    rare: ['Reales', 'Polvillos', 'Acuáticos'], rtier: [['Paje', 'Cortesano', 'Caballero', 'Duque', 'Príncipe', 'Rey slime'], ['Pelusa', 'Bolita', 'Peludito', 'Zapatilla', 'Duende', 'Guardián del hogar'], ['Salpicón', 'Burbuja', 'Aletita', 'Concha', 'Ola', 'Señor de las aguas']],
+    catchTag: ['SE ATRAPA EN EDIFICIOS', 'SE ATRAPA PESCANDO'], catchHint: ['Mira dentro de los edificios (molino, granero, casa, invernadero): a veces se esconde un polvillo. ¡Tócalo rápido!', '¡A veces pica un slime acuático en lugar de un pez!'],
+    dustCome: '¿Quién hace ruido ahí? ¡Atrápalo!', dustGot: '¡Atrapé un polvillo! 🏠', dustRun: 'Se escapó… ¡Vuelve más tarde!', waterGot: '¡Slime acuático!', caughtJar: 'El corral está lleno: el slime fue a un tarro 🫙',
+    rbonus: ['+5% a los ingresos de toda la granja por cada bebé (los crecidos cuentan como varios), hasta +100%', 'Los regalos aparecen más a menudo (hasta ×2,5)', 'Los slimes cansados descansan más rápido (hasta ×3)'], rlore: ['Visitantes del reino slime. Les encantan el orden, el oro y las reverencias.', 'Viven en los rincones de los edificios y se esconden bajo los armarios. Nunca en huevos: ¡solo se atrapan!', 'Bucean en el estanque y hacen cosquillas al flotador. Nunca en huevos: ¡solo se atrapan!'], rareTag: 'RARO',
     grade: n => `Slime de grado ${n}`, bigFull: 'No hay sitio para un slime crecido 🐾 Abre un sitio nuevo (+) o guarda a alguien en un tarro. ¡Los bebés de grado 1 y los huevos no ocupan sitio!', jar: 'Tarro', jars: 'Slimes en tarros', jarText: 'Arrastra un slime al tarro de abajo: irá a la mochila y dejará de ganar monedas. Toca un tarro para soltarlo.', jarEmpty: 'Vacío por ahora. Mientras arrastras un slime, suéltalo en el tarro.', release: 'Soltar', jarIn: 'Slime en un tarro 🫙', jarFull: '¡No hay sitio en el corral!',
     lv: 'nv.', pick: '¿Qué slimes comprar?', pickText: 'El botón «Comprar» da un huevo de la familia elegida. Solo se fusionan slimes de la misma familia y el mismo nivel. El número en el slime es su nivel.', chosen: 'Elegida', choose: 'Elegir', levels: 'niveles', slime: 'Slime', newFac: '¡Nueva etapa!' },
 };
@@ -958,7 +967,7 @@ function questAt(i) {
 const S = {
   coins: 30, board: new Array(NPHYS).fill(null), maxLvl: 0, nbuy: 0, boostT: 0, sound: true, intro: false,
   lastSeen: 0, time: 0, giftT: 8, texts: [], parts: [], shown: 30, modal: null, clouds: [],
-  restored: 0, xp: 0, plvl: 1, qi: 0, qbase: 0, stats: { merge: 0, buy: 0, tap: 0, gift: 0, wild: 0, ghost: 0, earned: 0, bug: 0, fat: 0, exp: 0, expdone: 0, mg: 0, brew: 0, drink: 0, bup: 0, rebirth: 0, fmerge: 0 }, flags: {},
+  restored: 0, xp: 0, plvl: 1, qi: 0, qbase: 0, stats: { catch: 0, merge: 0, buy: 0, tap: 0, gift: 0, wild: 0, ghost: 0, earned: 0, bug: 0, fat: 0, exp: 0, expdone: 0, mg: 0, brew: 0, drink: 0, bup: 0, rebirth: 0, fmerge: 0 }, flags: {},
   view: 'board', walkers: [], fxBuild: -1, fxT: 0, ts: 0,
   bugs: [], fat: null, tum: null, bonus: null, locked: false, bootTs: 0,
   slots: 8, ghostUntil: 0, wild: null, ghost: null, wildT: 150, ghostT: 360, flash: 0, lastC: 0,
@@ -973,7 +982,7 @@ const mk = (k, l, f) => ({ k, l: f === -1 ? l : snapG(l), f: f === undefined ? r
 function baseIncome() {
   let s = 0;
   for (const c of S.board) if (c && c.k === 's') s += INC(c.l) * (c.f === 0 ? 1.2 : 1);
-  return s * farmMult() * (1 + .1 * facCount(5));
+  return s * farmMult() * (1 + Math.min(1, .05 * facPow(5)));
 }
 const income = () => baseIncome() * (S.boostT > 0 ? 2 : 1);
 
@@ -1021,7 +1030,7 @@ function snapshot() {
     brew: S.brew, exps: S.exps, fboard: S.fboard.map(c => c ? c.l : -1), fmax: S.fmax, fnbuy: S.fnbuy,
     stars: S.stars, rebirths: S.rebirths, runMax: S.runMax, runEarned: Math.floor(S.runEarned), bup: S.bup,
     music: S.music, fxLow: S.fxLow, inv: S.inv, dcnt: S.dcnt, dlv: S.dlv, legendT: Math.floor(S.legendT || 0),
-    v: 6, advent: S.advent || {}, sid: SID, ess: S.ess, decor: S.decor, placed: S.placed, recipes: S.recipes, cd: S.cd, fertT: Math.floor(S.fertT),
+    v: 7, advent: S.advent || {}, sid: SID, ess: S.ess, decor: S.decor, placed: S.placed, recipes: S.recipes, cd: S.cd, fertT: Math.floor(S.fertT),
     slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach, soc: S.soc, langSet: S.langSet || '', fsel: S.fsel | 0, fseen: S.fseen, jars: S.jars,
   };
 }
@@ -1044,7 +1053,7 @@ function applySave(d) {
   S.lastSeen = +d.lastSeen || NOW(); S.ts = +d.ts || 0;
   S.restored = clamp(d.restored | 0, 0, BUILDS.length);
   S.xp = Math.max(0, d.xp | 0); S.plvl = Math.max(1, d.plvl | 0); S.qi = Math.max(0, d.qi | 0); S.qbase = Math.max(0, d.qbase | 0);
-  S.stats = Object.assign({ merge: 0, buy: 0, tap: 0, gift: 0, wild: 0, ghost: 0, earned: 0, bug: 0, fat: 0, exp: 0, expdone: 0, mg: 0, brew: 0, drink: 0, bup: 0, rebirth: 0, fmerge: 0 }, d.stats || {});
+  S.stats = Object.assign({ catch: 0, merge: 0, buy: 0, tap: 0, gift: 0, wild: 0, ghost: 0, earned: 0, bug: 0, fat: 0, exp: 0, expdone: 0, mg: 0, brew: 0, drink: 0, bup: 0, rebirth: 0, fmerge: 0 }, d.stats || {});
   if ((d.v || 0) < 3) {
     S.nbuy = Math.round(S.nbuy * Math.log(1.03) / Math.log(1.06));
     let need = 8;
@@ -1067,7 +1076,7 @@ function applySave(d) {
   S.bup = d.bup && typeof d.bup === 'object' ? d.bup : {};
   S.inv = d.inv && typeof d.inv === 'object' ? d.inv : {};
   S.soc = d.soc && typeof d.soc === 'object' ? d.soc : {};
-  S.fseen = [0, 1, 2, 3, 4, 5, 6].map(i => Array.isArray(d.fseen) && typeof d.fseen[i] === 'number' ? clamp(d.fseen[i] | 0, -1, MAX) : -1);
+  S.fseen = [0, 1, 2, 3, 4, 5, 6, 7].map(i => Array.isArray(d.fseen) && typeof d.fseen[i] === 'number' ? clamp(d.fseen[i] | 0, -1, MAX) : -1);
   S.jars = Array.isArray(d.jars) ? d.jars.filter(j => Array.isArray(j)).slice(0, 300).map(j => [snapG(clamp(j[0] | 0, 0, MAX)), clamp(j[1] | 0, 0, NFAC - 1)]) : [];
   for (const c of S.board) if (c && c.k === 's') S.fseen[c.f] = Math.max(S.fseen[c.f], c.l);
   for (const e of S.exps) if (e) S.fseen[e.f] = Math.max(S.fseen[e.f], e.l);
@@ -1082,7 +1091,17 @@ function applySave(d) {
   S.fertT = +d.fertT || 0;
   S.flags = d.flags && typeof d.flags === 'object' ? d.flags : {};
   if ((d.v || 0) < 6) migrateEco(d);
+  if ((d.v || 0) < 7) migrateRoyal();
   return true;
+}
+// v19: angels (5) and imps (6) became one royal family (5); 6 and 7 are now caught-only families
+function migrateRoyal() {
+  const r = f => (f | 0) === 6 ? 5 : f;
+  for (const c of S.board) if (c && (c.f | 0) === 6) c.f = 5;
+  for (const j of S.jars) j[1] = r(j[1]);
+  for (const e of S.exps) if (e) e.f = r(e.f);
+  S.fseen[5] = Math.max(S.fseen[5], S.fseen[6]); S.fseen[6] = -1; S.fseen[7] = -1;
+  for (const c of S.board) if (c && c.k === 's') S.fseen[c.f | 0] = Math.max(S.fseen[c.f | 0], c.l);
 }
 // v18: saves from the old economy (income 2.3^level, eggs priced by level) -> rescale money to the new curve
 function migrateEco(d) {
@@ -1460,8 +1479,9 @@ function facSfx(f, l, vol = .6) {
     case 2: [0, 1, 2].forEach(i => tone((1250 - i * 180) * k * j, (520 - i * 60) * k, .075, 'sine', v * (1 - i * .2), i * .085)); break; // weepy: drip-drip-drip
     case 3: tone(1568 * k * j, 1760 * k * j, .12, 'sine', v); tone(2093 * k * j, 2093 * k * j, .22, 'sine', v * .6, .07); break; // sweeties: sparkle
     case 4: tone(430 * k, 210 * k, .45, 'sine', v * .8); tone(330 * k, 170 * k, .4, 'triangle', v * .4, .08); break; // sleepy: yawn
-    case 5: [1046, 1318, 1568].forEach((h, i) => tone(h * k, h * k, .7, 'sine', v * .55, i * .03)); break; // angels: bells
-    case 6: tone(330 * k, 330 * k, .09, 'square', v * .5); tone(466 * k, 466 * k, .09, 'square', v * .5, .1); tone(620 * k, 400 * k, .12, 'square', v * .4, .21); break; // imps: hehe
+    case 5: [392, 523, 659, 784].forEach((h, i) => tone(h * k, h * k * 1.01, i === 3 ? .32 : .1, 'square', v * .4, i * .09)); break; // royals: fanfare
+    case 6: [0, 1].forEach(i => tone((900 - i * 250) * k * j, (300 - i * 80) * k, .09, 'triangle', v * .5, i * .07)); thump(180, .08, v * .6); break; // dustlings: puff-puff
+    case 7: [0, 1, 2].forEach(i => tone((300 + i * 160) * k * j, (900 + i * 250) * k * j, .06, 'sine', v * .8, i * .06)); break; // splashies: bloop-bloop
   }
 }
 const sfx = {
@@ -2132,7 +2152,7 @@ function tapSlime(i) {
   const [x, y] = cellXY(i);
   if (c.milk < 1 && !onBonus(i, 'tap')) { c.nope = .5; sfx.nope(); if (!S.flags.tiredHint) { S.flags.tiredHint = 1; toast(t('tiredHint')); } return; }
   if (S.vigorT <= 0 && !onBonus(i, 'tap')) { c.milk--; c.milkT = 0; } c.boing = .28; c.bounce = 1;
-  const crit = facCount(6) > 0 && Math.random() < Math.min(.4, .08 * facCount(6));
+  const crit = false; // v19: imps were replaced by the royal family
   const g = INC(c.l) * 3 * farmMult() * (S.boostT > 0 ? 2 : 1) * (c.f === 1 ? 2 : 1) * (crit ? 10 : 1);
   if (crit) floatText(x, y - 58, '😈 ×10!', { coin: false, c: FCOL[6], size: 17 });
   S.coins += g; stat('tap');
@@ -2169,7 +2189,7 @@ function slimeInfo(tr, f) {
 function renderBook() {
   const g = $('bookGrid'); g.innerHTML = '';
   for (let f = 0; f < NFAC; f++) {
-    const hd = document.createElement('div'); hd.className = 'bookHead'; hd.style.color = f === 5 ? '#3a9ad8' : FCOL[f]; hd.textContent = `${isRare(f) ? '✨ ' + fxt('rareTag') + ' · ' : ''}${facName(f)} · ${fbon(f)}`; g.appendChild(hd);
+    const hd = document.createElement('div'); hd.className = 'bookHead'; hd.style.color = f === 5 ? '#c08a00' : f === 6 ? '#9a7048' : f === 7 ? '#139c80' : FCOL[f]; hd.textContent = `${isRare(f) ? '✨ ' + fxt('rareTag') + ' · ' : isCatch(f) ? '🎯 ' + fxt('catchTag')[f - 6] + ' · ' : ''}${facName(f)} · ${fbon(f)}`; if (isCatch(f)) { const hp = document.createElement('p'); hp.className = 'small bookHint'; hp.textContent = fxt('catchHint')[f - 6]; g.appendChild(hd); g.appendChild(hp); } else g.appendChild(hd);
     for (let tr = 0; tr < 6; tr++) {
       const l = TIER_START[tr], open = S.fseen[f] >= l;
       const d = document.createElement('div'); d.className = 'bcard';
@@ -3670,7 +3690,7 @@ function endGame() {
   const inc = Math.max(5, baseIncome());
   let coins, ess, line;
   if (g.type === 'mill' || g.type === 'splash') { const sc = Math.max(0, g.score); coins = Math.round(inc * sc * 1.5); ess = 1 + Math.floor(sc / 4); line = `${ft('caught')}: ${g.n} · ${ft('score')}: ${sc}`; }
-  else { coins = Math.round(g.loot.coins); ess = g.loot.ess; line = `${ft('caught')}: ${g.caught}/5${g.loot.seeds ? ` · 🌱×${g.loot.seeds}` : ''}`; }
+  else { coins = Math.round(g.loot.coins); ess = g.loot.ess; line = `${ft('caught')}: ${g.caught}/5${g.loot.seeds ? ` · 🌱×${g.loot.seeds}` : ''}${g.water ? ` · 💧×${g.water}` : ''}`; for (let k = 0; k < (g.water || 0); k++) addCaught(7); }
   S.coins += coins; addEss(ess); addXP(15); stat('mg');
   for (let k = 0; k < (g.loot && g.loot.seeds || 0); k++) pullDecor();
   sfx.fanfare(); save();
@@ -3724,7 +3744,8 @@ function mgTap(x, y) {
       if (ok) {
         g.caught++;
         const r = Math.random();
-        if (r < .08) { g.loot.ess += 20; g.msg = '🐠 +20 💜'; }
+        if (Math.random() < (S.fseen[7] < 0 && !g.water ? .35 : .12)) { g.water = (g.water || 0) + 1; g.msg = '💧 ' + fxt('waterGot'); facSfx(7, 0, .9); }
+        else if (r < .08) { g.loot.ess += 20; g.msg = '🐠 +20 💜'; }
         else if (r < .2) { g.loot.seeds++; g.msg = '🌱 ' + (lang === 'ru' ? 'Семечко!' : lang === 'es' ? '¡Semilla!' : 'Seed!'); }
         else if (r < .6) { const n = 2 + Math.floor(Math.random() * 5); g.loot.ess += n; g.msg = `🐟 +${n} 💜`; }
         else { const c = Math.max(50, baseIncome() * 120); g.loot.coins += c; g.msg = `👢 +${fmt(c)}`; }
@@ -3898,6 +3919,35 @@ function intSay(text, emo) {
   $('intMila').src = im && im.complete && im.naturalWidth ? im.src : 'assets/mila.webp';
   const b = $('intBubble'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }
+// v19: caught-only families — a caught slime always comes as a grade-1 baby (babies don't use paid places)
+function addCaught(f) {
+  const fr = freeCells(0);
+  if (fr.length) { const i = fr[0]; S.board[i] = mk('s', 0, f); S.board[i].pop = 1; S.board[i].happy = 1; }
+  else { S.jars.push([0, f]); toast(fxt('caughtJar')); }
+  stat('catch'); seeSlime(0, f); uiCache = {}; save();
+}
+let dustTm = null;
+function dustPeek(id) {
+  clearTimeout(dustTm);
+  const first = S.fseen[6] < 0; // the first visit always shows one, so players learn about it
+  if (!S.intro || NOW() < (S.cd.dust || 0) || (!first && Math.random() > .45)) return;
+  dustTm = setTimeout(() => {
+    if (S.inside !== id || !$('intScr').classList.contains('show') || $('dustSl')) return;
+    const b = document.createElement('button'); b.id = 'dustSl'; b.className = 'dustSl';
+    b.style.left = rand(16, 80) + '%'; b.style.top = rand(32, 58) + '%';
+    b.innerHTML = '<canvas></canvas>'; $('intSpots').appendChild(b);
+    requestAnimationFrame(() => iconCanvas(b.querySelector('canvas'), 0, { f: 6 }));
+    S.cd.dust = NOW() + rand(5, 9) * 60000; save();
+    intSay(fxt('dustCome'), 'surprised'); facSfx(6, 0, .8);
+    let gone = false;
+    b.addEventListener('click', e => {
+      e.stopPropagation(); unlockAudio(); if (gone) return; gone = true; clearTimeout(dustTm);
+      b.classList.add('got'); haptic('medium'); sfx.fanfare(); intSay(fxt('dustGot'), 'happy');
+      setTimeout(() => { b.remove(); addCaught(6); }, 450);
+    });
+    dustTm = setTimeout(() => { if (gone) return; gone = true; b.classList.add('run'); sfx.nope(); intSay(fxt('dustRun'), 'thinking'); setTimeout(() => b.remove(), 600); }, first ? 6000 : 3200);
+  }, rand(1200, 3200));
+}
 function openInterior(id, quiet) {
   const I = INT[id]; S.inside = id;
   $('intImg').src = `assets/${I.img}.webp`;
@@ -3914,6 +3964,7 @@ function openInterior(id, quiet) {
   }
   if (!quiet) intSay(it().hello[id], id === 'room' ? 'thinking' : 'happy');
   showScreen('intScr');
+  dustPeek(id);
 }
 function intAct(id, act) {
   sfx.click();
@@ -4224,7 +4275,7 @@ function update(dt) {
     });
     S.giftT -= dt;
     if (S.giftT <= 0) {
-      S.giftT = rand(50, 70) / (1 + decorBoost('gift'));
+      S.giftT = rand(50, 70) / (1 + decorBoost('gift') + Math.min(1.5, .1 * facPow(6)));
       const f = freeCells(snapG(Math.max(0, buyLvl() - 2))), boxes = S.board.filter(c => c && c.k === 'b').length;
       if (f.length && boxes < 2) {
         const i = f[Math.floor(Math.random() * f.length)];
@@ -4239,7 +4290,7 @@ function update(dt) {
     if (c.k === 'e') { c.hatch += dt; if (c.hatch >= EGG_T) { hatchEgg(S.board.indexOf(c)); continue; } }
     if (c.boing > 0) c.boing -= dt;
     if (c.nope > 0) c.nope -= dt;
-    if (c.k === 's' && c.milk < MILK) { c.milkT += dt * (1 + decorBoost('milk')); if (c.milkT >= MILK_REFILL) { c.milkT = 0; c.milk++; } }
+    if (c.k === 's' && c.milk < MILK) { c.milkT += dt * (1 + decorBoost('milk') + Math.min(2, .1 * facPow(7))); if (c.milkT >= MILK_REFILL) { c.milkT = 0; c.milk++; } }
     c.bounce = Math.max(0, c.bounce - dt * 2.5);
     if (c.happy) c.happy = Math.max(0, c.happy - dt);
     if (c.tapT > 0) c.tapT -= dt;
@@ -4524,6 +4575,6 @@ async function boot() {
   try { Y.sdk && Y.sdk.features.LoadingAPI && Y.sdk.features.LoadingAPI.ready(); } catch (e) { /* ignore */ }
 }
 window.__farm = { S, buy, mergeInto, fmt, INC, PRICE, setView, say, BUILDS, showRewarded, posOf, JAR, openBag };
-window.__test = { showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot, drawSlime, NAMES, BGI, dicts: () => ({ NAMES, LORE, SAY, TEXT, STORY, EXP_TXT, FNAMES, FLORE, FT, FEAT_HINT, DNAME, RNAME, BNAME, PTXT, F_TXT, PUSE, SHOP_MORE, INT_TXT, TALES, L8, BUILDS: BUILDS.map(b => b.en) }) };
+window.__test = { openInterior, addCaught, facPow, endGame, renderBook, showLevelUp, openLab, openRecipes, openBag, openGreenhouse, openShop, startGame, penXY, posOf, openSlot, drawSlime, NAMES, BGI, dicts: () => ({ NAMES, LORE, SAY, TEXT, STORY, EXP_TXT, FNAMES, FLORE, FT, FEAT_HINT, DNAME, RNAME, BNAME, PTXT, F_TXT, PUSE, SHOP_MORE, INT_TXT, TALES, L8, BUILDS: BUILDS.map(b => b.en) }) };
 boot();
 })();
