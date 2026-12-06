@@ -1250,13 +1250,15 @@ function tgRewarded(res) {
   adBusy = true;
   const noAd = () => toast(lang === 'ru' ? 'Реклама сейчас недоступна, попробуй чуть позже' : lang === 'es' ? 'Anuncio no disponible, inténtalo más tarde' : 'No ad right now, try again a bit later');
   const end = ok => { adBusy = false; setAdMute(false); res(ok); };
-  const fail = () => { adBusy = false; setAdMute(false); adFallback(res, noAd); };
+  // test build only: show the exact reason from Adsgram, to tell "no ads to show" from a loading error
+  const why = m => { if (TESTV) setTimeout(() => toast('🔧 Adsgram: ' + m), 2600); };
+  const fail = m => { adBusy = false; setAdMute(false); why(m); adFallback(res, noAd); };
   Promise.race([tgAdsLoad(), new Promise(r => setTimeout(() => r(false), 6000))]).then(ok => {
-    if (!ok || !TG.ads) return fail();
+    if (!ok || !TG.ads) return fail(!window.Adsgram ? 'скрипт рекламы не загрузился (сеть/блокировщик)' : 'init не удался, блок ' + TG.cfg.adsgramBlock);
     setAdMute(true);
-    TG.ads.show().then(r => end(!!(r && r.done))).catch(r => {
+    TG.ads.show().then(r => { if (!(r && r.done)) why('закрыто досрочно'); end(!!(r && r.done)); }).catch(r => {
       // closed early: no reward, no message; no fill / error: free bonus (limited) or a message
-      if (!r || r.error !== false) return fail();
+      if (!r || r.error !== false) return fail(r ? [r.state, r.description].filter(Boolean).join(' · ') || JSON.stringify(r) : 'пустой ответ');
       end(false);
     });
   });
