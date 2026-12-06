@@ -421,3 +421,8 @@ body.testv::after{content:'ТЕСТ';position:fixed;left:.3em;bottom:.3em;z-inde
 @keyframes dustGot{to{transform:translate(-50%,-90%) scale(1.5);opacity:0}}
 @keyframes dustRun{to{transform:translate(160%,-40%) scale(.5);opacity:0}}
 .bookHint{grid-column:1/-1;margin:-.2em 0 .4em;text-align:center}
+/* v19c: compact invite icon, away from Buy button */
+#btnInviteSide.inviteBtn{top:10.1em;bottom:auto;left:5.6em;width:2.5em;height:2.5em;min-width:0;padding:0;border-radius:50%;font-size:1em;display:flex;align-items:center;justify-content:center;line-height:1}
+#btnInviteSide.inviteBtn[hidden]{display:none}
+#btnInviteSide.inviteBtn span{display:none}
+#stage.wide #btnInviteSide.inviteBtn{top:10.8em;left:7.6em}

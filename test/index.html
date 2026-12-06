@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#6ec6ff">
 <title>Слаймо-ферма</title>
-<link rel="stylesheet" href="style.css?v=1796465923">
-<script src="tg-config.js?v=1796465923"></script>
+<link rel="stylesheet" href="style.css?v=1796558121">
+<script src="tg-config.js?v=1796558121"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
     <span class="qReward" id="qReward"></span>
   </button>
 
-  <button id="btnInviteSide" class="pillBtn inviteBtn" hidden>👋 <span data-i18n="invite"></span></button>
+  <button id="btnInviteSide" class="pillBtn inviteBtn" aria-label="Invite" hidden>👋 <span data-i18n="invite"></span></button>
   <button id="btnRebirth" class="pillBtn star" hidden>🌟 <span data-i18n="rbTitle"></span></button>
   <button id="btnForest" class="pillBtn forestBtn" hidden>🌲 <span data-i18n="forestBtn"></span></button>
   <button id="btnUpg" class="pillBtn" hidden>🔨 <span data-i18n="upTitle"></span></button>
@@ -163,7 +163,7 @@
       <button class="btn ghost wideBtn" id="setSounds"></button>
       <button class="btn ghost wideBtn" id="setFx"></button>
       <button class="btn ghost wideBtn" id="setLang"></button>
-      <button class="btn green wideBtn" id="setImport" hidden>📥 Копия основного сохранения</button>
+      <button class="btn green wideBtn" id="setImport" hidden></button>
       <button class="btn ghost wideBtn" id="setReset" hidden>🔄 Начать с нуля</button>
       <button class="btn blue wideBtn" id="setBook">📖 <span data-i18n="slimepedia"></span></button>
       <button class="btn blue wideBtn" id="setAch">🏆 <span data-i18n="achTitle"></span></button>
@@ -181,7 +181,7 @@
     <div id="intSpots"></div>
     <div class="intBottom">
       <img id="intMila" class="intMila" src="assets/mila.webp" alt="">
-      <div class="bubble" id="intBubble"><b class="who">Мила</b><p id="intText"></p></div>
+      <div class="bubble" id="intBubble"><b class="who" id="intWho">Mila</b><p id="intText"></p></div>
     </div>
     <button class="btn ghost intBack" id="btnIntBack">🏡 <span data-i18n="toFarmBtn"></span></button>
   </div>
@@ -257,6 +257,6 @@
     </div>
   </div>
 </div>
-<script src="game.js?v=1796465923"></script>
+<script src="game.js?v=1796558121"></script>
 </body>
 </html>
