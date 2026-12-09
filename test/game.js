@@ -1622,7 +1622,7 @@ function queueModal(fn) { if (S.modal || dlg.on) modalQ.push(fn); else fn(); }
 let toastTimer = 0;
 function toast(m) {
   const el = $('toast'); el.textContent = m; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), Math.min(5000, 1600 + Math.max(0, String(m).length - 30) * 45)); // long tips stay longer to be read
 }
 function layout() {
   const cs = getComputedStyle(safeProbe);

@@ -426,3 +426,6 @@ body.testv::after{content:'ТЕСТ';position:fixed;left:.3em;bottom:.3em;z-inde
 #btnInviteSide.inviteBtn[hidden]{display:none}
 #btnInviteSide.inviteBtn span{display:none}
 #stage.wide #btnInviteSide.inviteBtn{top:10.8em;left:7.6em}
+/* v19d: long tips wrap instead of running off the screen */
+#toast{white-space:normal;width:max-content;max-width:min(92%,26em);text-align:center;line-height:1.25;box-sizing:border-box}
+#stage.wide #toast{max-width:calc(var(--col) * .92)}
