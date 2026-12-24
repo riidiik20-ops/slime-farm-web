@@ -189,15 +189,15 @@ function drawAcc(ctx, r, a, tm, ex, ey, er) {
 /* ---------- v18 factions ---------- */
 // 0 Весельчаки, 1 Ворчуны, 2 Плаксы, 3 Милашки, 4 Соньки. Level 0..19 stays the economy;
 // the art changes at 6 tiers, the small number on a slime is its level.
-const NFAC = 8; // + 5 Королевские (rare egg), 6 Домовята (caught in buildings), 7 Водяные (caught fishing)
-const FCOL = ['#ffc93c', '#ff4a3d', '#3fb6ff', '#ff6fb0', '#a86bff', '#f5b82e', '#c49a6c', '#22cfa8'];
+const NFAC = 11; // + 5 Королевские (rare egg), 6 Домовята (caught in buildings), 7 Водяные (caught fishing), 8 Ледяные, 9 Песчаные, 10 Сладкие (caught on the farm map: Winter valley, Desert, Candy land)
+const FCOL = ['#ffc93c', '#ff4a3d', '#3fb6ff', '#ff6fb0', '#a86bff', '#f5b82e', '#c49a6c', '#22cfa8', '#6cc4f5', '#dba638', '#ff7ab5'];
 // v18b: no levels on screen — 6 grades; internally a grade sits on one of these economy levels
 const G = [0, 3, 7, 11, 15, 19];
 const TIER = l => l >= 19 ? 5 : l >= 15 ? 4 : l >= 11 ? 3 : l >= 7 ? 2 : l >= 3 ? 1 : 0;
 const TIER_START = G;
 const snapG = l => G[TIER(l)], nextG = l => G[Math.min(5, TIER(l) + 1)], prevG = l => G[Math.max(0, TIER(l) - 1)];
 const TS = [.74, .9, 1, 1.06, 1.12, 1.18];
-const FAC_P = [19, 19, 19, 19, 19, 5, 0, 0]; // egg chances, %; Домовята and Водяные are never in eggs — only caught
+const FAC_P = [19, 19, 19, 19, 19, 5, 0, 0, 0, 0, 0]; // egg chances, %; Домовята and Водяные are never in eggs — only caught
 function rollFac() {
   const w = FAC_P.slice(); let cb = 0; try { cb = cuteBonus() * 100; } catch (e) { /* ignore */ } w[5] += cb;
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
@@ -209,7 +209,7 @@ const isCatch = f => f >= 6; // only caught: 6 in buildings, 7 fishing
 // faction strength: a grade-1 baby = 1, every grade doubles (so merging never loses bonus)
 const facPow = f => S.board.reduce((a, c) => a + (c && c.k === 's' && (c.f | 0) === f ? Math.pow(2, TIER(c.l)) : 0), 0);
 const OLDF = [3, 0, 0, 0, 2, 2, 4, 4, 1, 3, 0, 2, 2, 1, 0, 4, 1, 3, 4, 0]; // old colour -> faction (save migration, decor slimes)
-const FMETA = [[[0,0,151,113,74.7,111.5],[155,0,150,114,75.2,112.7],[309,0,150,143,74.8,141.6],[463,0,150,154,74.8,153.6],[617,0,155,145,79.8,144.2],[776,0,169,154,85.0,144.6]],[[0,158,151,112,74.7,111.6],[155,158,150,116,74.8,115.1],[309,158,150,130,74.8,129.0],[463,158,150,144,74.8,143.2],[617,158,152,155,76.7,154.6],[773,158,165,157,79.7,145.8]],[[0,319,150,120,74.7,118.6],[154,319,151,132,75.2,131.5],[309,319,150,124,75.2,123.2],[463,319,150,153,74.8,151.8],[617,319,158,157,80.6,156.2],[779,319,164,177,82.1,168.8]],[[0,500,150,122,74.7,121.3],[154,500,150,121,74.8,120.1],[308,500,150,155,74.8,154.1],[462,500,150,151,74.8,150.0],[616,500,151,164,76.0,163.6],[771,500,158,161,76.7,149.4]],[[0,668,151,98,75.4,96.8],[155,668,151,105,75.3,103.6],[310,668,151,122,74.7,121.4],[465,668,151,118,75.2,116.6],[620,668,152,141,76.1,140.3],[776,668,155,112,75.8,104.6]],[[0,813,150,119,74.5,117.6],[154,813,151,157,74.6,155.2],[309,813,154,169,75.3,167.5],[467,813,150,198,74.7,196.2],[621,813,150,189,75.2,187.2],[775,813,150,164,74.9,162.7]],[[0,1015,151,149,75.4,146.6],[155,1015,150,151,74.6,150.0],[309,1015,151,167,74.7,166.0],[464,1015,151,182,75.3,181.0],[619,1015,155,179,75.7,177.4],[778,1015,150,172,74.8,171.5]],[[0,1201,150,144,74.5,143.3],[154,1201,151,144,75.4,143.3],[309,1201,151,164,74.7,163.1],[464,1201,151,166,74.7,165.8],[619,1201,150,163,74.8,162.4],[773,1201,151,154,75.2,154.1]]];
+const FMETA = [[[0,0,151,113,74.7,111.5],[155,0,150,114,75.2,112.7],[309,0,150,143,74.8,141.6],[463,0,150,154,74.8,153.6],[617,0,155,145,79.8,144.2],[776,0,169,154,85.0,144.6]],[[0,158,151,112,74.7,111.6],[155,158,150,116,74.8,115.1],[309,158,150,130,74.8,129.0],[463,158,150,144,74.8,143.2],[617,158,152,155,76.7,154.6],[773,158,165,157,79.7,145.8]],[[0,319,150,120,74.7,118.6],[154,319,151,132,75.2,131.5],[309,319,150,124,75.2,123.2],[463,319,150,153,74.8,151.8],[617,319,158,157,80.6,156.2],[779,319,164,177,82.1,168.8]],[[0,500,150,122,74.7,121.3],[154,500,150,121,74.8,120.1],[308,500,150,155,74.8,154.1],[462,500,150,151,74.8,150.0],[616,500,151,164,76.0,163.6],[771,500,158,161,76.7,149.4]],[[0,668,151,98,75.4,96.8],[155,668,151,105,75.3,103.6],[310,668,151,122,74.7,121.4],[465,668,151,118,75.2,116.6],[620,668,152,141,76.1,140.3],[776,668,155,112,75.8,104.6]],[[0,813,150,119,74.5,117.6],[154,813,151,157,74.6,155.2],[309,813,154,169,75.3,167.5],[467,813,150,198,74.7,196.2],[621,813,150,189,75.2,187.2],[775,813,150,164,74.9,162.7]],[[0,1015,151,149,75.4,146.6],[155,1015,150,151,74.6,150.0],[309,1015,151,167,74.7,166.0],[464,1015,151,182,75.3,181.0],[619,1015,155,179,75.7,177.4],[778,1015,150,172,74.8,171.5]],[[0,1201,150,144,74.5,143.3],[154,1201,151,144,75.4,143.3],[309,1201,151,164,74.7,163.1],[464,1201,151,166,74.7,165.8],[619,1201,150,163,74.8,162.4],[773,1201,151,154,75.2,154.1]],[[0,1375,147,139,73.8,132.5],[151,1375,146,163,72.9,159.8],[301,1375,145,180,73.3,176.9],[450,1375,143,190,68.5,183.6],[597,1375,142,190,69.9,181.3],[743,1375,172,190,82.5,175.1]],[[0,1569,150,126,73.5,119.6],[154,1569,147,126,72.9,120.6],[305,1569,148,155,73.5,150.0],[457,1569,145,174,72.7,171.1],[606,1569,168,190,84.8,181.7],[778,1569,166,190,77.3,171.3]],[[0,1763,148,129,73.8,122.4],[152,1763,146,129,73.4,124.5],[302,1763,141,190,70.6,185.4],[447,1763,146,137,73.1,130.9],[597,1763,138,190,76.5,185.7],[739,1763,154,188,74.6,182.8]]];
 const FSPR = { img: new Image(), ok: false, sil: null };
 FSPR.img.onload = () => {
   FSPR.ok = true;
@@ -219,7 +219,7 @@ FSPR.img.onload = () => {
     FSPR.sil = c;
   } catch (e) { /* ignore */ }
 };
-FSPR.img.src = 'assets/factions.webp';
+FSPR.img.src = 'assets/factions.webp?v=20'; // bump together with FMETA: an old cached sheet has no new families
 function drawFSprite(ctx, f, l, r, o) {
   const m = (FMETA[f] || FMETA[0])[TIER(l)], k = 2.2 * r * TS[TIER(l)] / 150, sq = o.squash || 0;
   const src = o.silhouette ? (FSPR.sil || FSPR.img) : FSPR.img;
@@ -872,30 +872,30 @@ const FAC_TXT = {
     tier: [['Хихоня', 'Смешинка', 'Хохолок', 'Тусовщик', 'Конфетти', 'Король смеха'], ['Бурчун', 'Ворчун', 'Рогач', 'Вояка', 'Огневик', 'Король гнева'], ['Слезинка', 'Капелька', 'Ушастик', 'Дождевичок', 'Ливень', 'Ледяная королева'], ['Сердечко', 'Милашка', 'Зайка', 'Бантик', 'Влюбляшка', 'Королева любви'], ['Дрёма', 'Сонька', 'Колпачок', 'Масочка', 'Сопун', 'Король снов']],
     bonus: ['+20% к доходу этих слаймов', 'Поглаживание даёт ×2 монет', 'Понемногу дают эссенцию 💜', 'Чаще выпадают редкие яйца', '+50% к их доходу, пока тебя нет'],
     lore: ['Смеются над всем подряд и подпрыгивают от радости.', 'Хмурятся и топают, но в беде всегда заступятся.', 'Плачут по любому поводу — зато их слёзки волшебные.', 'Обожают обнимашки и всем подмигивают.', 'Спят почти всегда. И даже во сне работают!'],
-    rare: ['Королевские', 'Домовята', 'Водяные'], rtier: [['Пажик', 'Придворный', 'Рыцарь', 'Герцог', 'Принц', 'Король слаймов'], ['Пылинка', 'Комочек', 'Пушок', 'Тапочек', 'Домовой', 'Хранитель очага'], ['Брызга', 'Пузырёк', 'Плавничок', 'Ракушка', 'Волна', 'Владыка вод']],
-    catchTag: ['ЛОВИТСЯ В ПОСТРОЙКАХ', 'ЛОВИТСЯ НА РЫБАЛКЕ'], catchHint: ['Загляни в постройки (мельница, амбар, дом, теплица) — иногда там прячется домовёнок. Успей нажать!', 'Иногда на рыбалке вместо рыбы клюёт водяной слайм!'],
+    rare: ['Королевские', 'Домовята', 'Водяные', 'Ледяные', 'Песчаные', 'Сладкие'], rtier: [['Пажик', 'Придворный', 'Рыцарь', 'Герцог', 'Принц', 'Король слаймов'], ['Пылинка', 'Комочек', 'Пушок', 'Тапочек', 'Домовой', 'Хранитель очага'], ['Брызга', 'Пузырёк', 'Плавничок', 'Ракушка', 'Волна', 'Владыка вод'], ['Льдинка', 'Снежок', 'Сосулька', 'Морозко', 'Вьюга', 'Снежная королева'], ['Песчинка', 'Золотинка', 'Цветочек', 'Путешественник', 'Солнцеликий', 'Фараон'], ['Желейка', 'Сахаринка', 'Вишенка', 'Шоколадка', 'Леденец', 'Королева сладостей']],
+    catchTag: ['ЛОВИТСЯ В ПОСТРОЙКАХ', 'ЛОВИТСЯ НА РЫБАЛКЕ', 'ЛОВИТСЯ В ЗИМНЕЙ ДОЛИНЕ', 'ЛОВИТСЯ В ПУСТЫНЕ', 'ЛОВИТСЯ В КОНФЕТНОМ КРАЮ'], catchHint: ['Загляни в постройки (мельница, амбар, дом, теплица) — иногда там прячется домовёнок. Успей нажать!', 'Иногда на рыбалке вместо рыбы клюёт водяной слайм!', 'Открой ферму, пролистай карту влево до Зимней долины и следи за замёрзшим прудом.', 'Открой ферму, пролистай карту вправо до Пустыни и следи за песком.', 'Открой ферму, пролистай карту вправо до Конфетного края и смотри в небо.'],
     dustCome: 'Ой, кто там шуршит? Лови!', dustGot: 'Поймала домовёнка! 🏠', dustRun: 'Убежал… Загляни попозже!', waterGot: 'Водяной слайм!', caughtJar: 'Загон полон — слайм в банке 🫙',
-    rbonus: ['+5% к доходу всей фермы за каждого малыша (выросшие считаются за нескольких), до +100%', 'Подарки на ферме появляются чаще (до ×2,5)', 'Уставшие слаймы отдыхают быстрее (до ×3)'], rlore: ['Гости из слаймового королевства. Любят порядок, золото и поклоны.', 'Живут по углам построек и прячутся под шкафами. В яйцах не бывают — только поймать!', 'Ныряют в пруду и щекочут поплавок. В яйцах не бывают — только поймать!'], rareTag: 'РЕДКИЙ',
+    rbonus: ['+5% к доходу всей фермы за каждого малыша (выросшие считаются за нескольких), до +100%', 'Подарки на ферме появляются чаще (до ×2,5)', 'Уставшие слаймы отдыхают быстрее (до ×3)', 'Яйца стоят дешевле (до −30%)', 'Доход без тебя копится дольше (до 8 часов вместо 4)', 'Поглаживание даёт больше монет (до ×2)'], rlore: ['Гости из слаймового королевства. Любят порядок, золото и поклоны.', 'Живут по углам построек и прячутся под шкафами. В яйцах не бывают — только поймать!', 'Ныряют в пруду и щекочут поплавок. В яйцах не бывают — только поймать!', 'Катаются по замёрзшему пруду и никогда не мёрзнут. В яйцах не бывают — только поймать!', 'Греются на солнышке и играют в прятки в песке. В яйцах не бывают — только поймать!', 'Пахнут клубникой и ванилью, обожают летать. В яйцах не бывают — только поймать!'], rareTag: 'РЕДКИЙ',
     grade: n => `Слайм ${n}-й ступени`, bigFull: 'Нет места для выросшего слайма 🐾 Открой новое место (+) или убери кого-то в банку. Малыши 1-й ступени и яйца места не занимают!', jar: 'Банка', jars: 'Слаймы в банках', jarText: 'Перетащи слайма на банку внизу — он ляжет в сумку и перестанет приносить монеты. Нажми на банку, чтобы выпустить его обратно.', jarEmpty: 'Пока пусто. Перетащи слайма на банку во время перетаскивания.', release: 'Выпустить', jarIn: 'Слайм в банке 🫙', jarFull: 'Нет места в загоне!',
     lv: 'ур.', pick: 'Кого покупать?', pickText: 'Кнопка «Купить» даёт яйцо выбранной фракции. Соединять можно только слаймов одной фракции и одного уровня. Цифра на слайме — его уровень.', chosen: 'Выбрано', choose: 'Выбрать', levels: 'уровни', slime: 'Слайм', newFac: 'Новая ступень!' },
   en: { fac: ['Jolly', 'Grumpy', 'Weepy', 'Sweeties', 'Sleepy'],
     tier: [['Giggle', 'Chuckle', 'Curly', 'Partygoer', 'Confetti', 'King of Laughs'], ['Grumble', 'Grump', 'Hornlet', 'Warrior', 'Blaze', 'King of Rage'], ['Teardrop', 'Droplet', 'Floppy', 'Raincoat', 'Downpour', 'Ice Queen'], ['Heartlet', 'Sweetie', 'Bunny', 'Bow', 'Lovebug', 'Queen of Love'], ['Doze', 'Sleepy', 'Nightcap', 'Eyemask', 'Snorer', 'King of Dreams']],
     bonus: ['+20% income from these slimes', 'Petting gives ×2 coins', 'Slowly produce essence 💜', 'Rare eggs drop more often', '+50% of their income while you are away'],
     lore: ['They laugh at everything and bounce with joy.', 'They frown and stomp, but always stand up for friends.', 'They cry over anything — but their tears are magic.', 'They love hugs and wink at everyone.', 'Asleep almost all the time. And they work even in their sleep!'],
-    rare: ['Royals', 'Dustlings', 'Splashies'], rtier: [['Page', 'Courtier', 'Knight', 'Duke', 'Prince', 'Slime King'], ['Dust Bunny', 'Fluffball', 'Fuzzy', 'Slipper', 'Brownie', 'Hearth Keeper'], ['Splash', 'Bubble', 'Finlet', 'Seashell', 'Wave', 'Lord of Waters']],
-    catchTag: ['CAUGHT IN BUILDINGS', 'CAUGHT FISHING'], catchHint: ['Look inside buildings (windmill, barn, house, greenhouse) — sometimes a dustling hides there. Tap it quickly!', 'Sometimes a water slime bites instead of a fish!'],
+    rare: ['Royals', 'Dustlings', 'Splashies', 'Frosties', 'Sandies', 'Sweeties'], rtier: [['Page', 'Courtier', 'Knight', 'Duke', 'Prince', 'Slime King'], ['Dust Bunny', 'Fluffball', 'Fuzzy', 'Slipper', 'Brownie', 'Hearth Keeper'], ['Splash', 'Bubble', 'Finlet', 'Seashell', 'Wave', 'Lord of Waters'], ['Ice Drop', 'Snowball', 'Icicle', 'Frosty', 'Blizzard', 'Snow Queen'], ['Sand Grain', 'Goldie', 'Blossom', 'Explorer', 'Sunface', 'Pharaoh'], ['Gummy', 'Sugarplum', 'Cherry', 'Choco', 'Lollipop', 'Candy Queen']],
+    catchTag: ['CAUGHT IN BUILDINGS', 'CAUGHT FISHING', 'CAUGHT IN THE WINTER VALLEY', 'CAUGHT IN THE DESERT', 'CAUGHT IN CANDY LAND'], catchHint: ['Look inside buildings (windmill, barn, house, greenhouse) — sometimes a dustling hides there. Tap it quickly!', 'Sometimes a water slime bites instead of a fish!', 'Open the farm, swipe the map to the Winter valley and watch the frozen pond.', 'Open the farm, swipe the map right to the Desert and watch the sand.', 'Open the farm, swipe the map right to Candy land and watch the sky.'],
     dustCome: 'Oh, who is rustling there? Catch it!', dustGot: 'Caught a dustling! 🏠', dustRun: 'It ran away… Come back later!', waterGot: 'Water slime!', caughtJar: 'The pen is full — the slime went into a jar 🫙',
-    rbonus: ['+5% to the whole farm income per baby (grown ones count as several), up to +100%', 'Gifts appear on the farm more often (up to ×2.5)', 'Tired slimes rest faster (up to ×3)'], rlore: ['Guests from the slime kingdom. They love order, gold and bows.', 'They live in the corners of buildings and hide under cupboards. Never in eggs — only caught!', 'They dive in the pond and tickle the float. Never in eggs — only caught!'], rareTag: 'RARE',
+    rbonus: ['+5% to the whole farm income per baby (grown ones count as several), up to +100%', 'Gifts appear on the farm more often (up to ×2.5)', 'Tired slimes rest faster (up to ×3)', 'Eggs cost less (up to −30%)', 'Offline income builds up longer (up to 8 hours instead of 4)', 'Petting gives more coins (up to ×2)'], rlore: ['Guests from the slime kingdom. They love order, gold and bows.', 'They live in the corners of buildings and hide under cupboards. Never in eggs — only caught!', 'They dive in the pond and tickle the float. Never in eggs — only caught!', 'They slide on the frozen pond and never feel cold. Never in eggs — only caught!', 'They bask in the sun and play hide-and-seek in the sand. Never in eggs — only caught!', 'They smell of strawberry and vanilla and love to fly. Never in eggs — only caught!'], rareTag: 'RARE',
     grade: n => `Grade ${n} slime`, bigFull: 'No room for a grown slime 🐾 Open a new place (+) or put someone in a jar. Grade 1 babies and eggs take no room!', jar: 'Jar', jars: 'Slimes in jars', jarText: 'Drag a slime onto the jar at the bottom — it goes to the bag and stops earning coins. Tap a jar to let it out.', jarEmpty: 'Empty for now. While dragging a slime, drop it on the jar.', release: 'Let out', jarIn: 'Slime in a jar 🫙', jarFull: 'No room in the pen!',
     lv: 'lv.', pick: 'Which slimes to buy?', pickText: 'The «Buy» button gives an egg of the chosen family. Only slimes of the same family and the same level can merge. The number on a slime is its level.', chosen: 'Chosen', choose: 'Choose', levels: 'levels', slime: 'Slime', newFac: 'New stage!' },
   es: { fac: ['Alegres', 'Gruñones', 'Llorones', 'Monadas', 'Dormilones'],
     tier: [['Risita', 'Carcajada', 'Rizito', 'Fiestero', 'Confeti', 'Rey de la risa'], ['Gruñón', 'Refunfuñón', 'Cuernitos', 'Guerrero', 'Llamarada', 'Rey de la furia'], ['Lagrimita', 'Gotita', 'Orejitas', 'Impermeable', 'Aguacero', 'Reina de hielo'], ['Corazoncito', 'Monada', 'Conejita', 'Lacito', 'Enamorada', 'Reina del amor'], ['Modorra', 'Dormilón', 'Gorrito', 'Antifaz', 'Roncador', 'Rey de los sueños']],
     bonus: ['+20% de ingresos de estos slimes', 'Acariciarlos da ×2 monedas', 'Producen esencia 💜 poco a poco', 'Salen huevos raros más a menudo', '+50% de sus ingresos mientras no estás'],
     lore: ['Se ríen de todo y saltan de alegría.', 'Fruncen el ceño y patalean, pero siempre defienden a sus amigos.', 'Lloran por cualquier cosa, pero sus lágrimas son mágicas.', 'Adoran los abrazos y guiñan el ojo a todos.', 'Duermen casi siempre. ¡Y trabajan incluso dormidos!'],
-    rare: ['Reales', 'Polvillos', 'Acuáticos'], rtier: [['Paje', 'Cortesano', 'Caballero', 'Duque', 'Príncipe', 'Rey slime'], ['Pelusa', 'Bolita', 'Peludito', 'Zapatilla', 'Duende', 'Guardián del hogar'], ['Salpicón', 'Burbuja', 'Aletita', 'Concha', 'Ola', 'Señor de las aguas']],
-    catchTag: ['SE ATRAPA EN EDIFICIOS', 'SE ATRAPA PESCANDO'], catchHint: ['Mira dentro de los edificios (molino, granero, casa, invernadero): a veces se esconde un polvillo. ¡Tócalo rápido!', '¡A veces pica un slime acuático en lugar de un pez!'],
+    rare: ['Reales', 'Polvillos', 'Acuáticos', 'Helados', 'Arenosos', 'Dulces'], rtier: [['Paje', 'Cortesano', 'Caballero', 'Duque', 'Príncipe', 'Rey slime'], ['Pelusa', 'Bolita', 'Peludito', 'Zapatilla', 'Duende', 'Guardián del hogar'], ['Salpicón', 'Burbuja', 'Aletita', 'Concha', 'Ola', 'Señor de las aguas'], ['Hielito', 'Bola de nieve', 'Carámbano', 'Friolero', 'Ventisca', 'Reina de las nieves'], ['Granito', 'Dorado', 'Florecita', 'Explorador', 'Cara de sol', 'Faraón'], ['Gomita', 'Azucarillo', 'Cerecita', 'Choco', 'Piruleta', 'Reina de los dulces']],
+    catchTag: ['SE ATRAPA EN EDIFICIOS', 'SE ATRAPA PESCANDO', 'SE ATRAPA EN EL VALLE INVERNAL', 'SE ATRAPA EN EL DESIERTO', 'SE ATRAPA EN EL PAÍS DE DULCES'], catchHint: ['Mira dentro de los edificios (molino, granero, casa, invernadero): a veces se esconde un polvillo. ¡Tócalo rápido!', '¡A veces pica un slime acuático en lugar de un pez!', 'Abre la granja, desliza el mapa hasta el Valle invernal y vigila el estanque helado.', 'Abre la granja, desliza el mapa a la derecha hasta el Desierto y vigila la arena.', 'Abre la granja, desliza el mapa a la derecha hasta el País de dulces y mira al cielo.'],
     dustCome: '¿Quién hace ruido ahí? ¡Atrápalo!', dustGot: '¡Atrapé un polvillo! 🏠', dustRun: 'Se escapó… ¡Vuelve más tarde!', waterGot: '¡Slime acuático!', caughtJar: 'El corral está lleno: el slime fue a un tarro 🫙',
-    rbonus: ['+5% a los ingresos de toda la granja por cada bebé (los crecidos cuentan como varios), hasta +100%', 'Los regalos aparecen más a menudo (hasta ×2,5)', 'Los slimes cansados descansan más rápido (hasta ×3)'], rlore: ['Visitantes del reino slime. Les encantan el orden, el oro y las reverencias.', 'Viven en los rincones de los edificios y se esconden bajo los armarios. Nunca en huevos: ¡solo se atrapan!', 'Bucean en el estanque y hacen cosquillas al flotador. Nunca en huevos: ¡solo se atrapan!'], rareTag: 'RARO',
+    rbonus: ['+5% a los ingresos de toda la granja por cada bebé (los crecidos cuentan como varios), hasta +100%', 'Los regalos aparecen más a menudo (hasta ×2,5)', 'Los slimes cansados descansan más rápido (hasta ×3)', 'Los huevos cuestan menos (hasta −30 %)', 'Los ingresos sin ti se acumulan más tiempo (hasta 8 horas en vez de 4)', 'Acariciar da más monedas (hasta ×2)'], rlore: ['Visitantes del reino slime. Les encantan el orden, el oro y las reverencias.', 'Viven en los rincones de los edificios y se esconden bajo los armarios. Nunca en huevos: ¡solo se atrapan!', 'Bucean en el estanque y hacen cosquillas al flotador. Nunca en huevos: ¡solo se atrapan!', 'Se deslizan por el estanque helado y nunca tienen frío. Nunca en huevos: ¡solo se atrapan!', 'Toman el sol y juegan al escondite en la arena. Nunca en huevos: ¡solo se atrapan!', 'Huelen a fresa y vainilla y les encanta volar. Nunca en huevos: ¡solo se atrapan!'], rareTag: 'RARO',
     grade: n => `Slime de grado ${n}`, bigFull: 'No hay sitio para un slime crecido 🐾 Abre un sitio nuevo (+) o guarda a alguien en un tarro. ¡Los bebés de grado 1 y los huevos no ocupan sitio!', jar: 'Tarro', jars: 'Slimes en tarros', jarText: 'Arrastra un slime al tarro de abajo: irá a la mochila y dejará de ganar monedas. Toca un tarro para soltarlo.', jarEmpty: 'Vacío por ahora. Mientras arrastras un slime, suéltalo en el tarro.', release: 'Soltar', jarIn: 'Slime en un tarro 🫙', jarFull: '¡No hay sitio en el corral!',
     lv: 'nv.', pick: '¿Qué slimes comprar?', pickText: 'El botón «Comprar» da un huevo de la familia elegida. Solo se fusionan slimes de la misma familia y el mismo nivel. El número en el slime es su nivel.', chosen: 'Elegida', choose: 'Elegir', levels: 'niveles', slime: 'Slime', newFac: '¡Nueva etapa!' },
 };
@@ -934,6 +934,7 @@ function fmt(n) {
 /* ---------- Economy ---------- */
 const INC = l => Math.pow(3, l * 5 / 19);
 const PRICE = l => 10 * INC(l) * Math.pow(1.06, S.nbuy);
+const EGGP = () => PRICE(0) * (1 - Math.min(.3, .03 * facPow(8))); // Ледяные make eggs cheaper
 const EGG_T = 6;
 const RARC = ['#9be15d', '#3fb6ff', '#b25cff', '#ffc93c'];
 const facCount = f => S.board.reduce((a, c) => a + (c && c.k === 's' && c.f === f ? 1 : 0), 0);
@@ -984,7 +985,7 @@ const S = {
   stars: 0, rebirths: 0, runMax: 0, runEarned: 0, bup: {},
   music: true, fxLow: false, inv: {}, soc: {}, dcnt: {}, dlv: {}, legendT: 0, featBack: null,
   ess: 0, decor: [], placed: [null, null, null, null], recipes: {}, cd: {}, fertT: 0, vigorT: 0, mg: null,
-  fsel: 0, fseen: [-1, -1, -1, -1, -1, -1, -1, -1], essF: 0, jars: [],
+  fsel: 0, fseen: Array(NFAC).fill(-1), essF: 0, jars: [],
 };
 const mk = (k, l, f) => ({ k, l: f === -1 ? l : snapG(l), f: f === undefined ? rollFac() : f === -1 ? 0 : f, t: rand(0, TICK), pop: 1, bounce: 0, blinkT: rand(1, 4), blink: 0, look: [0, .3], lookT: 0, tapT: 0, milk: MILK, milkT: 0, boing: 0, nope: 0 });
 function baseIncome() {
@@ -1039,7 +1040,7 @@ function snapshot() {
     stars: S.stars, rebirths: S.rebirths, runMax: S.runMax, runEarned: Math.floor(S.runEarned), bup: S.bup,
     music: S.music, fxLow: S.fxLow, inv: S.inv, dcnt: S.dcnt, dlv: S.dlv, legendT: Math.floor(S.legendT || 0),
     v: 7, advent: S.advent || {}, sid: SID, ess: S.ess, decor: S.decor, placed: S.placed, recipes: S.recipes, cd: S.cd, fertT: Math.floor(S.fertT),
-    slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach, soc: S.soc, langSet: S.langSet || '', fsel: S.fsel | 0, fseen: S.fseen, jars: S.jars,
+    slots: S.slots, ghostUntil: S.ghostUntil, daily: S.daily, ach: S.ach, soc: S.soc, langSet: S.langSet || '', fsel: S.fsel | 0, fseen: S.fseen, jars: S.jars, wint: S.wint || null,
   };
 }
 function applySave(d) {
@@ -1072,6 +1073,7 @@ function applySave(d) {
   S.daily = d.daily && typeof d.daily === 'object' ? d.daily : null;
   S.ach = d.ach && typeof d.ach === 'object' ? d.ach : {};
   S.ess = Math.max(0, d.ess | 0);
+  S.wint = d.wint && typeof d.wint === 'object' ? Object.assign({ flakes: 0, ice: 0, m0: 0, got: {} }, d.wint) : null;
   S.advent = d.advent && typeof d.advent === 'object' ? d.advent : {};
   S.music = d.music !== false; S.fxLow = !!d.fxLow;
   S.brew = d.brew && typeof d.brew === 'object' && +d.brew.until ? { id: POTIONS.some(p => p.id === d.brew.id) ? d.brew.id : null, until: +d.brew.until } : null;
@@ -1084,7 +1086,7 @@ function applySave(d) {
   S.bup = d.bup && typeof d.bup === 'object' ? d.bup : {};
   S.inv = d.inv && typeof d.inv === 'object' ? d.inv : {};
   S.soc = d.soc && typeof d.soc === 'object' ? d.soc : {};
-  S.fseen = [0, 1, 2, 3, 4, 5, 6, 7].map(i => Array.isArray(d.fseen) && typeof d.fseen[i] === 'number' ? clamp(d.fseen[i] | 0, -1, MAX) : -1);
+  S.fseen = Array.from({ length: NFAC }, (_, i) => i).map(i => Array.isArray(d.fseen) && typeof d.fseen[i] === 'number' ? clamp(d.fseen[i] | 0, -1, MAX) : -1);
   S.jars = Array.isArray(d.jars) ? d.jars.filter(j => Array.isArray(j)).slice(0, 300).map(j => [snapG(clamp(j[0] | 0, 0, MAX)), clamp(j[1] | 0, 0, NFAC - 1)]) : [];
   for (const c of S.board) if (c && c.k === 's') S.fseen[c.f] = Math.max(S.fseen[c.f], c.l);
   for (const e of S.exps) if (e) S.fseen[e.f] = Math.max(S.fseen[e.f], e.l);
@@ -1197,11 +1199,41 @@ function initNative() {
   try {
     const App = window.Capacitor.Plugins.App;
     App.addListener('backButton', onBack);
+    capAdsInit();
     App.addListener('pause', () => { AU.hidden = true; updateAudio(); S.lastSeen = NOW(); save(true); });
     App.addListener('resume', () => { AU.hidden = false; updateAudio(); resumeSync().then(() => { S.lastSeen = NOW(); }); });
   } catch (e) { /* ignore */ }
 }
 window.__onBack = () => onBack();
+/* v20: VK Ads (myTarget) in the Android app — rewarded on x2/🎁, fullscreen at most once per 3 min */
+const VKADS = { rw: 2157407, it: 2157413 };
+const vkAds = () => CAP && window.Capacitor.Plugins && window.Capacitor.Plugins.VkAds;
+let capAdBusy = false, capAdT = 0;
+function capAdsInit() {
+  const P = vkAds(); if (!P) return;
+  try { P.addListener('adShown', () => { clearTimeout(capAdT); capAdT = 0; }); } catch (e) { /* ignore */ }
+  P.preload({ rw: VKADS.rw, it: VKADS.it }).catch(() => {});
+}
+function capRewarded(res) {
+  const P = vkAds(); if (!P) return res(true);
+  if (capAdBusy) return res(false);
+  capAdBusy = true; setAdMute(true);
+  const noAd = () => toast(lang === 'ru' ? 'Реклама сейчас недоступна, попробуй чуть позже' : lang === 'es' ? 'Anuncio no disponible, inténtalo más tarde' : 'No ad right now, try again a bit later');
+  let over = false;
+  const fin = (ok, fb) => { if (over) return; over = true; clearTimeout(capAdT); capAdT = 0; capAdBusy = false; setAdMute(false); fb ? adFallback(res, noAd) : res(ok); };
+  capAdT = setTimeout(() => { P.cancel().catch(() => {}); fin(false, true); }, 9000); // slow network: don't keep the player waiting
+  P.rewarded({ slot: VKADS.rw }).then(r => {
+    if (r && r.busy) return fin(false);
+    if (r && r.done) return fin(true);
+    fin(false, !!(r && r.err)); // closed early: no reward; no ad / error: fallback bonus
+  }).catch(() => fin(false, true));
+}
+function capInterstitial(res) {
+  const P = vkAds();
+  if (!P || NOW() - lastInter < 180000) return res();
+  setAdMute(true);
+  P.interstitial({ slot: VKADS.it }).then(r => { lastInter = r && r.shown ? NOW() : NOW() - 120000; /* not loaded yet: try again in a minute */ }).catch(() => {}).then(() => { setAdMute(false); res(); });
+}
 
 /*@TG*//* ---------- Telegram Mini App ---------- */
 const TG = { on: false, w: null, ads: null, lastSave: 0, cfg: window.TG_CONFIG || {} };
@@ -1389,13 +1421,14 @@ function gameplay(on) {
 }
 const setAdMute = m => { AU.adMute = m; updateAudio(); };
 let lastInter = 0;
-const interReady = () => (VK.on || Y.sdk) && !TG.on && NOW() - lastInter >= 90000;
+const interReady = () => (CAP ? !!vkAds() && NOW() - lastInter >= 180000 : (VK.on || Y.sdk) && !TG.on && NOW() - lastInter >= 90000);
 function loader(on, txt, curtain) {
   const el = $('loader'); el.classList.toggle('hide', !on); el.classList.toggle('curtain', !!curtain);
   $('loaderTxt').textContent = txt || '';
 }
 function showInterstitial() {
   return new Promise(res => {
+    if (CAP) return capInterstitial(res);
     if (VK.on) {
       if (NOW() - lastInter < 90000) return res();
       lastInter = NOW(); setAdMute(true);
@@ -1428,6 +1461,7 @@ function showRewarded() {
         .catch(() => { setAdMute(false); vkPreload(); adFallback(res, () => toast(lang === 'ru' ? 'Реклама пока недоступна' : lang === 'es' ? 'Anuncio no disponible' : 'Ad not available')); });
       return;
     }
+    if (CAP && vkAds()) return capRewarded(res);
     if (!Y.sdk) return res(true);
     let got = false; setAdMute(true);
     try {
@@ -1499,6 +1533,9 @@ function facSfx(f, l, vol = .6) {
     case 5: [392, 523, 659, 784].forEach((h, i) => tone(h * k, h * k * 1.01, i === 3 ? .32 : .1, 'square', v * .4, i * .09)); break; // royals: fanfare
     case 6: [0, 1].forEach(i => tone((900 - i * 250) * k * j, (300 - i * 80) * k, .09, 'triangle', v * .5, i * .07)); thump(180, .08, v * .6); break; // dustlings: puff-puff
     case 7: [0, 1, 2].forEach(i => tone((300 + i * 160) * k * j, (900 + i * 250) * k * j, .06, 'sine', v * .8, i * .06)); break; // splashies: bloop-bloop
+    case 8: [1319, 1760, 2349].forEach((h, i) => tone(h * k * j, h * k * j, .26, 'sine', v * (.7 - i * .15), i * .06)); break; // frosties: icy chime
+    case 9: [440, 554, 466, 587].forEach((h, i) => tone(h * k * j, h * k * j * 1.01, .1, 'triangle', v * .8, i * .075)); break; // sandies: desert flute
+    case 10: [784, 988, 1175, 1568].forEach((h, i) => tone(h * k * j, h * k * j * 1.03, .09, 'sine', v * .8, i * .05)); break; // candies: music box
   }
 }
 const sfx = {
@@ -1652,7 +1689,9 @@ function prepCanvas(cv) {
 function iconCanvas(cv, lvl, opts = {}) {
   const [c, w, h] = prepCanvas(cv);
   const deco = DECO[lvl];
-  if (FSPR.ok) { const k = .36 / TS[TIER(lvl)]; drawSlime(c, w / 2, h * .5, Math.min(w, h) * k, lvl, Object.assign({ shadow: false }, opts)); return; }
+  if (FSPR.ok) { let r = Math.min(w, h) * .36 / TS[TIER(lvl)], y = h * .5; const m = opts.forest ? null : (FMETA[opts.f | 0] || FMETA[0])[TIER(lvl)];
+    if (m) { const q = 2.2 * TS[TIER(lvl)] / 150, top = y + r * .97 - m[5] * q * r; if (top < h * .03) { r = Math.min(r, h * .94 / (m[3] * q)); y = h * .5 + m[3] * q * r / 2 - (m[3] - m[5]) * q * r - r * .97; } } // tall crowns and lollipops fit into the frame
+    drawSlime(c, w / 2, y, r, lvl, Object.assign({ shadow: false }, opts)); return; }
   const k = deco === 'sun' || deco === 'legend' ? .3 : deco && deco !== 'sparkle' && deco !== 'cosmic' && deco !== 'rainbow' ? .32 : .4;
   drawSlime(c, w / 2, h / 2 + (deco && deco !== 'sun' ? h * .07 : 0), Math.min(w, h) * k, lvl, Object.assign({ ly: .3, time: S.time }, opts));
 }
@@ -1675,7 +1714,7 @@ function refreshUI(force) {
   const set = (k, v, fn) => { if (force || uiCache[k] !== v) { uiCache[k] = v; fn(v); } };
   set('c', fmt(S.shown), v => { $('coins').textContent = v; $('coins').style.fontSize = v.length > 6 ? '.85em' : v.length > 5 ? '.92em' : ''; });
   set('r', fmt(income()), v => { $('rate').textContent = v; });
-  const inF = S.view === 'forest', bl = inF ? 100 + fBuyLvl() : 0, pr = inF ? fPrice() : PRICE(bl);
+  const inF = S.view === 'forest', bl = inF ? 100 + fBuyLvl() : 0, pr = inF ? fPrice() : EGGP();
   set('p', fmt(pr), v => { $('price').textContent = v; });
   $('btnBuy').classList.toggle('off', S.coins < pr || (inF ? !fFree().length : !S.board.includes(null)));
   set('bl', bl, v => { if (v >= 100) { fIcon($('buyIcon'), v - 100); return; } const [c2, w, h] = prepCanvas($('buyIcon')); drawEgg(c2, w / 2, h * .48, Math.min(w, h) * .3, { hatch: 0, rar: 1 }, 0); });
@@ -1911,13 +1950,39 @@ function penPlace(i, x, y) {
   p.x = p.fx = p.tx = x; p.y = p.fy = p.ty = y; p.hop = 0; p.h = 0; p.wait = rand(.6, 1.4);
 }
 function penReset(i) { delete POS[i]; }
+// v20: little idle scenes — a slime dances, bounces or dozes off; neighbours cheer when someone merges
+const ACT_T = { dance: 2.4, jump: 1.5, sleep: 6 };
+function setAct(p, k) { p.act = k; p.at = 0; p.wait = Math.max(p.wait || 0, ACT_T[k] + .2); }
+function cheer(x, y, skip) {
+  for (const i of SLOT_ALL) { const c = S.board[i]; if (!c || c.k !== 's' || i === skip || mfxOf(i)) continue; const p = posOf(i); if (p.hop > 0 || Math.hypot(p.x - x, p.y - y) > 110) continue; setAct(p, 'jump'); c.happy = Math.max(c.happy || 0, .6); }
+}
+function actPose(c, p) { // -> [dy, rotation, squash]
+  if (!p.act || p.hop > 0 || c.boing > 0) return null;
+  const T = ACT_T[p.act], t = p.at, e = Math.min(1, t * 4, (T - t) * 4);
+  if (p.act === 'dance') return [Math.abs(Math.sin(t * 8)) * 5 * e, Math.sin(t * 8) * .16 * e, Math.cos(t * 16) * .05 * e];
+  if (p.act === 'jump') { const k = (t / .5) % 1; return [Math.sin(k * Math.PI) * 15 * e, 0, (k < .12 || k > .88 ? .1 : -.05) * e]; }
+  return [0, 0, (.08 + Math.sin(t * 2.2) * .04) * e];
+}
+function drawActFx(c, p, r) {
+  if (p.act !== 'dance' && p.act !== 'sleep') return;
+  ctx.save(); ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(60,30,80,.55)';
+  for (let k = 0; k < 2; k++) {
+    const q = (p.at * .6 + k * .5) % 1, T = ACT_T[p.act]; ctx.globalAlpha = Math.max(0, Math.sin(q * Math.PI) * Math.min(1, (T - p.at) * 3));
+    ctx.font = `900 ${11 + q * 6}px Nunito,"DejaVu Sans",sans-serif`; const ch = p.act === 'sleep' ? 'z' : k ? '♪' : '♫';
+    const x = p.x + r * .7 + Math.sin(q * 6 + k) * 4 + q * 8, y = p.y - r * .7 - q * 24;
+    ctx.fillStyle = p.act === 'sleep' ? '#e6dcff' : '#fff3a0'; ctx.strokeText(ch, x, y); ctx.fillText(ch, x, y);
+  }
+  ctx.restore();
+}
 function updatePen(dt) {
+  if (S.quake > 0) S.quake = Math.max(0, S.quake - dt);
   const n = S.slots, wr = clamp(100 - n * 4, 20, 64);
   for (let i = 0; i < NPHYS; i++) if (!S.board[i] && POS[i] && !(S.bonus && S.bonus.i === i)) delete POS[i]; // keep the bonus spot still (it used to jump around = flicker)
   const live = SLOT_ALL.filter(i => S.board[i]);
   for (const i of live) {
     const c = S.board[i], p = posOf(i);
     if (c.k !== 's' || (drag && drag.moved && drag.from === i) || mfxOf(i)) { if (c.k !== 's' || !mfxOf(i)) { p.hop = 0; p.h = 0; } continue; }
+    if (p.act) { p.at += dt; if (p.at >= ACT_T[p.act] || p.hop > 0 || c.boing > 0 || (p.act === 'sleep' && drag && drag.from === i)) p.act = null; }
     if (p.hop > 0) {
       p.hop += dt / .42;
       const k = Math.min(1, p.hop), e = k * k * (3 - 2 * k);
@@ -1933,6 +1998,7 @@ function updatePen(dt) {
     const clr = (x, y) => { let m = 999; for (const j of live) { if (j === i) continue; const q = posOf(j), rj = r + penR(S.board[j]); m = Math.min(m, Math.hypot(q.x - x, q.y - y) - rj, Math.hypot(q.tx - x, q.ty - y) - rj); } return m; };
     const cur = clr(p.x, p.y), squeezed = cur < -6;
     // tired slimes rest (a lazy hop on the spot now and then) — unless someone is standing on them
+    if (!squeezed && !onB && Math.random() < (c.milk < 1 ? .3 : .13)) { setAct(p, c.milk < 1 || ((c.f | 0) === 4 && Math.random() < .7) ? 'sleep' : Math.random() < .55 ? 'dance' : 'jump'); continue; }
     if (c.milk < 1 && !squeezed) { p.fx = p.tx = p.x; p.fy = p.ty = p.y; p.hop = .001; p.wait = rand(2.5, 4.5); continue; }
     let done = squeezed; // squeezed slimes skip the wander and go straight to "find room"
     if (c.milk < 1) p.wait = rand(2.5, 4.5);
@@ -1988,11 +2054,11 @@ function floatText(x, y, txt, opt = {}) {
 // free spots for a new thing of level l: grade-1 slimes/eggs can use any spot, grown ones need a paid place
 function freeCells(l = 1) { const f = SLOT_ALL.filter(i => !S.board[i]); return l > 0 ? f.slice(0, roomBig()) : f; }
 function spend(n) { S.coins -= n; S.lastC -= n; S.shown = Math.min(S.shown, S.coins); }
-function setView(v) { S.view = v; if (v === 'farm') refreshWalkers(); }
+function setView(v) { S.view = v; if (v === 'farm') { CAM.x = CAM.tx = 0; CAM.pan = null; refreshWalkers(); } }
 function buy() {
   const f = freeCells(0);
   if (!f.length) { toast(t('full')); sfx.deny(); return; }
-  const l = 0, p = PRICE(l);
+  const p = EGGP();
   if (S.coins < p) { toast(t('noMoney')); sfx.deny(); return; }
   spend(p);
   S.nbuy++; stat('buy');
@@ -2152,6 +2218,7 @@ function mergeInto(from, to) {
   S.board[to] = mk('s', l, a.f | 0); S.board[to].pop = 1; S.board[to].happy = .8;
   stat('merge'); addXP(l + 1);
   const [x, y] = cellXY(to); burst(x, y, l, 16 + l * 2);
+  burst(x, y, l, 6 + TIER(l) * 2, [FCOL[a.f | 0], '#ffffff', '#fff3a0']); cheer(x, y, to); if (!S.fxLow) S.quake = Math.min(.34, .16 + TIER(l) * .04);
   if (l >= 6) ring(x, y, l, 1.5 + l * .08);
   if (!quietMerge) { ring(x, y, l, 1 + l * .05); sfx.goo(Math.max(0, l - 1), .6); }
   if (l >= 9) S.flash = Math.min(.6, (l - 8) * .07);
@@ -2175,7 +2242,7 @@ function tapSlime(i) {
   if (c.milk < 1 && !onBonus(i, 'tap')) { c.nope = .5; sfx.nope(); if (!S.flags.tiredHint) { S.flags.tiredHint = 1; toast(t('tiredHint')); } return; }
   if (S.vigorT <= 0 && !onBonus(i, 'tap')) { c.milk--; c.milkT = 0; } c.boing = .28; c.bounce = 1;
   const crit = false; // v19: imps were replaced by the royal family
-  const g = INC(c.l) * 3 * farmMult() * (S.boostT > 0 ? 2 : 1) * (c.f === 1 ? 2 : 1) * (crit ? 10 : 1);
+  const g = INC(c.l) * 3 * farmMult() * (S.boostT > 0 ? 2 : 1) * (c.f === 1 ? 2 : 1) * (1 + Math.min(1, .05 * facPow(10))) * (crit ? 10 : 1);
   if (crit) floatText(x, y - 58, '😈 ×10!', { coin: false, c: FCOL[6], size: 17 });
   S.coins += g; stat('tap');
   coinBurst(x, y - 14, S.fxLow ? 2 : 4 + Math.floor(Math.random() * 3), y + 34); sfx.coin2(); haptic('light');
@@ -2211,7 +2278,7 @@ function slimeInfo(tr, f) {
 function renderBook() {
   const g = $('bookGrid'); g.innerHTML = '';
   for (let f = 0; f < NFAC; f++) {
-    const hd = document.createElement('div'); hd.className = 'bookHead'; hd.style.color = f === 5 ? '#c08a00' : f === 6 ? '#9a7048' : f === 7 ? '#139c80' : FCOL[f]; hd.textContent = `${isRare(f) ? '✨ ' + fxt('rareTag') + ' · ' : isCatch(f) ? '🎯 ' + fxt('catchTag')[f - 6] + ' · ' : ''}${facName(f)} · ${fbon(f)}`; if (isCatch(f)) { const hp = document.createElement('p'); hp.className = 'small bookHint'; hp.textContent = fxt('catchHint')[f - 6]; g.appendChild(hd); g.appendChild(hp); } else g.appendChild(hd);
+    const hd = document.createElement('div'); hd.className = 'bookHead'; hd.style.color = f === 5 ? '#c08a00' : f === 6 ? '#9a7048' : f === 7 ? '#139c80' : f === 8 ? '#2a86c8' : f === 9 ? '#b57a10' : f === 10 ? '#e0408c' : FCOL[f]; hd.textContent = `${isRare(f) ? '✨ ' + fxt('rareTag') + ' · ' : isCatch(f) ? '🎯 ' + fxt('catchTag')[f - 6] + ' · ' : ''}${facName(f)} · ${fbon(f)}`; if (isCatch(f)) { const hp = document.createElement('p'); hp.className = 'small bookHint'; hp.textContent = fxt('catchHint')[f - 6]; g.appendChild(hd); g.appendChild(hp); } else g.appendChild(hd);
     for (let tr = 0; tr < 6; tr++) {
       const l = TIER_START[tr], open = S.fseen[f] >= l;
       const d = document.createElement('div'); d.className = 'bcard';
@@ -2277,7 +2344,7 @@ function checkOffline() {
   const base = baseIncome();
   const boosted = Math.min(away, S.boostT);
   S.boostT = Math.max(0, S.boostT - away);
-  const secs = Math.min(away, CLK.ok ? 4 * 3600 : 1800); // without server time only 30 min (phone clock can be faked)
+  const secs = Math.min(away, CLK.ok ? 4 * 3600 * (1 + Math.min(1, .1 * facPow(9))) : 1800); // without server time only 30 min (phone clock can be faked)
   offlineAmount = base * (secs + Math.min(boosted, secs)) * .5;
   { let tot = 0, sl = 0; for (const c of S.board) if (c && c.k === 's') { const v = INC(c.l) * (c.f === 0 ? 1.2 : 1); tot += v; if (c.f === 4) sl += v; } if (tot > 0) offlineAmount *= 1 + .5 * sl / tot; }
   { const ce = Math.floor(cryRate() * secs); if (ce > 0) { S.ess += ce; setTimeout(() => toast(`💧 +${ce} 💜`), 1700); } }
@@ -2413,6 +2480,331 @@ function drawFarm() {
     const b = BUILDS[S.restored], gated = S.maxLvl < GATES[S.restored], can = !gated && S.coins >= BCOST(S.restored);
     if (can) for (let k = 0; k < 3; k++) sparkle(b.x - 30 + k * 30, b.y - b.h * .6 - (k % 2) * 18, k * 2);
   }
+}
+
+/* ================= v20: panorama farm map — Winter valley (left), Farm, Desert and Candy land (right, coming soon) ================= */
+const L3 = (ru, en, es) => lang === 'ru' ? ru : lang === 'es' ? es : en;
+const CAM = { x: 0, tx: 0, pan: null };
+const REG_MIN = -1, REG_MAX = 2;
+const camReg = () => clamp(Math.round(CAM.tx / W), REG_MIN, REG_MAX);
+const winterOpen = () => S.restored >= 2; // fence, then the well
+const nyYear = () => { const d = new Date(NOW()); return d.getFullYear() - (d.getMonth() < 6 ? 1 : 0); };
+function WT() { // yearly progress of the New Year tasks; "hi" (Mila's greeting) is kept
+  const y = nyYear();
+  if (!S.wint || S.wint.y !== y) S.wint = { y, flakes: 0, ice: 0, m0: S.stats.merge, got: {}, hi: S.wint && S.wint.hi ? 1 : 0 };
+  return S.wint;
+}
+const NYQ = [
+  { id: 'ice', n: 3, v: () => WT().ice, ico: '❄️', txt: () => L3('Поймай ледяных слаймов на замёрзшем пруду', 'Catch ice slimes on the frozen pond', 'Atrapa slimes de hielo en el estanque helado') },
+  { id: 'flake', n: 10, v: () => WT().flakes, ico: '✨', txt: () => L3('Собери снежинки в Зимней долине', 'Collect snowflakes in the Winter valley', 'Recoge copos de nieve en el Valle invernal') },
+  { id: 'merge', n: 40, v: () => Math.max(0, S.stats.merge - WT().m0), ico: '🫧', txt: () => L3('Соедини слаймов', 'Merge slimes', 'Fusiona slimes') },
+  { id: 'adv', n: 3, v: () => Object.keys(S.advent || {}).length, ico: '🎄', txt: () => L3('Открой окошки новогоднего календаря (ёлка на ферме)', 'Open advent calendar windows (the tree on the farm)', 'Abre ventanitas del calendario (el árbol de la granja)') },
+];
+function nyReward(id) {
+  const inc = baseIncome();
+  if (id === 'ice') { addEss(30); return '+30 💜'; }
+  if (id === 'flake') { const g = Math.max(2000, inc * 900); S.coins += g; return `🪙 +${fmt(g)}`; }
+  if (id === 'merge') { S.boostT = Math.min(1800, S.boostT + 900); return '⚡ x2 · 15:00'; }
+  addCaught(8); addCaught(8); return '❄️ ×2 ' + facName(8);
+}
+const nyClaimable = () => EVENT_NY && winterOpen() && (NYQ.some(q => !(WT().got || {})[q.id] && q.v() >= q.n) || (NYQ.every(q => (WT().got || {})[q.id]) && !WT().fin));
+function openNY(msg) {
+  const w = WT(); w.got = w.got || {};
+  const rows = NYQ.map(q => {
+    const v = Math.min(q.n, q.v()), got = w.got[q.id], can = !got && v >= q.n;
+    return `<div class="nyRow${got ? ' got' : ''}"><span class="nyIco">${q.ico}</span><div class="nyMid"><div class="nyTxt">${q.txt()}</div><div class="nyBar"><i style="width:${v / q.n * 100}%"></i><b>${v} / ${q.n}</b></div></div>${got ? '<span class="nyOk">✓</span>' : `<button class="btn small nyGet" data-q="${q.id}" ${can ? '' : 'disabled'}>${L3('Забрать', 'Claim', 'Recoger')}</button>`}</div>`;
+  }).join('');
+  const all = NYQ.every(q => w.got[q.id]);
+  const fin = all ? (w.fin ? `<div class="incLine">🎉 ${L3('Все задания выполнены! С праздником!', 'All tasks are done! Happy holidays!', '¡Todas las tareas listas! ¡Felices fiestas!')}</div>` : `<button class="btn nyFin" id="nyFin">🎁 ${L3('Главный подарок', 'Grand gift', 'Gran regalo')}</button>`)
+    : `<p class="small">${L3('Выполни все задания — получишь выросшего ледяного слайма и 50 💜', 'Finish all tasks to get a grown ice slime and 50 💜', 'Completa todas las tareas: un slime de hielo crecido y 50 💜')}</p>`;
+  featScreen(L3('Новогодние задания', 'New Year tasks', 'Tareas de Año Nuevo'), `${msg ? `<div class="pull" style="font-size:1.5em">${msg}</div>` : '<div class="bigIco">☃️</div>'}
+    <p class="story">${L3('Помоги подготовить Зимнюю долину к празднику! Задания действуют до 10 января.', 'Help get the Winter valley ready for the holiday! Tasks last until January 10.', '¡Ayuda a preparar el Valle invernal para la fiesta! Las tareas duran hasta el 10 de enero.')}</p>
+    <div class="nyList">${rows}</div>${fin}`);
+  document.querySelectorAll('.nyGet').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); const q = NYQ.find(x => x.id === b.dataset.q); if (!q || w.got[q.id] || q.v() < q.n) return;
+    w.got[q.id] = 1; const r = nyReward(q.id); sfx.fanfare(); save(); uiCache = {}; openNY(r);
+  }));
+  const fb = $('nyFin'); if (fb) fb.addEventListener('click', e => {
+    e.stopPropagation(); if (w.fin) return; w.fin = 1; addEss(50);
+    const l = G[clamp(TIER(Math.max(0, S.maxLvl)), 1, 3)], fr = freeCells(l), tr = TIER(l);
+    if (fr.length) { const i = fr[0]; S.board[i] = mk('s', l, 8); S.board[i].pop = 1; } else { S.jars.push([l, 8]); toast(fxt('caughtJar')); }
+    seeSlime(l, 8); sfx.fanfare(); S.flash = .4; save(); uiCache = {}; openNY(`🎁 ${tierName(8, tr)} + 50 💜`);
+  });
+}
+// --- ice slimes glide over the frozen pond; snowflakes sparkle in the snow ---
+const POND = { x: 108, y: 616, rx: 96, ry: 58 };
+const WIN = { ice: null, flakes: [], flakeT: 6, sign: { x: 292, y: 430 } };
+function winterTick(dt) {
+  if (S.view !== 'farm' || S.mg || S.modal || dlg.on || dlg.q.length || !winterOpen() || Math.abs(CAM.x + W) > 4) return;
+  if (WIN.hold > 0) { WIN.hold -= dt; return; } // let Mila finish her greeting first
+  const now = NOW();
+  if (!WIN.ice && now >= (S.cd.ice || 0) && (S.fseen[8] < 0 || Math.random() < dt / 20)) {
+    WIN.ice = { x: POND.x, y: POND.y, dir: 1, t: 0, l: 0, a: 0, p: Math.random() * TAU };
+    S.cd.ice = now + rand(3, 6) * 60000; save();
+    toast(L3('Смотри, по льду катится ледяной слайм! Лови! ❄️', 'Look, an ice slime is sliding on the ice! Catch it! ❄️', '¡Mira, un slime de hielo se desliza! ¡Atrápalo! ❄️')); facSfx(8, 0, .8);
+  }
+  if (WIN.ice) {
+    const s = WIN.ice; s.t += dt; const q = s.p + s.t * 1.1, nx = POND.x + Math.cos(q) * 62;
+    s.dir = nx >= s.x ? 1 : -1; s.x = nx; s.y = POND.y + Math.sin(q * 1.7) * 14; s.a = clamp(Math.min(s.t * 2, (14 - s.t) * 2), 0, 1);
+    if (s.t > 14) { WIN.ice = null; toast(L3('Укатился… Загляни попозже!', 'It slid away… Come back later!', 'Se fue… ¡Vuelve más tarde!')); }
+  }
+  WIN.flakeT -= dt;
+  if (WIN.flakeT <= 0 && WIN.flakes.length < 3) {
+    WIN.flakeT = rand(14, 28);
+    let x, y, k = 0; do { x = rand(30, 370); y = rand(280, 590); k++; } while (k < 10 && (Math.hypot((x - POND.x) / POND.rx, (y - POND.y) / POND.ry) < 1.2 || Math.hypot(x - WIN.sign.x, y - WIN.sign.y) < 80 || Math.hypot(x - 340, y - 540) < 60));
+    WIN.flakes.push({ x, y, t: 0 });
+  }
+  for (const f of WIN.flakes) f.t += dt;
+  WIN.flakes = WIN.flakes.filter(f => f.t < 40);
+}
+function winterTap(x, y) {
+  if (!winterOpen()) { sfx.deny(); toast(L3('Зимняя долина откроется, когда восстановишь колодец 🪣', 'The Winter valley opens once you restore the well 🪣', 'El Valle invernal se abre al restaurar el pozo 🪣')); return; }
+  const s = WIN.ice;
+  if (s && Math.hypot(x - s.x, y - (s.y - 14)) < 36) {
+    WIN.ice = null; WT().ice++; $('toast').classList.remove('show');
+    addCaught(8);
+    burst(x, y, 2, 14, ['#ffffff', '#bfe9ff', '#7cc8f0']); floatText(x, y - 40, `❄️ ${L3('Ледяной слайм!', 'Ice slime!', '¡Slime de hielo!')}`, { coin: false, c: '#2a86c8', size: 17, life: 1.6 });
+    facSfx(8, s.l, 1); haptic('medium'); uiCache = {}; return;
+  }
+  const fi = WIN.flakes.findIndex(f => Math.hypot(x - f.x, y - f.y) < 30);
+  if (fi >= 0) {
+    const f = WIN.flakes.splice(fi, 1)[0]; WT().flakes++;
+    const g = Math.max(20, Math.round(baseIncome() * 8)); S.coins += g; stat('earned', g);
+    burst(f.x, f.y, 1, 8, ['#ffffff', '#d9f3ff']); floatText(f.x, f.y - 20, `+${fmt(g)}`, { coin: true }); sfx.click(); save(); return;
+  }
+  if (EVENT_NY && Math.abs(x - WIN.sign.x) < 34 && y > WIN.sign.y - 70 && y < WIN.sign.y + 10) { sfx.click(); openNY(); return; }
+  if (Math.abs(x - 340) < 30 && y > 450 && y < 570) { sfx.tap(3, .5); floatText(340, 440, '☃️', { coin: false, size: 22, life: 1 }); return; }
+}
+// biome art has its own sky: the strip under the top HUD continues its colour
+function drawBiome(k, top, low) {
+  const g = ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, top); g.addColorStop(1, low);
+  ctx.fillStyle = bgOk(k) ? top : g; ctx.fillRect(0, 0, W, H);
+  if (bgOk(k)) ctx.drawImage(BGI[k], 0, 120, W, 600);
+}
+function drawWinter() {
+  drawBiome('winter', '#b1d0ef', '#eef7ff');
+  const items = [];
+  items.push({ y: 565, d: () => drawSnowman(340, 565) });
+  if (EVENT_NY) items.push({ y: WIN.sign.y, d: () => drawNYSign(WIN.sign.x, WIN.sign.y) });
+  if (WIN.ice) { const s = WIN.ice; items.push({ y: s.y, d: () => {
+    ctx.save(); ctx.globalAlpha = s.a; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(s.x - s.dir * 18, s.y + 1, 18, 3, 0, 0, TAU); ctx.fill();
+    ctx.restore(); drawSlime(ctx, s.x, s.y - 14, 22, s.l, { f: 8, alpha: s.a, lx: s.dir * .7, ly: .2, time: S.time, squash: Math.sin(s.t * 5) * .04 });
+    sparkle(s.x + 24, s.y - 40, 3);
+  } }); }
+  items.sort((a, b) => a.y - b.y).forEach(it => it.d());
+  for (const f of WIN.flakes) {
+    const a = S.time * 2 + f.x, s = 9 + Math.sin(a * 1.6) * 1.5;
+    ctx.save(); ctx.translate(f.x, f.y + Math.sin(a) * 3); ctx.rotate(S.time * .6);
+    ctx.globalAlpha = .5; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, s * 1.5, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#5fb4ea'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for (let k = 0; k < 6; k++) { ctx.rotate(TAU / 6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -s); ctx.moveTo(0, -s * .55); ctx.lineTo(s * .28, -s * .78); ctx.moveTo(0, -s * .55); ctx.lineTo(-s * .28, -s * .78); ctx.stroke(); }
+    ctx.restore();
+  }
+  if (!EVENT_NY) drawSnowIn(); // in the holidays it already snows everywhere
+  if (!winterOpen()) {
+    ctx.fillStyle = 'rgba(235,246,255,.45)'; ctx.fillRect(0, 120, W, H - 120);
+    lockCard(L3('Зимняя долина', 'Winter valley', 'Valle invernal'), L3('Откроется, когда восстановишь колодец 🪣', 'Opens once you restore the well 🪣', 'Se abre al restaurar el pozo 🪣'), '❄️');
+  }
+}
+function drawSnowman(x, y) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(80,130,170,.2)'; ctx.beginPath(); ctx.ellipse(0, 2, 26, 6, 0, 0, TAU); ctx.fill();
+  for (const [cy, r] of [[-18, 22], [-50, 16], [-75, 12]]) { ctx.beginPath(); ctx.arc(0, cy, r, 0, TAU); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#8fb0d4'; ctx.lineWidth = 2; ctx.stroke(); }
+  ctx.fillStyle = '#3a2a3a'; for (const ex of [-4, 4]) { ctx.beginPath(); ctx.arc(ex, -78, 1.8, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#ff8a2a'; ctx.beginPath(); ctx.moveTo(0, -74); ctx.lineTo(10, -72); ctx.lineTo(0, -70); ctx.fill();
+  ctx.fillStyle = '#e84a5f'; rr(ctx, -14, -64, 28, 6, 3); ctx.fill(); rr(ctx, 6, -62, 6, 14, 3); ctx.fill();
+  ctx.fillStyle = '#3a6fd8'; rr(ctx, -11, -98, 22, 12, 3); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, -100, 4, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+function drawNYSign(x, y) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(80,130,170,.2)'; ctx.beginPath(); ctx.ellipse(0, 2, 16, 4, 0, 0, TAU); ctx.fill();
+  rr(ctx, -3, -40, 6, 42, 2); fillStroke(ctx, '#9a6236', 2);
+  rr(ctx, -30, -66, 60, 30, 6); fillStroke(ctx, '#c98a4a', 2.2);
+  ctx.fillStyle = '#ffffff'; rr(ctx, -30, -68, 60, 7, 4); ctx.fill();
+  ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000';
+  ctx.fillText('📜', -10, -50); ctx.fillText('🎁', 12, -50); ctx.textBaseline = 'alphabetic';
+  ctx.restore();
+  if (nyClaimable()) sparkle(x + 26, y - 76, 5);
+}
+const SNOW2 = Array.from({ length: 40 }, () => ({ x: Math.random() * 400, y: Math.random() * 720, r: 1 + Math.random() * 2.4, v: 16 + Math.random() * 26, p: Math.random() * 6 }));
+function drawSnowIn() {
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  for (const f of (S.fxLow ? SNOW2.slice(0, 14) : SNOW2)) {
+    f.y += f.v / 60; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+    ctx.beginPath(); ctx.arc(f.x + Math.sin(S.time + f.p) * 8, f.y, f.r, 0, TAU); ctx.fill();
+  }
+}
+function lockCard(title, sub, ico) {
+  ctx.save(); const x = W / 2, y = 400;
+  rr(ctx, x - 150, y - 70, 300, 140, 18); ctx.fillStyle = '#fff8e8'; ctx.fill(); ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '34px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillStyle = '#000'; ctx.fillText(ico, x, y - 34);
+  ctx.font = '900 20px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#6b3d14'; ctx.fillText(title, x, y + 6);
+  ctx.font = '700 13px Nunito,"DejaVu Sans",sans-serif'; ctx.fillStyle = '#8a5a2b'; ctx.fillText(sub, x, y + 36);
+  ctx.restore(); ctx.textBaseline = 'alphabetic';
+}
+/* --- Desert (slimes pop out of the sand) and Candy land (slimes float down on a candy parachute) --- */
+const LANDS = {
+  1: { k: 'desert', f: 9, need: 4, cd: 'sand', gem: '💎', name: () => L3('Пустыня', 'Desert', 'Desierto'), lock: () => L3('Откроется, когда восстановишь мельницу', 'Opens once you restore the windmill', 'Se abre al restaurar el molino'),
+    come: () => L3('Песок шевелится! Кто-то выглядывает — лови! 🌵', 'The sand is moving! Someone peeks out — catch it! 🌵', '¡La arena se mueve! Alguien asoma: ¡atrápalo! 🌵'), run: () => L3('Зарылся в песок… Загляни попозже!', 'It dug itself in… Come back later!', 'Se enterró… ¡Vuelve más tarde!'), got: () => L3('Песчаный слайм!', 'Sand slime!', '¡Slime de arena!'),
+    hi: () => L3('Как тут тепло! Песчаные слаймы прячутся в песке и выглядывают то тут, то там. Успей поймать! А ещё собирай самоцветы. 💎', 'It is so warm here! Sand slimes hide in the sand and peek out here and there. Be quick to catch them! And collect the gems. 💎', '¡Qué calorcito! Los slimes de arena se esconden y asoman aquí y allá. ¡Atrápalos rápido! Y recoge las gemas. 💎') },
+  2: { k: 'candy', f: 10, need: 6, cd: 'candy', gem: '🍬', name: () => L3('Конфетный край', 'Candy land', 'País de dulces'), lock: () => L3('Откроется, когда восстановишь теплицу', 'Opens once you restore the greenhouse', 'Se abre al restaurar el invernadero'),
+    come: () => L3('Смотри вверх! Сладкий слайм спускается на парашюте! 🍭', 'Look up! A candy slime is floating down on a parachute! 🍭', '¡Mira arriba! ¡Un slime dulce baja en paracaídas! 🍭'), run: () => L3('Ускакал в леденцы… Загляни попозже!', 'It hopped away into the lollipops… Come back later!', 'Se fue entre las piruletas… ¡Vuelve más tarde!'), got: () => L3('Сладкий слайм!', 'Candy slime!', '¡Slime dulce!'),
+    hi: () => L3('Ням, всё из сладостей! Сладкие слаймы спускаются сюда на парашютах — лови их прямо в воздухе. И не забудь про конфеты! 🍬', 'Yum, everything is made of sweets! Candy slimes float down here on parachutes — catch them in the air. And do not forget the candies! 🍬', '¡Ñam, todo es de dulce! Los slimes dulces bajan en paracaídas: atrápalos en el aire. ¡Y no olvides los caramelos! 🍬') },
+};
+const LST = { 1: { sl: null, items: [], itT: 4, hold: 0 }, 2: { sl: null, items: [], itT: 4, hold: 0 } };
+const landOpen = r => r === 0 || (r === -1 ? winterOpen() : S.restored >= LANDS[r].need);
+const HOLES = [[95, 330], [205, 290], [305, 345], [130, 440], [265, 450], [200, 540], [320, 545]];
+const DIG_T = 2.1; // one peek: rises, looks around, hides
+function landTick(dt) {
+  const r = camReg(), L = LANDS[r]; if (!L || S.mg || S.modal || dlg.on || dlg.q.length || !landOpen(r) || Math.abs(CAM.x - CAM.tx) > 4) return;
+  const st = LST[r], now = NOW();
+  if (st.hold > 0) { st.hold -= dt; return; }
+  if (!st.sl && now >= (S.cd[L.cd] || 0) && (S.fseen[L.f] < 0 || Math.random() < dt / 20)) {
+    st.sl = r === 1 ? { t: 0, n: 5, h: Math.floor(Math.random() * HOLES.length) } : { t: 0, x0: rand(120, 280), x: 200, y: 282 };
+    S.cd[L.cd] = now + rand(3, 6) * 60000; save(); toast(L.come()); facSfx(L.f, 0, .8);
+  }
+  const s = st.sl;
+  if (s) {
+    s.t += dt;
+    if (r === 1 && s.t > DIG_T) { s.t = 0; const h = s.h; while (s.h === h) s.h = Math.floor(Math.random() * HOLES.length); if (--s.n <= 0) { st.sl = null; toast(L.run()); } }
+    if (r === 2) { s.y = 282 + s.t * 30; s.x = s.x0 + Math.sin(s.t * 1.3) * 60; if (s.y > 560) { st.sl = null; toast(L.run()); } }
+  }
+  st.itT -= dt;
+  if (st.itT <= 0 && st.items.length < 3) { st.itT = rand(14, 28); st.items.push({ x: rand(60, 340), y: rand(290, 545), t: 0 }); }
+  for (const f of st.items) f.t += dt;
+  st.items = st.items.filter(f => f.t < 40);
+}
+const digUp = s => clamp(Math.min(s.t / .35, (DIG_T - s.t) / .35), 0, 1);
+function landTap(r, x, y) {
+  const L = LANDS[r], st = LST[r];
+  if (!landOpen(r)) { sfx.deny(); toast(L.lock() + ' 🔒'); return; }
+  const s = st.sl;
+  if (s) {
+    const [sx, sy] = r === 1 ? [HOLES[s.h][0], HOLES[s.h][1] - 14] : [s.x, s.y];
+    if ((r === 2 || digUp(s) > .3) && Math.hypot(x - sx, y - sy) < (r === 2 ? 42 : 38)) {
+      st.sl = null; $('toast').classList.remove('show'); addCaught(L.f);
+      burst(sx, sy, 2, 14, ['#ffffff', FCOL[L.f], '#fff3a0']); floatText(sx, sy - 40, `${REG_ICO[r]} ${L.got()}`, { coin: false, c: '#fff3a0', size: 17, life: 1.6 });
+      facSfx(L.f, 0, 1); haptic('medium'); uiCache = {}; return;
+    }
+  }
+  const i = st.items.findIndex(f => Math.hypot(x - f.x, y - f.y) < 30);
+  if (i >= 0) {
+    const f = st.items.splice(i, 1)[0], g = Math.max(20, Math.round(baseIncome() * 8)); S.coins += g; stat('earned', g);
+    burst(f.x, f.y, 1, 8, ['#ffffff', FCOL[L.f]]); floatText(f.x, f.y - 20, `+${fmt(g)}`, { coin: true }); sfx.click(); save();
+  }
+}
+function drawLand(r) {
+  const L = LANDS[r], st = LST[r], d = r === 1, s = st.sl;
+  drawBiome(L.k, d ? '#a6d3dc' : '#d0a5d9', d ? '#f0c56e' : '#ffd3e6');
+  if (!landOpen(r)) { ctx.fillStyle = 'rgba(255,250,240,.35)'; ctx.fillRect(0, 120, W, H - 120); lockCard(L.name(), L.lock(), REG_ICO[r]); return; }
+  for (const f of st.items) {
+    const a = S.time * 2 + f.x; ctx.save(); ctx.translate(f.x, f.y + Math.sin(a) * 3); ctx.globalAlpha = .55; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 15 + Math.sin(a * 1.6), 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.font = '19px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.fillText(L.gem, 0, 1); ctx.restore();
+  }
+  if (!s) return;
+  if (d) {
+    const [x, y] = HOLES[s.h], u = digUp(s);
+    ctx.fillStyle = 'rgba(150,95,30,.45)'; ctx.beginPath(); ctx.ellipse(x, y, 32, 9, 0, 0, TAU); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.rect(x - 60, y - 90, 120, 92); ctx.clip();
+    drawSlime(ctx, x, y - 16 + (1 - u) * 48, 23, 0, { f: 9, time: S.time, shadow: false, squash: Math.sin(s.t * 9) * .04 }); ctx.restore();
+    ctx.fillStyle = '#e7b766'; for (const [ox, rx] of [[-22, 14], [0, 18], [22, 14]]) { ctx.beginPath(); ctx.ellipse(x + ox, y + 4 + Math.abs(Math.sin(s.t * 12 + ox)) * -1.5, rx, 6, 0, 0, TAU); ctx.fill(); }
+  } else {
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.cos(s.t * 1.3) * .14);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; for (const q of [-34, -12, 12, 34]) { ctx.beginPath(); ctx.moveTo(q, -52); ctx.lineTo(q * .35, -14); ctx.stroke(); }
+    for (let k = 0; k < 6; k++) { ctx.fillStyle = k % 2 ? '#ffffff' : '#ff7ab5'; ctx.beginPath(); ctx.moveTo(0, -52); ctx.arc(0, -52, 37, Math.PI + k * Math.PI / 6, Math.PI + (k + 1) * Math.PI / 6); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = '#d9488c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, -52, 37, Math.PI, TAU); ctx.closePath(); ctx.stroke();
+    drawSlime(ctx, 0, 0, 23, 0, { f: 10, time: S.time, shadow: false }); ctx.restore();
+  }
+}
+// arrows at the map edges
+const REG_ICO = { '-1': '❄️', 0: '🏡', 1: '🌵', 2: '🍭' };
+const ARW = { y: 580, r: 21 };
+function arrowInfo() {
+  const r = camReg(), out = [];
+  if (r > REG_MIN) out.push({ side: -1, x: 26, ico: REG_ICO[r - 1] });
+  if (r < REG_MAX) out.push({ side: 1, x: W - 26, ico: REG_ICO[r + 1] });
+  return out;
+}
+function drawArrows() {
+  if (CAM.pan && CAM.pan.moved) return;
+  for (const a of arrowInfo()) {
+    const bob = Math.sin(S.time * 3) * 3 * a.side, x = a.x + bob, y = ARW.y;
+    ctx.save(); ctx.globalAlpha = .95;
+    ctx.beginPath(); ctx.arc(x, y, ARW.r, 0, TAU); ctx.fillStyle = '#fff8e8'; ctx.fill(); ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.font = '17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.fillText(a.ico, x - a.side * 4, y + 1);
+    ctx.fillStyle = '#8a5a2b'; ctx.beginPath(); const tx = x + a.side * 13; ctx.moveTo(tx + a.side * 6, y); ctx.lineTo(tx - a.side * 2, y - 7); ctx.lineTo(tx - a.side * 2, y + 7); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    if (a.side === -1 && camReg() === 0 && EVENT_NY && nyClaimable()) sparkle(x + 14, y - 22, 9);
+  }
+  ctx.textBaseline = 'alphabetic';
+}
+function drawFarmMap() {
+  for (let r = REG_MIN; r <= REG_MAX; r++) {
+    const ox = r * W - CAM.x; if (ox <= -W || ox >= W) continue;
+    ctx.save(); ctx.translate(ox, 0); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    if (r === 0) drawFarm(); else if (r === -1) drawWinter(); else drawLand(r);
+    ctx.restore();
+    if (ox > 0) { // soft mist on the border between two lands
+      const g = ctx.createLinearGradient(ox - 34, 0, ox + 34, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(ox - 34, 0, 68, H);
+    }
+  }
+  drawArrows();
+}
+function camTick(dt) {
+  if (S.view !== 'farm') return;
+  if (!CAM.pan || !CAM.pan.moved) CAM.x += (CAM.tx - CAM.x) * Math.min(1, dt * 9);
+  if (Math.abs(CAM.tx - CAM.x) < .5 && !CAM.pan) CAM.x = CAM.tx;
+  winterTick(dt); landTick(dt);
+}
+function winterNews() { // Mila tells about lands that have just opened (all new ones at once)
+  if (!S.intro || S.view !== 'board' || S.modal || S.mg || dlg.on || dlg.q.length || modalQ.length || S.stats.merge < 5) return;
+  const lines = [];
+  if (winterOpen() && !S.flags.wnews) { S.flags.wnews = 1; lines.push(['surprised', L3('Ой, на ферму пришла зима! Открой ферму и пролистай карту влево — там Зимняя долина. ❄️', 'Oh, winter has come! Open the farm and swipe the map to the left — the Winter valley is there. ❄️', '¡Oh, llegó el invierno! Abre la granja y desliza el mapa a la izquierda: allí está el Valle invernal. ❄️')]); }
+  const nw = [1, 2].filter(r => landOpen(r) && !S.flags['news' + r]);
+  if (nw.length) { nw.forEach(r => { S.flags['news' + r] = 1; }); const n = nw.map(r => `${LANDS[r].name()} ${REG_ICO[r]}`).join(', '); lines.push(['happy', L3(`А справа от фермы открылось новое место: ${n}! Загляни, там живут новые слаймы.`, `And a new place has opened to the right of the farm: ${n}! Take a look, new slimes live there.`, `¡Y a la derecha de la granja se abrió un lugar nuevo: ${n}! Échale un vistazo, allí viven slimes nuevos.`)]); }
+  if (lines.length) { save(); say(lines); }
+}
+function goReg(r) {
+  r = clamp(r, REG_MIN, REG_MAX); if (r !== camReg()) sfx.click(); CAM.tx = r * W; if (r === -1) WIN.hold = 1; else if (r > 0) { LST[r].hold = 1; const f = 'hi' + LANDS[r].k; if (landOpen(r) && !S.flags[f]) { S.flags[f] = 1; save(); setTimeout(() => say([['happy', LANDS[r].hi()]]), 700); } }
+  if (r === -1 && winterOpen() && !WT().hi) { WT().hi = 1; save(); setTimeout(() => say([['happy', L3('Ух ты, Зимняя долина! Тут на льду катаются ледяные слаймы, а в снегу блестят снежинки. Лови и собирай! ❄️', 'Wow, the Winter valley! Ice slimes slide on the ice here and snowflakes sparkle in the snow. Catch and collect them! ❄️', '¡Guau, el Valle invernal! Aquí los slimes de hielo se deslizan y brillan copos en la nieve. ¡Atrápalos y recógelos! ❄️')]]), 700); }
+}
+function farmPanDown(e, x, y) {
+  CAM.pan = { id: e.pointerId, sx: x, sy: y, cx: CAM.x, moved: false, t: performance.now() };
+  try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
+}
+function farmPanMove(e, x, y) {
+  const p = CAM.pan; if (!p || p.id !== e.pointerId) return false;
+  const dx = x - p.sx, dy = y - p.sy;
+  if (!p.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) p.moved = true;
+  if (p.moved) { let nx = p.cx - dx; const lo = REG_MIN * W, hi = REG_MAX * W; if (nx < lo) nx = lo - (lo - nx) * .3; if (nx > hi) nx = hi + (nx - hi) * .3; CAM.x = nx; }
+  return true;
+}
+function farmPanUp(e, x, y) {
+  const p = CAM.pan; if (!p || p.id !== e.pointerId) return false;
+  CAM.pan = null;
+  if (p.moved) {
+    const dx = x - p.sx, fast = Math.abs(dx) > 50 && performance.now() - p.t < 350;
+    const cur = Math.round(p.cx / W); let r = Math.round(CAM.x / W);
+    if (r === cur && fast) r = cur - Math.sign(dx);
+    if (r === cur && Math.abs(dx) > W * .28) r = cur - Math.sign(dx);
+    goReg(r); return true;
+  }
+  farmTap(x, y); return true;
+}
+function farmTap(x, y) {
+  for (const a of arrowInfo()) if (Math.hypot(x - a.x, y - ARW.y) < ARW.r + 6) { goReg(camReg() + a.side); return; }
+  const r = camReg(), lx = x + CAM.x - r * W;
+  if (r === -1) { winterTap(lx, y); return; }
+  if (r > 0) { landTap(r, lx, y); return; }
+  farmTapCenter(lx, y);
+}
+function farmTapCenter(x, y) {
+  const o = FOBJ.find(o => o.on() && Math.abs(x - o.x) < o.hw && y > o.y - o.hh && y < o.y + 22); if (o) { sfx.click(); o.tap(); return; }
+  if (EVENT_NY && Math.hypot(x - 377, y - 430) < 45) { openAdvent(); return; }
+  const b = buildAt(x, y); if (b >= 0) { if (b < S.restored) openFeature(b); else { sfx.click(); openBuild(b); } }
 }
 
 /* ================= v11: farm field objects (forest path, expedition post, workshop) ================= */
@@ -3782,7 +4174,7 @@ function mgTap(x, y) {
 }
 const EMOJI_F = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const BGI = {};
-for (const k of ['mill', 'pond', 'fountain', 'farm']) { const im = new Image(); im.src = `assets/bg_${k}.webp`; BGI[k] = im; }
+for (const k of ['mill', 'pond', 'fountain', 'farm', 'winter', 'desert', 'candy']) { const im = new Image(); im.src = `assets/bg_${k}.webp`; BGI[k] = im; }
 for (const k of ['sails', 'fence', 'pic_barn', 'pic_house', 'pic_windmill', 'pic_well', 'pic_greenhouse', 'pic_pond', 'pic_fountain']) { const im = new Image(); im.src = `assets/${k}.webp`; BGI[k] = im; }
 const bgOk = k => BGI[k] && BGI[k].complete && BGI[k].naturalWidth > 0;
 const SPW = { barn: 150, house: 170, windmill: 116, well: 96, greenhouse: 134, pond: 158, fountain: 124 };
@@ -4081,9 +4473,7 @@ canvas.addEventListener('pointerdown', e => {
     try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
     return;
   }
-  if (S.view === 'farm') { const o = FOBJ.find(o => o.on() && Math.abs(x - o.x) < o.hw && y > o.y - o.hh && y < o.y + 22); if (o) { sfx.click(); o.tap(); return; } }
-  if (S.view === 'farm' && EVENT_NY && Math.hypot(x - 377, y - 430) < 45) { openAdvent(); return; }
-  if (S.view === 'farm') { const b = buildAt(x, y); if (b >= 0) { if (b < S.restored) openFeature(b); else { sfx.click(); openBuild(b); } } return; }
+  if (S.view === 'farm') { farmPanDown(e, x, y); return; }
   if (S.ghost && Math.hypot(x - S.ghost.x, y - S.ghost.y) < 34) { catchGhost(); return; }
   if (tapFestHit(x, y)) return;
   if (S.wild && Math.hypot(x - S.wild.x, y - S.wild.y) < 34) { catchWild(); return; }
@@ -4098,11 +4488,13 @@ canvas.addEventListener('pointerdown', e => {
   try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
 });
 canvas.addEventListener('pointermove', e => {
+  if (CAM.pan) { farmPanMove(e, ...toWorld(e)); return; }
   if (!drag || drag.id !== e.pointerId) return;
   const [x, y] = toWorld(e); drag.x = x; drag.y = y;
   if (!drag.moved && Math.hypot(x - drag.sx, y - drag.sy) > 8) { drag.moved = true; sfx.pick(); }
 });
 function endDrag(e) {
+  if (CAM.pan) { if (S.modal || dlg.on || S.view !== 'farm') CAM.pan = null; else farmPanUp(e, ...toWorld(e)); return; }
   if (!drag || drag.id !== e.pointerId) return;
   const d = drag; drag = null;
   if (d.forest) {
@@ -4135,7 +4527,7 @@ function endDrag(e) {
   else { penPlace(d.from, x, gy); a.pop = .5; sfx.place(); }
 }
 canvas.addEventListener('pointerup', endDrag);
-canvas.addEventListener('pointercancel', e => { if (drag && drag.id === e.pointerId) drag = null; });
+canvas.addEventListener('pointercancel', e => { CAM.pan = null; if (drag && drag.id === e.pointerId) drag = null; });
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('touchmove', e => { if (!e.target.closest('#bookGrid')) e.preventDefault(); }, { passive: false });
 document.addEventListener('visibilitychange', () => {
@@ -4347,8 +4739,8 @@ function update(dt) {
   if (S.vigorT > 0) S.vigorT = Math.max(0, S.vigorT - dt);
   if (S.legendT > 0) S.legendT = Math.max(0, S.legendT - dt);
   updateMg(dt);
-  achT -= dt; if (achT <= 0) { achT = 1; checkAch(); runTick(); expTick(); }
-  if (S.view === 'farm') { walkT -= dt; if (walkT <= 0) { walkT = 5; refreshWalkers(); } updateWalkers(dt); }
+  achT -= dt; if (achT <= 0) { achT = 1; checkAch(); runTick(); expTick(); winterNews(); }
+  if (S.view === 'farm') { walkT -= dt; if (walkT <= 0) { walkT = 5; refreshWalkers(); } updateWalkers(dt); camTick(dt); }
   for (const p of S.parts) {
     p.t += dt;
     if (p.coin) {
@@ -4391,7 +4783,12 @@ function drawSky() {
   ctx.lineTo(400, H); ctx.lineTo(0, H); ctx.fill();
 }
 function drawBoardScene() {
-  if (bgOk('farm')) ctx.drawImage(BGI.farm, 0, 120, W, 600);
+  if (bgOk('farm')) {
+    ctx.drawImage(BGI.farm, 0, 120, W, 600);
+    // soft edge between the drawn sky and the farm picture (visible on wide screens, where the top bar is not over it)
+    const fe = ctx.createLinearGradient(0, 118, 0, 175); fe.addColorStop(0, 'rgba(141,209,250,1)'); fe.addColorStop(1, 'rgba(141,209,250,0)');
+    ctx.fillStyle = fe; ctx.fillRect(0, 118, W, 57);
+  }
   else { ctx.fillStyle = '#6fcf5b'; ctx.fillRect(0, 190, W, H - 190); }
   const g = ctx.createRadialGradient(200, 440, 60, 200, 440, 240); g.addColorStop(0, 'rgba(160,235,120,.5)'); g.addColorStop(1, 'rgba(160,235,120,0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(200, 440, 220, 240, 0, 0, TAU); ctx.fill();
@@ -4443,9 +4840,11 @@ function drawPenChip() {
 }
 function drawBoard() {
   const order = SLOT_ALL.filter(i => S.board[i] && !(drag && drag.moved && drag.from === i)).sort((a, b) => posOf(a).y - posOf(b).y);
+  const qk = S.quake > 0 ? S.quake * 14 : 0;
+  if (qk) { ctx.save(); ctx.translate(Math.sin(S.time * 70) * qk, Math.cos(S.time * 83) * qk * .6); }
   drawMfxBridges();
   for (const i of order) {
-    const c = S.board[i], p = posOf(i), x = p.x, y = p.y - p.h;
+    const c = S.board[i], p = posOf(i), pose = c.k === 's' ? actPose(c, p) : null, x = p.x, y = p.y - p.h - (pose ? pose[0] : 0);
     const s = 1 + Math.sin(c.pop * Math.PI) * .3;
     if (c.k === 'b') { drawBox(ctx, x, y, 56 * s, S.time + i); continue; }
     if (c.k === 'e') { drawEgg(ctx, x, y + 4, 30 * s, c, S.time + i); continue; }
@@ -4453,20 +4852,25 @@ function drawBoard() {
     ctx.fillStyle = 'rgba(20,60,10,.24)'; ctx.beginPath(); ctx.ellipse(x, p.y + r * .9, r * .82 * (1 - air * .35), r * .2 * (1 - air * .35), 0, 0, TAU); ctx.fill();
     let sq = Math.sin(S.time * 2.5 + i * 1.3) * .025 + Math.sin(c.bounce * Math.PI * 2) * .12 * c.bounce;
     if (p.hop > 0) sq += p.hop < .15 ? .1 : -.06; else if (p.land > 0) sq += p.land * .5;
+    if (pose) sq += pose[2];
     let lx = c.look[0], ly = c.look[1];
     if (p.hop > 0) { lx = p.dir * .6; ly = .1; }
     if (drag && drag.moved) { const dx = drag.x - x, dy = drag.y - y, d = Math.hypot(dx, dy) || 1; lx = dx / d; ly = dy / d; }
     const bo = c.boing > 0 ? Math.sin(c.boing / .28 * Math.PI) : 0, nx = c.nope > 0 ? Math.sin(c.nope * 40) * 3 : 0;
     const st = mfxStretch(i);
+    if (pose && pose[1]) { ctx.save(); ctx.translate(x, y + r); ctx.rotate(pose[1]); ctx.translate(-x, -y - r); }
     if (st) { ctx.save(); ctx.translate(x, y); ctx.rotate(st.ang); ctx.scale(1 + st.s + st.wob, 1 - st.s * .55 - st.wob); ctx.rotate(-st.ang); ctx.translate(-x, -y); }
     drawSlime(ctx, x + nx, y - bo * 10, r * (1 + bo * .08), c.l, { squash: sq + bo * .18, blink: c.blink, happy: c.happy > 0, boing: c.boing > 0, tired: c.milk < 1 && c.boing <= 0, lx, ly, time: S.time, f: c.f, shadow: false });
     if (st) ctx.restore();
+    if (pose && pose[1]) ctx.restore();
+    if (pose) drawActFx(c, p, r);
     if (c.milk < MILK && p.hop <= 0) {
       const bw2 = 30, bx = x - bw2 / 2, by = p.y + r + 6;
       ctx.fillStyle = 'rgba(40,30,20,.35)'; rr(ctx, bx, by, bw2, 4, 2); ctx.fill();
       ctx.fillStyle = c.milk < 1 ? '#7fa0ff' : '#ffe066'; rr(ctx, bx, by, bw2 * Math.min(1, (c.milk + c.milkT / MILK_REFILL) / MILK), 4, 2); ctx.fill();
     }
   }
+  if (qk) ctx.restore();
   if ((S.stats.merge < 2 || questHintT > 0) && !S.modal && !dlg.on && !(drag && drag.moved)) {
     const seen = {};
     let pair = null;
@@ -4537,13 +4941,16 @@ function drawSidePanel() {
 function render() {
   ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   if (WIDE) drawSidePanel();
+  // wide screen: keep the game world inside its column (the fence and effects are a bit wider than the field)
+  if (WIDE) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); }
   drawSky();
   if (S.mg) drawMg();
-  else if (S.view === 'farm') drawFarm();
+  else if (S.view === 'farm') drawFarmMap();
   else if (S.view === 'forest') drawForest();
   else { drawBoardScene(); drawBoard(); drawDecor(); drawEvents(); }
   if (EVENT_NY && !S.mg) drawSnow();
   drawFx();
+  if (WIDE) ctx.restore();
   if (S.mg) { /* no overlays */ }
   if (S.flash > 0) { ctx.fillStyle = `rgba(255,255,230,${S.flash})`; ctx.fillRect(0, 0, W, H); }
   if (!S.mg && S.view === 'board') drawGhostBadge();
