@@ -445,3 +445,12 @@ body.testv::after{content:'ТЕСТ';position:fixed;left:.3em;bottom:.3em;z-inde
 .nyOk{font-size:1.4em;color:#38b34a;font-weight:900}
 #featBody .nyRow .nyGet{min-width:0;width:auto;padding:.5em .8em}
 #featBody .pull{margin-top:.5em}
+
+/* v21: covers the screen while a rewarded ad is opening */
+#adGate{position:fixed;inset:0;z-index:49;display:flex;align-items:center;justify-content:center;font-size:44px;background:rgba(40,20,10,.35)}
+#adGate[hidden]{display:none}
+
+/* v21: long lists always fit the panel and scroll */
+.howList{max-height:27em;overflow-y:auto;touch-action:pan-y;padding-right:.2em}
+.howList li{flex-shrink:0}
+#bookGrid,.featBody,.dlist.scroll,.howList{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
